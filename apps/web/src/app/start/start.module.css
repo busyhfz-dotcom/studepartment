@@ -675,12 +675,25 @@
     overflow: hidden;
   }
   .gatewayArt {
-    transition: transform .24s cubic-bezier(.2,.7,.3,1);
+    transform: translate(var(--art-x, 0), var(--art-y, 0));
+    transition: transform .42s var(--ease);
   }
-  .gatewayCard:hover .gatewayArt { transform: translateY(-2px); }
   @media (prefers-reduced-motion: reduce) {
-    .gatewayArt { transition: none; }
-    .gatewayCard:hover .gatewayArt { transform: none; }
+    .gatewayArt { transition: none; transform: none; }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .filterRow :is(input, select) { transition: border-color .17s ease, box-shadow .22s var(--ease); }
+  .page .routeTile { transition: border-color .18s ease, box-shadow .18s ease, background .18s ease; }
+  .page .routeTile:hover { transform: none; box-shadow: inset 0 -2px color-mix(in srgb, currentColor 32%, transparent); }
+  .page .result:hover { transform: translateY(-1px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .results > :is(section, article) { animation: opportunityResultArrival .24s var(--ease) both; }
+  @keyframes opportunityResultArrival {
+    from { opacity: .58; translate: 0 4px; }
+    to { opacity: 1; translate: 0 0; }
   }
 }
 

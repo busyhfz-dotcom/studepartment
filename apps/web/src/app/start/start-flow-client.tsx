@@ -7,7 +7,7 @@ import type { PublicOpportunityTicker } from "@/server/opportunities/public-tick
 import { LanguagePicker } from "@/components/i18n/language-provider";
 
 import Link from "next/link";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense, useEffect, useState, type PointerEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { OpportunityIntelligenceResponse, OpportunityResult } from "@/lib/api-contracts";
 import { readOpportunityPage } from "@/lib/opportunity-pagination";
@@ -28,6 +28,18 @@ import { OpportunitySignals } from "@/components/opportunities/opportunity-signa
 import { GrantTable } from '@/components/opportunities/grant-table';
 
 type Step = "welcome" | "browse" | "detail" | "next" | "institutions";
+
+function moveGatewayArtwork(event: PointerEvent<HTMLAnchorElement>) {
+  if (event.pointerType !== "mouse" || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+  const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--art-x", `${(event.clientX - left) / width * 12 - 6}px`);
+  event.currentTarget.style.setProperty("--art-y", `${(event.clientY - top) / height * 8 - 4}px`);
+}
+
+function resetGatewayArtwork(event: PointerEvent<HTMLAnchorElement>) {
+  event.currentTarget.style.removeProperty("--art-x");
+  event.currentTarget.style.removeProperty("--art-y");
+}
 
 function kindOf(type: OpportunityResult["type"]): Kind {
   return type === "grant" || type === "masters-scholarship" || type === "phd-scholarship" || type === "md-scholarship" ? type : "position";
@@ -214,7 +226,7 @@ function StartJourney({ ticker }: StartOptions) {
             <h1>Research careers &amp; funding</h1>
           </div>
           <div className={styles.gatewayGrid}>
-            <Link href="/start?step=browse" className={`${styles.gatewayCard} ${styles.gatewayFind}`}>
+            <Link href="/start?step=browse" className={`${styles.gatewayCard} ${styles.gatewayFind}`} onPointerMove={moveGatewayArtwork} onPointerLeave={resetGatewayArtwork}>
               <span className={styles.gatewayAudience}>For researchers &amp; future researchers</span>
               <span className={styles.gatewayArt}><PathIllustration /></span>
               <h2>Find grant &amp; position</h2>
@@ -222,7 +234,7 @@ function StartJourney({ ticker }: StartOptions) {
               <span className={styles.gatewayAction}>Explore opportunities</span>
             </Link>
             <IntroductionVideo />
-            <Link href="/start?step=institutions" className={`${styles.gatewayCard} ${styles.gatewayPost}`}>
+            <Link href="/start?step=institutions" className={`${styles.gatewayCard} ${styles.gatewayPost}`} onPointerMove={moveGatewayArtwork} onPointerLeave={resetGatewayArtwork}>
               <span className={styles.gatewayAudience}>For laboratories &amp; institutions</span>
               <span className={styles.gatewayArt}><PathIllustration posting /></span>
               <h2>Post a position</h2>

@@ -54,6 +54,15 @@ button{transition:background .2s,border-color .2s,color .2s,box-shadow .2s,trans
 *::-webkit-scrollbar-thumb:hover {
   background: linear-gradient(180deg, #b2c6ff, #9d89f3);
 }
+*::-webkit-scrollbar-thumb:horizontal {
+  background: linear-gradient(90deg, #91aeff, #7869df);
+}
+*::-webkit-scrollbar-thumb:horizontal:hover, *::-webkit-scrollbar-thumb:horizontal:active {
+  background: linear-gradient(90deg, #b2c6ff, #9d89f3);
+}
+*::-webkit-scrollbar-thumb:vertical:active {
+  background: linear-gradient(180deg, #b2c6ff, #9d89f3);
+}
 *::-webkit-scrollbar-button {
   display: none;
   width: 0;

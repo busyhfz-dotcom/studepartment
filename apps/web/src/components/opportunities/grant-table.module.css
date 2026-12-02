@@ -43,3 +43,8 @@
   .engagementCell::before { display: none !important; }
   .engagement { max-inline-size: 100%; }
 }
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .grantRows td { transition: background-color 160ms ease; }
+  .grantRows:focus-within td { background: #414665; }
+}

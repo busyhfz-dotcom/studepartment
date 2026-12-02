@@ -58,7 +58,8 @@ export function useTickerScroll(playing: boolean, entryCount: number) {
           const step = Math.min(now - previous, 45);
           elapsed += step;
           // Ease back into the motion after a pause without losing subpixel progress.
-          const pace = desktop.matches ? Math.min(elapsed / 260, 1) : 1;
+          const progress = Math.min(elapsed / 340, 1);
+          const pace = desktop.matches ? progress * (2 - progress) : 1;
           offset = (offset + step * pixelsPerSecond * pace / 1000) % loopWidth;
           list.scrollLeft = offset;
         }
@@ -111,5 +112,13 @@ export function useTickerScroll(playing: boolean, entryCount: number) {
     event.stopPropagation();
   }
 
-  return { viewport, firstGroup, overflowing, dragging, setHovered, setFocused, startDrag, moveDrag, endDrag, blockDragClick };
+  function showScrollPosition() {
+    const list = viewport.current;
+    const group = firstGroup.current;
+    if (!list || !group || group.offsetWidth <= list.clientWidth) return;
+    const position = Math.max(list.scrollLeft, 0) % group.offsetWidth;
+    list.parentElement?.style.setProperty("--ticker-scroll-position", `${position / group.offsetWidth * 100}%`);
+  }
+
+  return { viewport, firstGroup, overflowing, dragging, setHovered, setFocused, startDrag, moveDrag, endDrag, blockDragClick, showScrollPosition };
 }

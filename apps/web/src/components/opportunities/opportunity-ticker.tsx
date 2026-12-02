@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
 import type { PublicOpportunityTicker } from "@/server/opportunities/public-ticker";
 import { OpportunityLocationPicker } from "@/components/forms/opportunity-location-picker";
 import { OpportunityFilterSelect } from "@/components/forms/opportunity-filter-select";
@@ -28,6 +28,12 @@ type TickerEntry = {
   saves: number;
   saved: boolean;
 };
+
+function followOpportunityEdge(event: PointerEvent<HTMLDivElement>) {
+  if (event.pointerType !== "mouse" || event.currentTarget.closest('[data-dragging="true"]')) return;
+  const bounds = event.currentTarget.getBoundingClientRect();
+  event.currentTarget.style.setProperty("--opportunity-pointer", `${event.clientX - bounds.left}px`);
+}
 
 function buildEntries(ticker: PublicOpportunityTicker): TickerEntry[] {
   const positions: TickerEntry[] = ticker.positions.map((item) => ({
@@ -162,6 +168,7 @@ function useLiveTicker(initial: PublicOpportunityTicker, location: string, subje
  */
 export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpportunityTicker }) {
   const [personalize, setPersonalize] = useState(false);
+  const filterId = useId();
   const [preferences, setPreferences] = useState<{ location:string; subject:string }>();
   useEffect(() => { try {
     const raw=localStorage.getItem("provenant.ticker-filters");
@@ -192,7 +199,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
         <span className={styles.liveLabel}>{ticker.available ? <i className={styles.liveDot} aria-hidden="true" /> : null}Latest opportunities</span>
         <span>{filtering ? "Updating feed…" : ticker.available ? `Past 30 days · ${ticker.stats.totalPositions.toLocaleString("en")} positions · ${ticker.stats.totalGrants.toLocaleString("en")} grants` : "Feed unavailable"}</span>
         <div className={styles.headingControls} role="group" aria-label="Latest opportunities controls">
-        <button type="button" className={styles.personalizeButton} aria-label="Personalize latest opportunities" title="Personalize latest opportunities" aria-expanded={personalize} onClick={()=>setPersonalize(!personalize)}><ControlIcon name="filter" /></button>
+        <button type="button" className={styles.personalizeButton} aria-label="Personalize latest opportunities" title="Personalize latest opportunities" aria-controls={filterId} aria-expanded={personalize} onClick={()=>setPersonalize(!personalize)}><ControlIcon name="filter" /></button>
         {scroll.overflowing ? <button
           type="button"
           className={styles.tickerMotionToggle}
@@ -211,12 +218,16 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
         </button> : null}
         </div>
       </div>
-      {personalize ? <div className={styles.personalize}>
-        <OpportunityLocationPicker label="Latest opportunities location" value={location} onChange={value=>setFeedFilter("location",value)} />
-        <OpportunityFilterSelect icon="subject" aria-label="Latest opportunities subject" value={activeSubject} onChange={event=>setFeedFilter("subject",event.target.value)}>
-          <option value="">All subjects</option>{opportunitySubjects.map(([id,label])=><option key={id} value={id}>{label}</option>)}
-        </OpportunityFilterSelect>
-      </div> : null}
+      <div id={filterId} className={styles.personalizeReveal} data-open={personalize} inert={!personalize}>
+        <div className={styles.personalizeClip}>
+          <div className={styles.personalize}>
+            <OpportunityLocationPicker key={personalize ? "visible" : "hidden"} label="Latest opportunities location" value={location} onChange={value=>setFeedFilter("location",value)} />
+            <OpportunityFilterSelect icon="subject" aria-label="Latest opportunities subject" value={activeSubject} onChange={event=>setFeedFilter("subject",event.target.value)}>
+              <option value="">All subjects</option>{opportunitySubjects.map(([id,label])=><option key={id} value={id}>{label}</option>)}
+            </OpportunityFilterSelect>
+          </div>
+        </div>
+      </div>
       {entries.length ? (
         <div
           ref={scroll.viewport}
@@ -239,6 +250,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
             scroll.startDrag(event);
           }}
           onPointerMove={scroll.moveDrag}
+          onScroll={scroll.showScrollPosition}
           onPointerUp={scroll.endDrag}
           onPointerCancel={scroll.endDrag}
           onLostPointerCapture={scroll.endDrag}
@@ -257,7 +269,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
                     saves: entry.saves, saved: entry.saved,
                   };
                   return (
-                    <div className={styles.tickerItem} key={`${duplicate ? "dup-" : ""}${entry.id}-${index}`}>
+                    <div className={styles.tickerItem} key={`${duplicate ? "dup-" : ""}${entry.id}-${index}`} onPointerMove={followOpportunityEdge}>
                     <button
                       type="button"
                       className={styles.latestRow}
