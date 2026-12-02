@@ -1,1 +1,13 @@
-.card{max-width:760px;margin:30px auto;padding:clamp(24px,4vw,42px);border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:var(--shadow-sm)}.card h1{margin:12px 0;font-size:clamp(28px,4vw,42px);letter-spacing:-.04em}.card p{color:var(--muted);font-size:13px;line-height:1.6}.card form{margin-top:20px}
+.card {
+  max-width:760px;
+  margin:30px auto;
+  padding:clamp(24px,4vw,42px);
+  border:1px solid var(--feature-edge);
+  border-radius:18px;
+  background:var(--feature-surface);
+  box-shadow:var(--feature-shadow);
+}
+.card :global(.eyebrow) { color:var(--feature-ink); }
+.card h1 { margin:12px 0; font-size:clamp(28px,4vw,42px); letter-spacing:-.04em; }
+.card p { color:var(--muted); font-size:13px; line-height:1.6; }
+.card form { margin-top:20px; }

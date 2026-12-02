@@ -177,3 +177,17 @@ select:focus {
     color: var(--select-menu-selected-text);
   }
 }
+
+:root {
+  --feature-banner: #282950;
+  --feature-banner-glow: radial-gradient(ellipse at 91% -16%, #60558f 0%, transparent 58%),
+    linear-gradient(126deg, #242544, #343558);
+  --feature-on-banner: #f7f5ff;
+  --feature-on-banner-muted: #e0dff2;
+  --feature-on-banner-label: #ded3ff;
+  --feature-surface: linear-gradient(155deg, #fff 20%, #f0effa);
+  --feature-inset: #ebe9f8;
+  --feature-edge: #d9d8ed;
+  --feature-ink: #383660;
+  --feature-shadow: 0 1px 2px #17233c0a, 0 10px 24px #23234712;
+}

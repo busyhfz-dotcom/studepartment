@@ -18,3 +18,19 @@
 .tags li { padding: 4px 10px; border-radius: 999px; background: #fbfbfb; color: #8d8d8d; font-size: 12px; font-weight: 600; }
 .note { padding: 16px 18px; border-radius: 14px; background: #fbfbfb; font-size: 14px; }
 .note p { margin: 6px 0 0; color: #636363; }
+
+.facts div, .body {
+  border-color:var(--feature-edge);
+  background:var(--feature-surface);
+  box-shadow:var(--feature-shadow);
+}
+.tags li, .note { background:var(--feature-inset); color:var(--feature-ink); }
+.note p { color:var(--muted); }
+.secondary {
+  border-color:var(--feature-edge);
+  background:var(--feature-surface);
+  color:var(--feature-ink);
+  box-shadow:var(--feature-shadow);
+}
+.secondary:is(:hover,:focus-visible) { background:#e1ddf5; color:var(--feature-ink); }
+.secondary:active { background:#d8d2ef; }

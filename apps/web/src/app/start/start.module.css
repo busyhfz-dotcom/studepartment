@@ -267,7 +267,6 @@
   margin-top: 10px;
   text-align: left;
 }
-.sub:hover { background: #e2e3ef; }
 
 /* Next step / plans */
 .next { max-width: 1100px; margin: auto; padding: 12px var(--gutter) 90px; }
@@ -759,3 +758,33 @@
   .resultSignals { justify-items: start; }
   .resultDue { justify-content: end; }
 }
+
+/* Use surface tone and depth to distinguish the content and the next action. */
+.page .routeTile, .page .result, .page .sourceGuidance, .page .empty {
+  border-color:#7180b02e;
+  box-shadow:inset 0 1px #dce5ff0e, 0 8px 20px #080f2b36;
+}
+.page .routeTile.active { box-shadow:inset 0 1px #ffffff75, 0 6px 16px #0e173d55; }
+.page .result { background:radial-gradient(ellipse at 93% -55%, #5d65a74d, transparent 70%), linear-gradient(148deg, #223559, #172746); }
+.page .resultSide { border-color:#aebbf02b; }
+
+.detailMain, .detailSide {
+  border-color:#a4a4dc36;
+  box-shadow:inset 0 1px #eeedff12, 0 14px 30px #0b13333d;
+}
+.detailMain { background:linear-gradient(145deg,#333c60,#262f50); }
+.detailSide { background:radial-gradient(ellipse at 90% -9%, #726bb250, transparent 76%), linear-gradient(145deg,#404578,#30365e); }
+.detailMain p, .detailMain li, .detailSide p { color:#d5d9ef; }
+
+.detailSide .sub {
+  background:#4a4e7a;
+  border-color:#b3b0df55;
+  color:#f4f3ff;
+  text-align:start;
+  box-shadow:inset 0 1px #eeedff12, 0 3px 8px #151b3d30;
+  transition:background-color 170ms ease, box-shadow 170ms ease;
+}
+.detailSide .sub:visited { color:#f4f3ff; }
+.detailSide .sub:is(:hover,:focus-visible) { background:#5a5e8e; color:#f4f3ff; }
+.detailSide .sub:active { background:#434770; color:#f4f3ff; box-shadow:inset 0 2px 6px #151b3d44; }
+.detailSide .sub:focus-visible { outline:2px solid #ded3ff; outline-offset:3px; }
