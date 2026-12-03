@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { SignOutButton } from "@/components/auth/sign-out-button";
-import { ScientificBackdrop } from "@/components/design/scientific-backdrop";
+import { BackgroundMotionButton, MicroscopyBackdrop } from "@/components/design/microscopy-backdrop";
 import { SystemStatus } from "./system-status";
 import styles from "./product-shell.module.css";
 
@@ -334,6 +334,8 @@ export function ProductShell({
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const showMicroscopy = pathname === "/opportunities"
+    || (pathname.startsWith("/opportunities/") && pathname !== "/opportunities/photo-credits");
   const pageName = pageNames.find(([prefix]) => prefix === "/" ? pathname === "/" : pathname.startsWith(prefix))?.[1] ?? "Research Workspace";
   const identityItems = accountKind === "institution" ? identityItemsInstitution : identityItemsIndividual;
   const identityHref = accountKind === "institution" ? "/organization/profile" : "/profile";
@@ -353,7 +355,7 @@ export function ProductShell({
 
   return (
     <div className={styles.frame}>
-      <ScientificBackdrop className={styles.motionLayer} tone="light" />
+      {showMicroscopy && <MicroscopyBackdrop tone="light" />}
       <button
         className={styles.skipLink}
         onClick={() => document.getElementById("workspace-content")?.focus()}
@@ -445,6 +447,7 @@ export function ProductShell({
           </div>
 
           <div className={styles.topbarActions}>
+            {showMicroscopy && <BackgroundMotionButton />}
             <LanguagePicker />
             <Link className={styles.quickSearch} href="/discover" title="Search scientific intelligence">
               <svg aria-hidden="true" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.7">

@@ -4,7 +4,6 @@ import { getCurrentUser } from "@/server/auth/current-user";
 import { listOrganizationOptions } from "@/server/repositories/organization-repository";
 import { researcherRepository } from "@/server/repositories/researcher-repository";
 import { OnboardingWizard } from "./onboarding-wizard";
-import { ScientificBackdrop } from "@/components/design/scientific-backdrop";
 import { safeReturnPath } from "@/lib/navigation";
 
 export default async function OnboardingPage({ searchParams }: { searchParams: Promise<{ role?: string; callbackUrl?: string }> }) {
@@ -22,7 +21,6 @@ export default async function OnboardingPage({ searchParams }: { searchParams: P
 
   return (
     <main className="shell onboardingShell">
-      <ScientificBackdrop tone="light" />
       <header className="onboardingHeader">
         <Link className="backLink" href="/start">← Provenant</Link>
         <span className="eyebrow">Scientific Identity setup</span>

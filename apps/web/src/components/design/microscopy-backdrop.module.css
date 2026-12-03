@@ -1,0 +1,131 @@
+.backdrop {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: layout paint;
+  --ciliate-opacity: .64;
+  --bacilli-opacity: .56;
+  --virion-opacity: .66;
+  background:
+    radial-gradient(circle 13px at 7% 9%, #9a99e21c, transparent),
+    radial-gradient(circle 26px at 39% 11%, #9b9be815, transparent),
+    radial-gradient(circle 17px at 96% 48%, #9f9ee320, transparent),
+    radial-gradient(circle 30px at 88% 73%, #889de115, transparent),
+    radial-gradient(circle 18px at 3% 89%, #9a99e21a, transparent);
+}
+
+.specimen {
+  position: absolute;
+  display: block;
+  aspect-ratio: 1;
+  background-image: url("/images/opportunity-microscopy.webp");
+  background-size: 300% 100%;
+  background-repeat: no-repeat;
+  opacity: var(--rest-opacity);
+  animation: drift var(--period) ease-in-out var(--phase) infinite;
+  animation-play-state: paused;
+}
+
+.backdrop[data-playing="true"] .specimen { animation-play-state: running; }
+
+.ciliate {
+  inset-inline-start: clamp(-155px, -10vw, -72px);
+  inset-block-start: 33%;
+  inline-size: clamp(165px, 22vw, 345px);
+  background-position: left center;
+  --rest-opacity: var(--ciliate-opacity);
+  --period: 35s;
+  --phase: -4s;
+  --drift-x: 24px;
+  --drift-y: -21px;
+  --turn: 9deg;
+}
+
+.bacilli {
+  inset-inline-start: 30%;
+  inset-block-start: 62%;
+  inline-size: clamp(110px, 14vw, 225px);
+  background-position: center;
+  --rest-opacity: var(--bacilli-opacity);
+  --period: 24s;
+  --phase: -10s;
+  --drift-x: 31px;
+  --drift-y: -17px;
+  --turn: -8deg;
+}
+
+.virion {
+  inset-inline-end: -34px;
+  inset-block-start: 25%;
+  inline-size: clamp(95px, 9.5vw, 150px);
+  background-position: right center;
+  --rest-opacity: var(--virion-opacity);
+  --period: 29s;
+  --phase: -7s;
+  --drift-x: -12px;
+  --drift-y: 26px;
+  --turn: 13deg;
+}
+
+.light {
+  --ciliate-opacity: .18;
+  --bacilli-opacity: .15;
+  --virion-opacity: .21;
+}
+.light .ciliate { inset-inline-start: clamp(155px, 13vw, 225px); }
+.light .bacilli { inset-inline-start: 48%; }
+
+@keyframes drift {
+  0%, 100% { transform: translate(0, 0) rotate(0) scale(1); opacity: var(--rest-opacity); }
+  35% {
+    transform: translate(var(--drift-x), var(--drift-y)) rotate(var(--turn)) scale(1.055);
+    opacity: calc(var(--rest-opacity) * .87);
+  }
+  72% {
+    transform: translate(calc(var(--drift-x) * -.5), calc(var(--drift-y) * -.55))
+      rotate(calc(var(--turn) * -.65)) scale(.975);
+    opacity: calc(var(--rest-opacity) * .94);
+  }
+}
+
+.button {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 36px;
+  block-size: 36px;
+  padding: 0;
+  border: 1px solid #d5dcf4;
+  border-radius: 9px;
+  background: #f0f3ff;
+  color: #485987;
+  cursor: pointer;
+}
+.button:hover { background: #e4e9fb; color: #2a3f74; }
+.button svg { inline-size: 19px; block-size: 19px; }
+
+@media (max-width: 1060px) {
+  .ciliate { inset-block-start: 29%; }
+  .bacilli { inset-inline-start: 37%; inset-block-start: 65%; }
+  .virion { inset-inline-end: -44px; inset-block-start: 40%; }
+}
+
+@media (max-width: 940px) {
+  .light .ciliate { inset-inline-start: -79px; }
+}
+
+@media (max-width: 640px) {
+  .dark { --ciliate-opacity: .43; --bacilli-opacity: .35; --virion-opacity: .38; }
+  .dark .ciliate { inset-inline-start: -36px; }
+  .ciliate { inset-block-start: clamp(440px, 64%, 590px); inline-size: 115px; --drift-x: 12px; --drift-y: -12px; }
+  .bacilli { inset-inline-start: auto; inset-inline-end: 15%; inset-block-start: 87%; inline-size: 89px; --drift-x: 11px; --drift-y: -10px; }
+  .light .bacilli { inset-inline-start: auto; }
+  .virion { inset-inline-end: -23px; inset-block-start: 53%; inline-size: 75px; --drift-x: -6px; --drift-y: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* The site-wide rule disables motion. An explicit Play overrides it for this layer. */
+  .backdrop[data-playing="true"] .specimen { animation: drift var(--period) ease-in-out var(--phase) infinite !important; }
+}

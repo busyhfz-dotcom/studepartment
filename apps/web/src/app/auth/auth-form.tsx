@@ -8,7 +8,6 @@ import { safeReturnPath } from "@/lib/navigation";
 import type { IndividualProfileRole, InstitutionalOrganizationType } from "@/lib/api-contracts";
 import styles from "./auth.module.css";
 import { BrandSymbol, ResearchOrbit } from "@/components/design/research-art";
-import { ScientificBackdrop } from "@/components/design/scientific-backdrop";
 
 type AuthMode = "sign-in" | "sign-up";
 type AccountKind = "individual" | "institution";
@@ -107,7 +106,6 @@ export function AuthForm({
 
   return (
     <main className={styles.page}>
-      <ScientificBackdrop className={styles.motionLayer} tone="light" />
       <section className={styles.panel}>
         <Link className={styles.brand} href="/start">
           <span className={styles.brandMark} aria-hidden="true">

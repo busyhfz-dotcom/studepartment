@@ -420,7 +420,7 @@
   color: var(--text-strong);
 }
 
-.page > :not(.scienceBackdrop) {
+.page > :not(.scienceBackdrop, [data-microscopy-backdrop]) {
   position: relative;
   z-index: 1;
 }

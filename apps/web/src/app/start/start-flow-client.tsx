@@ -2,7 +2,6 @@
 import { IntroductionVideo } from "@/components/design/introduction-video";
 import { OpportunityTicker } from "@/components/opportunities/opportunity-ticker";
 import { rememberOpportunityCountry, useOpportunityCountry } from "@/lib/opportunity-location";
-import { setMotion, useMotionPreference } from "@/lib/motion-preference";
 import type { PublicOpportunityTicker } from "@/server/opportunities/public-ticker";
 import { LanguagePicker } from "@/components/i18n/language-provider";
 
@@ -16,6 +15,7 @@ import { PathIllustration } from './path-illustration';
 import { entryKind, entryDeadlineLabel as deadlineLabel, entryLabels as kindLabels, entrySearchParams, type EntryKind as Kind } from './entry-paths';
 import { BrandSymbol } from "@/components/design/research-art";
 import { ScientificBackdrop } from "@/components/design/scientific-backdrop";
+import { BackgroundMotionButton, MicroscopyBackdrop } from "@/components/design/microscopy-backdrop";
 import { OpportunityLocationPicker } from "@/components/forms/opportunity-location-picker";
 import { OpportunityFilterSelect } from "@/components/forms/opportunity-filter-select";
 import { LocationFeature } from "@/components/opportunities/location-feature";
@@ -84,19 +84,14 @@ function TopBar() {
   );
 }
 
-function FootBar() {
-  const moving = useMotionPreference("background");
+function FootBar({ showMotionControl = true }: { showMotionControl?: boolean }) {
   return (
     <footer className={styles.footbar}>
       <span>Provenant · medical research, worldwide</span>
       <Link href="/opportunities">Open the full opportunity search</Link>
       <span>
-        <Link href="/about">About</Link> · <Link href="/opportunities/photo-credits">Photo credits</Link> · <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link> ·{" "}
-        <button className={styles.backgroundMotion} type="button"
-          aria-label={moving ? "Pause background motion" : "Play background motion"}
-          onClick={() => setMotion("background", !moving)}>
-          {moving ? "Pause motion" : "Play motion"}
-        </button>
+        <Link href="/about">About</Link> · <Link href="/opportunities/photo-credits">Photo credits</Link> · <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link>
+        {showMotionControl && <> · <BackgroundMotionButton className={styles.backgroundMotion} /></>}
       </span>
     </footer>
   );
@@ -252,7 +247,6 @@ function StartJourney({ ticker }: StartOptions) {
   if (step === "institutions") {
     return (
       <div className={styles.page}>
-        <ScientificBackdrop className={styles.scienceBackdrop} />
         <TopBar />
         <main className={`${styles.wrap} ${styles.institutionPage} ${styles.fade}`}>
           <button type="button" className={styles.back} onClick={() => setStep("welcome")}>
@@ -271,7 +265,7 @@ function StartJourney({ ticker }: StartOptions) {
           <Link className={styles.postingExisting} href="/organization/profile">Already have an institutional account? Open your posting workspace</Link>
           <ul className={styles.postingNotes}><li>Introduce your institution and research focus.</li><li>Provide a clear role description, deadline and application route.</li><li>Review and publish positions from your organization profile.</li></ul>
         </main>
-        <FootBar />
+        <FootBar showMotionControl={false} />
       </div>
     );
   }
@@ -282,7 +276,7 @@ function StartJourney({ ticker }: StartOptions) {
     const doctoralFunding = kind === "phd-scholarship" || kind === "md-scholarship" || kind === "md-phd-scholarship";
     return (
       <div className={styles.page}>
-        <ScientificBackdrop className={styles.scienceBackdrop} />
+        <MicroscopyBackdrop />
         <TopBar />
         <main className={`${styles.wrap} ${styles.browse}`}>
           {ticker ? <OpportunityTicker ticker={ticker} /> : null}
@@ -430,7 +424,7 @@ function StartJourney({ ticker }: StartOptions) {
     const applyHref = selected.applicationUrl || selected.sourceUrl;
     return (
       <div className={styles.page}>
-        <ScientificBackdrop className={styles.scienceBackdrop} />
+        <MicroscopyBackdrop />
         <TopBar />
         <section className={styles.heroCompact}>
           <div className={styles.wrap}>
@@ -524,7 +518,7 @@ function StartJourney({ ticker }: StartOptions) {
     const trackingHref = `/opportunities/saved?save=${encodeURIComponent(selected.id)}`;
     return (
       <div className={styles.page}>
-        <ScientificBackdrop className={styles.scienceBackdrop} />
+        <MicroscopyBackdrop />
         <TopBar />
         <main className={`${styles.next} ${styles.fade}`}>
           <button type="button" className={styles.back} onClick={() => setStep("detail")}>
@@ -595,7 +589,7 @@ function StartJourney({ ticker }: StartOptions) {
   // Restore the selected public listing after refresh without changing the route.
   return (
     <div className={styles.page}>
-      <ScientificBackdrop className={styles.scienceBackdrop} />
+      <MicroscopyBackdrop />
       <TopBar />
       <main className={`${styles.wrap} ${styles.fade}`} style={{ padding: "60px 0" }}>
         {opportunityId && detailFailure !== opportunityId ? <p role="status">Loading opportunity details…</p> : (

@@ -3,7 +3,6 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/server/auth/current-user";
 import { getOrganizationDraft, getOwnedOrganization } from "@/server/repositories/organization-repository";
 import { OrganizationOnboardingWizard } from "./organization-onboarding-wizard";
-import { ScientificBackdrop } from "@/components/design/scientific-backdrop";
 import { safeReturnPath } from "@/lib/navigation";
 import { isInstitutionalOrganizationType } from "@/server/validation/organization";
 
@@ -20,7 +19,6 @@ export default async function OrganizationOnboardingPage({ searchParams }: { sea
 
   return (
     <main className="shell onboardingShell">
-      <ScientificBackdrop tone="light" />
       <header className="onboardingHeader">
         <Link className="backLink" href="/start">← Provenant</Link>
         <span className="eyebrow">Institutional Identity</span>
