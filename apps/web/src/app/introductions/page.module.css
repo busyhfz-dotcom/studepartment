@@ -596,3 +596,4 @@
 /* Shared electric-blue interaction treatment. */
 .loadingCard,.requestCard{transition:transform .3s var(--ease),box-shadow .3s var(--ease),border-color .3s var(--ease)}
 @media(hover:hover) and (prefers-reduced-motion:no-preference){.loadingCard:hover,.requestCard:hover{transform:translateY(-3px);box-shadow:0 16px 36px #3c3c3c0c;border-color:#eaeaea}}
+.requestCard, .emptyState, .controlStrip { background: var(--workspace-paper); border-color: var(--workspace-rule); }

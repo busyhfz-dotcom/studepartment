@@ -260,7 +260,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
           onWheel={event => { if (event.deltaX || event.shiftKey) setPaused(true); }}
           onKeyDown={event => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") setPaused(true); }}
         >
-          <div className={styles.latestTrack}>
+          <div ref={scroll.track} className={styles.latestTrack}>
             {(motionEnabled && scroll.overflowing ? [false, true] : [false]).map((duplicate) => (
               <div className={styles.latestGroup} ref={duplicate ? undefined : scroll.firstGroup} aria-hidden={duplicate || undefined} key={duplicate ? "dup" : "orig"}>
                 {entries.map((entry, index) => {
@@ -298,7 +298,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
             ))}
           </div>
         </div>
-        <HorizontalScrollbar target={scroll.viewport} controls="latest-opportunities-track" label="Scroll latest opportunities"
+        <HorizontalScrollbar target={scroll.viewport} controls="latest-opportunities-track" label="Scroll latest opportunities" motion={scroll.motion}
           onManualScroll={() => setPaused(true)} />
         </>
       ) : (

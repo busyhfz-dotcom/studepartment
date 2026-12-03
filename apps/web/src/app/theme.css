@@ -39,6 +39,20 @@ button{transition:background .2s,border-color .2s,color .2s,box-shadow .2s,trans
   --scrollbar-size: 3px;
   --scrollbar-rail: #8796d32c;
   --scrollbar-highlight: linear-gradient(90deg, #879bed, #c0d0ff 47%, #9f8ae6);
+  --workspace-night: #0c142d;
+  --workspace-night-glow: radial-gradient(ellipse at 92% 43%, #121d42, transparent 78%);
+  --workspace-night-raised: #18264a;
+  --workspace-night-hover: #22345d;
+  --workspace-night-edge: #3a4b77;
+  --workspace-night-text: #edf2ff;
+  --workspace-night-muted: #b7c8ec;
+  --workspace-night-accent: #a4b9fc;
+  --workspace-paper: linear-gradient(145deg, #fff, #edf2ff);
+  --workspace-inset: #e9efff;
+  --workspace-ink: #1a2a50;
+  --workspace-reading: #435679;
+  --workspace-link: #344f9e;
+  --workspace-rule: #cdd9f3;
 }
 *::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); background: transparent; }
 *::-webkit-scrollbar-track { background: var(--scrollbar-rail); }
@@ -60,6 +74,20 @@ select::picker(select) { scrollbar-color: #9caff8 var(--scrollbar-rail); scrollb
 
 [data-horizontal-scrollbar] { scrollbar-width: none; }
 [data-horizontal-scrollbar]::-webkit-scrollbar { display: none; }
+
+@media (min-width: 1024px) {
+  :root::-webkit-scrollbar { width: 11px; height: 11px; background: #18233f; }
+  :root::-webkit-scrollbar-track { background: #18233f; }
+  :root::-webkit-scrollbar-thumb {
+    min-height: 45px;
+    border: 2px solid #18233f;
+    background: linear-gradient(180deg, #b5c8ff, #9584ee);
+  }
+  :root::-webkit-scrollbar-thumb:hover, :root::-webkit-scrollbar-thumb:active { background: #c9caff; }
+  @supports (-moz-appearance: none) {
+    :root { scrollbar-width: auto; scrollbar-color: #aab8f6 #18233f; }
+  }
+}
 
 /* A calmer, consistent keyboard focus treatment across the site. */
 button:focus-visible,
@@ -163,12 +191,11 @@ select:focus {
 }
 
 :root {
-  --feature-banner: #282950;
-  --feature-banner-glow: radial-gradient(ellipse at 91% -16%, #60558f 0%, transparent 58%),
-    linear-gradient(126deg, #242544, #343558);
-  --feature-on-banner: #f7f5ff;
-  --feature-on-banner-muted: #e0dff2;
-  --feature-on-banner-label: #ded3ff;
+  --feature-banner: var(--workspace-night);
+  --feature-banner-glow: var(--workspace-night-glow);
+  --feature-on-banner: var(--workspace-night-text);
+  --feature-on-banner-muted: var(--workspace-night-muted);
+  --feature-on-banner-label: var(--workspace-night-accent);
   --feature-surface: linear-gradient(155deg, #fff 20%, #f0effa);
   --feature-inset: #ebe9f8;
   --feature-edge: #d9d8ed;

@@ -246,12 +246,11 @@
   width: min(440px, 90%);
   margin: 0 auto;
   padding: 15px 18px;
-  color: #fff;
-  border: 1px solid rgba(143, 143, 143,.11);
+  color: var(--workspace-night-text);
+  border: 1px solid var(--workspace-night-edge);
   border-radius: 12px;
-  background:
-    radial-gradient(circle at 70% -40%, rgba(112, 112, 112,.13), transparent 15rem),
-    linear-gradient(145deg, #1a1a1a, #101010);
+  background-color: var(--workspace-night);
+  background-image: var(--workspace-night-glow);
   box-shadow: 0 12px 28px rgba(14, 14, 14,.12);
 }
 
@@ -261,12 +260,12 @@
 }
 
 .graphRoot small {
-  color: #929292;
+  color: var(--workspace-night-muted);
   font-size: 11px;
 }
 
 .rootType {
-  color: #bfbfbf;
+  color: var(--workspace-night-accent);
   font-size: 11px;
   font-weight: 850;
   letter-spacing: .1em;

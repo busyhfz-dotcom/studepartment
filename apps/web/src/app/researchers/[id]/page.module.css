@@ -305,12 +305,11 @@
   margin-top: 9px;
   padding: 22px;
   overflow: hidden;
-  color: #f3f3f3;
-  border: 1px solid rgba(255,255,255,.06);
+  color: var(--workspace-night-text);
+  border: 1px solid var(--workspace-night-edge);
   border-radius: var(--radius-md);
-  background:
-    radial-gradient(circle at 88% 0%, rgba(98, 98, 98,.13), transparent 20rem),
-    linear-gradient(145deg, #181818, #101010);
+  background-color: var(--workspace-night);
+  background-image: var(--workspace-night-glow);
   box-shadow: var(--shadow-sm);
 }
 
@@ -342,7 +341,7 @@
 .graphPanel p {
   max-width: 730px;
   margin: 0;
-  color: #949494;
+  color: var(--workspace-night-muted);
   font-size: 11px;
   line-height: 1.6;
 }
@@ -355,14 +354,16 @@
   justify-content: center;
   min-height: 39px;
   padding: 0 11px;
-  color: #1b1b1b;
+  color: var(--workspace-link);
   border: 0;
   border-radius: 9px;
-  background: #c2c2c2;
+  background: #e7edff;
   font-size: 11px;
   font-weight: 850;
   white-space: nowrap;
 }
+.graphPanel :global(.sectionLabel) { color: var(--workspace-night-accent); }
+.graphButton:hover { background: #f4f6ff; }
 
 .actionBar {
   position: sticky;

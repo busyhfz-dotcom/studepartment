@@ -240,8 +240,8 @@
 }
 
 .guardrailBlocked {
-  color: #5a5a5a;
-  border: 1px solid rgba(87, 87, 87,.16);
+  color: #87304f;
+  border: 1px solid #e4bdd1;
   background: var(--danger-soft);
 }
 
@@ -260,7 +260,7 @@
 }
 
 .guardrailBlocked li::before {
-  background: #6e6e6e;
+  background: #97456c;
 }
 
 .actions,

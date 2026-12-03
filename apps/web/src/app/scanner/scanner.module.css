@@ -63,7 +63,7 @@
   padding: 16px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  background: var(--surface);
+  background: var(--workspace-paper);
   box-shadow: var(--shadow-xs);
   text-decoration: none;
   transition: border-color var(--duration-fast) var(--ease), transform var(--duration-fast) var(--ease);
@@ -110,7 +110,7 @@
   color: var(--muted-2);
   border: 1px solid var(--line);
   border-radius: 7px;
-  background: var(--surface-subtle);
+  background: var(--workspace-inset);
   font-size: 11px;
   font-weight: 700;
 }

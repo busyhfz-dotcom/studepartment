@@ -12,11 +12,14 @@
   justify-content: space-between;
   gap: 12px;
   padding: 14px 16px;
-  border-bottom: 1px solid var(--line, #efefef);
+  border-bottom: 1px solid var(--workspace-night-edge);
+  background-color: var(--workspace-night);
+  background-image: var(--workspace-night-glow);
+  color: var(--workspace-night-text);
 }
 .header > div { display: flex; align-items: center; gap: 11px; min-width: 0; }
 .header strong { display: block; font-size: 15px; }
-.header small { display: block; color: var(--muted, #888888); font-size: 12px; }
+.header small { display: block; color: var(--workspace-night-muted); font-size: 12px; }
 
 .lock {
   display: grid;
@@ -25,8 +28,8 @@
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  color: #b2b2b2;
-  background: #f9f9f9;
+  color: var(--workspace-night-accent);
+  background: var(--workspace-night-raised);
 }
 .lock svg { width: 18px; height: 18px; }
 
@@ -48,15 +51,15 @@
 }
 .message small { color: var(--muted, #888888); font-size: 11px; }
 .message p { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.5; }
-.mine { align-self: flex-end; background: #f9f9f9; border-bottom-right-radius: 4px; }
-.theirs { align-self: flex-start; background: var(--surface-muted, #f8f8f8); border-bottom-left-radius: 4px; }
+.mine { align-self: flex-end; background: #e4ecff; border-bottom-right-radius: 4px; }
+.theirs { align-self: flex-start; background: #f0edff; border-bottom-left-radius: 4px; }
 
 .empty, .loading { margin: auto; color: var(--muted, #888888); text-align: center; }
 .loading { padding: 40px 16px; }
 
 .notice, .error { margin: 0 16px 10px; padding: 10px 12px; border-radius: 10px; font-size: 13px; }
-.notice { color: #4c4c4c; background: #f6f6f6; }
-.error { color: #373737; background: #eeeeee; }
+.notice { color: var(--workspace-reading); background: var(--workspace-inset); }
+.error { color: var(--danger); background: var(--danger-soft); }
 
 .composer {
   display: grid;

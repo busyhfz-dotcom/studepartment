@@ -915,3 +915,34 @@
   .evidenceHeader{grid-template-columns:40px minmax(0,1fr)}
   .evidenceMonogram{width:40px;height:40px}
 }
+
+.heroCopy h1 em, .sectionIntro .sectionLabel, .panelHeading .sectionLabel { color: var(--workspace-link); }
+.heroIndex, .dashboard > .commandDeck {
+  background-color: var(--workspace-night);
+  background-image: var(--workspace-night-glow);
+  border-color: var(--workspace-night-edge);
+  color: var(--workspace-night-text);
+}
+.heroIndexTop, .heroIndexTop strong, .principleList span, .commandKicker { color: var(--workspace-night-accent); }
+.principleList strong, .commandLead h2, .searchText strong { color: var(--workspace-night-text); }
+.principleList small, .commandLead p, .searchText small, .commandSignals span { color: var(--workspace-night-muted); }
+.principleList > div { border-color: var(--workspace-night-edge); }
+.commandSearch { background: var(--workspace-night-raised); border-color: var(--workspace-night-edge); }
+.commandSearch:hover { background: var(--workspace-night-hover); border-color: #7d93cd; }
+.searchGlyph, .commandSignals i { color: var(--workspace-night-accent); }
+.commandSignals i { background: var(--workspace-night-accent); }
+.searchCommand { color: #284282; background: #edf2ff; }
+.sectionIntro p, .surfaceCard p, .workflowCopy p, .evidenceIntro, .evidenceStack p { color: var(--workspace-reading); }
+.surfaceCard, .workflowPanel, .evidencePanel { background: var(--workspace-paper); border-color: var(--workspace-rule); color: var(--workspace-ink); }
+.surfaceCard:hover { border-color: #8da6d8; box-shadow: var(--shadow-sm); }
+.surfaceTop :is(span, small), .workflowNumber, .evidenceMonogram {
+  color: var(--workspace-link);
+  background: var(--workspace-inset);
+  border-color: var(--workspace-rule);
+}
+.surfaceLabel, .surfaceAction, .workflowRow > a, .evidencePanel .sectionLabel,
+.evidenceStack span, .evidencePanel > a { color: var(--workspace-link); }
+.surfaceAction, .workflowRow, .evidenceStack > div { border-color: var(--workspace-rule); }
+.evidenceHeader h2, .evidenceStack strong { color: var(--workspace-ink); }
+.evidenceStack > div { background: #f8faff; }
+.evidencePanel > a:hover { color: #254082; }

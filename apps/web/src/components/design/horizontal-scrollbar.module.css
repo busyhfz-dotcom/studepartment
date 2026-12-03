@@ -1,15 +1,19 @@
-.range { display: none; }
-
-.range:not([hidden]) {
-  display: block;
-  appearance: none;
-  box-sizing: border-box;
+.rail {
+  position: relative;
   inline-size: calc(100% - 14px);
   block-size: 15px;
   margin: -1px 7px 0;
+}
+.range {
+  display: block;
+  position: relative;
+  z-index: 1;
+  appearance: none;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
   padding: 0;
   border: 0;
-  border-radius: 999px;
   background: transparent;
   cursor: ew-resize;
   touch-action: pan-y;
@@ -18,28 +22,41 @@
 .range:focus-visible { outline: none; }
 .range::-webkit-slider-runnable-track {
   height: var(--scrollbar-size);
-  border-radius: 999px;
-  background: var(--scrollbar-rail);
+  background: transparent;
 }
 .range::-moz-range-track {
   height: var(--scrollbar-size);
-  border-radius: 999px;
-  background: var(--scrollbar-rail);
+  background: transparent;
 }
 .range::-webkit-slider-thumb {
   appearance: none;
-  width: clamp(24px, var(--thumb-width, 22%), 100%);
+  width: var(--thumb-width, 24px);
   height: var(--scrollbar-size);
   border: 0;
-  border-radius: 999px;
-  background: var(--scrollbar-highlight);
+  background: transparent;
 }
 .range::-moz-range-thumb {
-  width: 25px;
+  width: var(--thumb-width, 24px);
   height: var(--scrollbar-size);
   border: 0;
+  background: transparent;
+}
+.line {
+  position: absolute;
+  inset: calc(50% - var(--scrollbar-size) / 2) 0 auto;
+  overflow: clip;
+  height: var(--scrollbar-size);
+  border-radius: 999px;
+  background: var(--scrollbar-rail);
+  pointer-events: none;
+}
+.thumb {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inline-size: var(--thumb-width, 24px);
   border-radius: 999px;
   background: var(--scrollbar-highlight);
+  transform: translate3d(var(--thumb-offset, 0px), 0, 0);
 }
-.range:focus-visible::-webkit-slider-thumb { background: #f3f5ff; }
-.range:focus-visible::-moz-range-thumb { background: #f3f5ff; }
+.range:focus-visible + .line .thumb { background: #f3f5ff; }
