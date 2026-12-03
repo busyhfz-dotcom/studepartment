@@ -16,7 +16,7 @@ import { entryKind, entryDeadlineLabel as deadlineLabel, entryLabels as kindLabe
 import { BrandSymbol } from "@/components/design/research-art";
 import { ScientificBackdrop } from "@/components/design/scientific-backdrop";
 import { BackgroundMotionButton, MicroscopyBackdrop } from "@/components/design/microscopy-backdrop";
-import { MobileScrollbar } from "@/components/design/mobile-scrollbar";
+import { HorizontalScrollbar } from "@/components/design/horizontal-scrollbar";
 import { OpportunityLocationPicker } from "@/components/forms/opportunity-location-picker";
 import { OpportunityFilterSelect } from "@/components/forms/opportunity-filter-select";
 import { LocationFeature } from "@/components/opportunities/location-feature";
@@ -336,7 +336,7 @@ function StartJourney({ ticker }: StartOptions) {
               </div>
             </div>
           </nav>
-          <MobileScrollbar target={categoryRail} controls="opportunity-categories" label="Scroll opportunity categories" />
+          <HorizontalScrollbar target={categoryRail} controls="opportunity-categories" label="Scroll opportunity categories" />
           <div className={styles.routeLinks}><Link href="/opportunities/directory">Programme & conference directory</Link></div>
 
           {kind==='masters-scholarship' && <aside className={styles.sourceGuidance}><strong>Consider the programme as well as the award.</strong><p>DAAD programmes are included in these results. Erasmus Mundus funding is offered through individual consortia; check each programme’s current scholarship availability.</p><a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank" rel="noopener noreferrer">Explore the official Erasmus Mundus catalogue</a></aside>}

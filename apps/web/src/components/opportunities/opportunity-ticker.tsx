@@ -7,7 +7,7 @@ import { OpportunityLocationPicker } from "@/components/forms/opportunity-locati
 import { OpportunityFilterSelect } from "@/components/forms/opportunity-filter-select";
 import { deadlineClosingSoon, opportunitySubjects } from "@/lib/opportunity-filters";
 import { ControlIcon } from "@/components/design/control-icon";
-import { MobileScrollbar, useMobileScrollLayout } from "@/components/design/mobile-scrollbar";
+import { HorizontalScrollbar } from "@/components/design/horizontal-scrollbar";
 import { ShareOpportunity } from "./share-opportunity";
 import { OpportunitySignals } from "./opportunity-signals";
 import { ListingActions } from "./listing-actions";
@@ -182,9 +182,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
   const entries = filtering || !ticker.available ? [] : buildEntries(ticker);
   const [selected, setSelected] = useState<TickerEntry | null>(null);
   const [paused, setPaused] = useState(false);
-  const mobile = useMobileScrollLayout();
-  const prefersMotion = useMotionPreference("opportunities");
-  const motionEnabled = prefersMotion && !mobile;
+  const motionEnabled = useMotionPreference("opportunities");
   const playing = motionEnabled && !paused && !selected;
   const scroll = useTickerScroll(playing, entries.length);
 
@@ -203,7 +201,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
         <span>{filtering ? "Updating feed…" : ticker.available ? `Past 30 days · ${ticker.stats.totalPositions.toLocaleString("en")} positions · ${ticker.stats.totalGrants.toLocaleString("en")} grants` : "Feed unavailable"}</span>
         <div className={styles.headingControls} role="group" aria-label="Latest opportunities controls">
         <button type="button" className={styles.personalizeButton} aria-label="Personalize latest opportunities" title="Personalize latest opportunities" aria-controls={filterId} aria-expanded={personalize} onClick={()=>setPersonalize(!personalize)}><ControlIcon name="filter" /></button>
-        {!mobile && scroll.overflowing ? <button
+        {scroll.overflowing ? <button
           type="button"
           className={styles.tickerMotionToggle}
           aria-label={playing ? "Pause opportunity motion" : motionEnabled ? "Resume opportunity motion" : "Play opportunity motion"}
@@ -255,7 +253,6 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
             scroll.startDrag(event);
           }}
           onPointerMove={scroll.moveDrag}
-          onScroll={mobile ? undefined : scroll.showScrollPosition}
           onPointerUp={scroll.endDrag}
           onPointerCancel={scroll.endDrag}
           onLostPointerCapture={scroll.endDrag}
@@ -301,7 +298,8 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
             ))}
           </div>
         </div>
-        <MobileScrollbar target={scroll.viewport} controls="latest-opportunities-track" label="Scroll latest opportunities" />
+        <HorizontalScrollbar target={scroll.viewport} controls="latest-opportunities-track" label="Scroll latest opportunities"
+          onManualScroll={() => setPaused(true)} />
         </>
       ) : (
         <p className={styles.latestLoading}>{filtering ? "Loading your feed…" : ticker.available ? "No recent opportunities match this feed." : "The opportunity feed is unavailable right now."} <Link href="/scanner">Explore official sources in Scanner</Link></p>

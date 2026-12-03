@@ -1,0 +1,45 @@
+.range { display: none; }
+
+.range:not([hidden]) {
+  display: block;
+  appearance: none;
+  box-sizing: border-box;
+  inline-size: calc(100% - 14px);
+  block-size: 15px;
+  margin: -1px 7px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+.range:focus { box-shadow: none; }
+.range:focus-visible { outline: none; }
+.range::-webkit-slider-runnable-track {
+  height: var(--scrollbar-size);
+  border-radius: 999px;
+  background: var(--scrollbar-rail);
+}
+.range::-moz-range-track {
+  height: var(--scrollbar-size);
+  border-radius: 999px;
+  background: var(--scrollbar-rail);
+}
+.range::-webkit-slider-thumb {
+  appearance: none;
+  width: clamp(24px, var(--thumb-width, 22%), 100%);
+  height: var(--scrollbar-size);
+  border: 0;
+  border-radius: 999px;
+  background: var(--scrollbar-highlight);
+}
+.range::-moz-range-thumb {
+  width: 25px;
+  height: var(--scrollbar-size);
+  border: 0;
+  border-radius: 999px;
+  background: var(--scrollbar-highlight);
+}
+.range:focus-visible::-webkit-slider-thumb { background: #f3f5ff; }
+.range:focus-visible::-moz-range-thumb { background: #f3f5ff; }

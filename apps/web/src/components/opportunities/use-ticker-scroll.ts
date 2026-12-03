@@ -112,13 +112,5 @@ export function useTickerScroll(playing: boolean, entryCount: number) {
     event.stopPropagation();
   }
 
-  function showScrollPosition() {
-    const list = viewport.current;
-    const group = firstGroup.current;
-    if (!list || !group || group.offsetWidth <= list.clientWidth) return;
-    const position = Math.max(list.scrollLeft, 0) % group.offsetWidth;
-    list.parentElement?.style.setProperty("--ticker-scroll-position", `${position / group.offsetWidth * 100}%`);
-  }
-
-  return { viewport, firstGroup, overflowing, dragging, setHovered, setFocused, startDrag, moveDrag, endDrag, blockDragClick, showScrollPosition };
+  return { viewport, firstGroup, overflowing, dragging, setHovered, setFocused, startDrag, moveDrag, endDrag, blockDragClick };
 }

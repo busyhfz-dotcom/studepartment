@@ -1,36 +1,20 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore, type RefObject } from "react";
-import styles from "./mobile-scrollbar.module.css";
+import { useEffect, useRef, type RefObject } from "react";
+import styles from "./horizontal-scrollbar.module.css";
 
-const mobileWidth = "(max-width: 700px)";
-
-function subscribeToWidth(callback: () => void) {
-  const media = window.matchMedia(mobileWidth);
-  media.addEventListener("change", callback);
-  return () => media.removeEventListener("change", callback);
-}
-
-export function useMobileScrollLayout() {
-  return useSyncExternalStore(
-    subscribeToWidth,
-    () => window.matchMedia(mobileWidth).matches,
-    () => false,
-  );
-}
-
-export function MobileScrollbar({ target, controls, label }: {
+export function HorizontalScrollbar({ target, controls, label, onManualScroll }: {
   target: RefObject<HTMLElement | null>;
   controls: string;
   label: string;
+  onManualScroll?: () => void;
 }) {
-  const mobile = useMobileScrollLayout();
   const thumb = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const viewport = target.current;
     const input = thumb.current;
-    if (!mobile || !viewport || !input) return;
+    if (!viewport || !input) return;
 
     const syncPosition = () => {
       const max = viewport.scrollWidth - viewport.clientWidth;
@@ -41,8 +25,8 @@ export function MobileScrollbar({ target, controls, label }: {
     const measure = () => {
       const overflow = viewport.scrollWidth - viewport.clientWidth > 1;
       input.hidden = !overflow;
-      if (overflow) viewport.dataset.mobileScrollbar = "";
-      else delete viewport.dataset.mobileScrollbar;
+      if (overflow) viewport.dataset.horizontalScrollbar = "";
+      else delete viewport.dataset.horizontalScrollbar;
       input.dir = window.getComputedStyle(viewport).direction;
       input.style.setProperty("--thumb-width", `${100 * viewport.clientWidth / Math.max(1, viewport.scrollWidth)}%`);
       syncPosition();
@@ -65,10 +49,10 @@ export function MobileScrollbar({ target, controls, label }: {
       mutations.disconnect();
       resize.disconnect();
       viewport.removeEventListener("scroll", syncPosition);
-      delete viewport.dataset.mobileScrollbar;
+      delete viewport.dataset.horizontalScrollbar;
       input.hidden = true;
     };
-  }, [mobile, target]);
+  }, [target]);
 
   return (
     <input
@@ -81,9 +65,11 @@ export function MobileScrollbar({ target, controls, label }: {
       defaultValue={0}
       aria-controls={controls}
       aria-label={label}
+      onPointerDown={onManualScroll}
       onInput={event => {
         const viewport = target.current;
         if (!viewport) return;
+        onManualScroll?.();
         const input = event.currentTarget;
         const direction = input.dir === "rtl" ? -1 : 1;
         viewport.scrollLeft = direction * (viewport.scrollWidth - viewport.clientWidth) * input.valueAsNumber / 100;
