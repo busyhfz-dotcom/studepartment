@@ -75,20 +75,6 @@ select::picker(select) { scrollbar-color: #9caff8 var(--scrollbar-rail); scrollb
 [data-horizontal-scrollbar] { scrollbar-width: none; }
 [data-horizontal-scrollbar]::-webkit-scrollbar { display: none; }
 
-@media (min-width: 1024px) {
-  :root::-webkit-scrollbar { width: 11px; height: 11px; background: #18233f; }
-  :root::-webkit-scrollbar-track { background: #18233f; }
-  :root::-webkit-scrollbar-thumb {
-    min-height: 45px;
-    border: 2px solid #18233f;
-    background: linear-gradient(180deg, #b5c8ff, #9584ee);
-  }
-  :root::-webkit-scrollbar-thumb:hover, :root::-webkit-scrollbar-thumb:active { background: #c9caff; }
-  @supports (-moz-appearance: none) {
-    :root { scrollbar-width: auto; scrollbar-color: #aab8f6 #18233f; }
-  }
-}
-
 /* A calmer, consistent keyboard focus treatment across the site. */
 button:focus-visible,
 a:focus-visible,
