@@ -312,6 +312,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
                       className={styles.tickerArtwork}
                       aria-hidden="true"
                       data-ticker-artwork
+                      data-artwork-ready={!duplicate && index < 2 ? "" : undefined}
                       style={{ "--ticker-art": `url("/images/opportunities/${entry.artwork}.svg")` } as CSSProperties}
                     />
                     <button
