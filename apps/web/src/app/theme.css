@@ -55,6 +55,7 @@ button{transition:background .2s,border-color .2s,color .2s,box-shadow .2s,trans
   --workspace-rule: #cdd9f3;
 }
 *::-webkit-scrollbar { width: var(--scrollbar-size); height: var(--scrollbar-size); background: transparent; }
+:root::-webkit-scrollbar, body::-webkit-scrollbar { width: calc(2 * var(--scrollbar-size)); }
 *::-webkit-scrollbar-track { background: var(--scrollbar-rail); }
 *::-webkit-scrollbar-corner { background: transparent; }
 *::-webkit-scrollbar-button { display: none; }
