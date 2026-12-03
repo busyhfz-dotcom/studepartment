@@ -27,6 +27,7 @@ type TickerEntry = {
   deadline: string | null;
   deadlinePrecision?: string;
   deadlineLabel: string;
+  closed?: boolean;
   isNew: boolean;
   saves: number;
   saved: boolean;
@@ -49,6 +50,7 @@ function buildEntries(ticker: PublicOpportunityTicker): TickerEntry[] {
     deadline: item.deadline,
     deadlinePrecision: item.deadlinePrecision,
     deadlineLabel: item.deadlineLabel,
+    closed: item.closed,
     isNew: Boolean(item.isNew),
     saves: item.saves,
     saved: item.saved,
@@ -63,6 +65,7 @@ function buildEntries(ticker: PublicOpportunityTicker): TickerEntry[] {
     deadline: item.deadline,
     deadlinePrecision: item.deadlinePrecision,
     deadlineLabel: item.deadlineLabel,
+    closed: item.closed,
     isNew: Boolean(item.isNew),
     saves: item.saves,
     saved: item.saved,
@@ -85,9 +88,11 @@ function badgeStatus(deadline: string | null): "urgent" | "soon" | "open" {
 }
 
 const REFRESH_MS = 3 * 60_000;
+const DEFAULT_TICKER_FILTERS = new URLSearchParams({ location: "", subject: "" }).toString();
 
 function tickerSignature(ticker: PublicOpportunityTicker) {
-  const entries = [...ticker.positions, ...ticker.grants].map(({ id, saves, saved, artwork }) => `${id}:${saves}:${saved}:${artwork ?? ""}`);
+  const entries = [...ticker.positions, ...ticker.grants].map(({ id, deadline, saves, saved, artwork, closed }) =>
+    `${id}:${deadline ?? ""}:${saves}:${saved}:${artwork ?? ""}:${Boolean(closed)}`);
   return [ticker.stats.totalPositions, ticker.stats.totalGrants, ...entries].join("|");
 }
 
@@ -111,6 +116,7 @@ function useLiveTicker(initial: PublicOpportunityTicker, location: string, subje
   const [now, setNow] = useState<number | null>(null);
   const lastFetch = useRef(0);
   const signature = useRef(tickerSignature(initial));
+  const lastSuccessfulFilters = useRef(initial.available ? DEFAULT_TICKER_FILTERS : "");
 
   useEffect(() => {
     let cancelled = false;
@@ -123,6 +129,7 @@ function useLiveTicker(initial: PublicOpportunityTicker, location: string, subje
         const body = await response.json() as { success: boolean; data?: PublicOpportunityTicker };
         if (cancelled) return;
         if (!body.success || !body.data?.available) throw new Error("The opportunity feed is unavailable.");
+        lastSuccessfulFilters.current = requestParams;
         setFailed("");
         setShown(requestParams);
         const next = requestParams + tickerSignature(body.data);
@@ -133,7 +140,7 @@ function useLiveTicker(initial: PublicOpportunityTicker, location: string, subje
           setTicker((current) => ({ ...current, lastCollectedAt: body.data!.lastCollectedAt }));
         }
       } catch {
-        if (!cancelled && shown !== requestParams) setFailed(requestParams);
+        if (!cancelled && lastSuccessfulFilters.current !== requestParams) setFailed(requestParams);
       } finally {
         if (!cancelled) setNow(Date.now());
       }
@@ -189,6 +196,31 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
   const motionEnabled = useMotionPreference("opportunities");
   const playing = motionEnabled && !paused && !selected;
   const scroll = useTickerScroll(playing, entries.length);
+  const duplicateTrack = motionEnabled && scroll.overflowing;
+  const artworkKey = entries.map(({ id, artwork }) => `${id}:${artwork}`).join("|");
+  const tickerViewport = scroll.viewport;
+
+  useEffect(() => {
+    const viewport = tickerViewport.current;
+    if (!viewport) return;
+    const artwork = viewport.querySelectorAll("[data-ticker-artwork]:not([data-artwork-ready])");
+    const reveal = (element: Element) => element.setAttribute("data-artwork-ready", "");
+    if (typeof IntersectionObserver === "undefined") {
+      artwork.forEach(reveal);
+      return;
+    }
+
+    // Load only visible art and the next artwork entering the ticker.
+    const observer = new IntersectionObserver(changes => {
+      for (const change of changes) {
+        if (!change.isIntersecting) continue;
+        reveal(change.target);
+        observer.unobserve(change.target);
+      }
+    }, { root: viewport, rootMargin: "0px 72px" });
+    artwork.forEach(element => observer.observe(element));
+    return () => observer.disconnect();
+  }, [tickerViewport, artworkKey, duplicateTrack]);
 
   const countryQuery = location ? "&country=" + encodeURIComponent(location) : "";
   function setFeedFilter(key:"location"|"subject", value:string) {
@@ -265,27 +297,28 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
           onKeyDown={event => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") setPaused(true); }}
         >
           <div ref={scroll.track} className={styles.latestTrack}>
-            {(motionEnabled && scroll.overflowing ? [false, true] : [false]).map((duplicate) => (
+            {(duplicateTrack ? [false, true] : [false]).map((duplicate) => (
               <div className={styles.latestGroup} ref={duplicate ? undefined : scroll.firstGroup} aria-hidden={duplicate || undefined} key={duplicate ? "dup" : "orig"}>
                 {entries.map((entry, index) => {
-                  const status = badgeStatus(entry.deadline);
-                  const label = status === "urgent" ? "Closing soon" : status === "soon" ? "Plan ahead" : "Time to prepare";
+                  const status = entry.closed ? "closed" : badgeStatus(entry.deadline);
+                  const label = status === "closed" ? "Closed" : status === "urgent" ? "Closing soon" : status === "soon" ? "Plan ahead" : "Time to prepare";
                   const item = {
                     id: entry.id, title: entry.title, type: entry.kind === "Grant" ? "grant" : "position",
-                    saves: entry.saves, saved: entry.saved,
+                    saves: entry.saves, saved: entry.saved, closed: entry.closed,
                   };
                   return (
                     <div className={styles.tickerItem} data-kind={item.type} key={`${duplicate ? "dup-" : ""}${entry.id}-${index}`} onPointerMove={followOpportunityEdge}>
                     <span
                       className={styles.tickerArtwork}
                       aria-hidden="true"
+                      data-ticker-artwork
                       style={{ "--ticker-art": `url("/images/opportunities/${entry.artwork}.svg")` } as CSSProperties}
                     />
                     <button
                       type="button"
                       className={styles.latestRow}
                       tabIndex={duplicate ? -1 : undefined}
-                      aria-label={`${entry.kind}: ${entry.title}, ${entry.deadlineLabel}`}
+                      aria-label={`${entry.kind}: ${entry.title}, ${entry.closed ? "closed, " : ""}${entry.deadlineLabel}`}
                       onClick={() => setSelected(entry)}
                     >
                       <span>
@@ -301,7 +334,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
                         <small><Institution name={entry.organization} website={entry.organizationWebsite} /></small>
                       </span>
                       <span className={`${styles.deadline} ${styles[status]}`}>
-                        <span className={styles.badge} data-urgent={deadlineClosingSoon(entry.deadline, entry.deadlinePrecision)}>{label}</span>
+                        <span className={styles.badge} data-urgent={!entry.closed && deadlineClosingSoon(entry.deadline, entry.deadlinePrecision)}>{label}</span>
                         <time>{entry.deadlineLabel}</time>
                       </span>
                     </button>
@@ -332,10 +365,10 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
           </div>
           <h3>{selected.title}</h3>
           <p><Institution name={selected.organization} website={selected.organizationWebsite} /></p>
-          <div className={styles.detailDeadline}>{selected.deadlineLabel}</div>
+          <div className={styles.detailDeadline}>{selected.closed ? "Closed · " : ""}{selected.deadlineLabel}</div>
           <div className={styles.detailActions}>
             <ListingActions
-              item={{id:selected.id,title:selected.title,type:selected.kind==='Grant'?'grant':'position',deadline:selected.deadline,deadlinePrecision:selected.deadlinePrecision}}
+              item={{id:selected.id,title:selected.title,type:selected.kind==='Grant'?'grant':'position',deadline:selected.deadline,deadlinePrecision:selected.deadlinePrecision,closed:selected.closed}}
               primary={<Link href={`/start?step=detail&kind=${selected.kind === "Grant" ? "grant" : "position"}&opportunity=${encodeURIComponent(selected.id)}${countryQuery}`}>Review this opportunity</Link>}
             />
           </div>

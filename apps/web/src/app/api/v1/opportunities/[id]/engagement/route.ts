@@ -2,7 +2,7 @@ import { getDb } from "@studepartment/db";
 import { NextResponse, type NextRequest } from "next/server";
 import { getCurrentUser } from "@/server/auth/current-user";
 import { consumeClientRateLimit, consumeRateLimit, RateLimitExceededError, rateLimitErrorResponse } from "@/server/security/rate-limit";
-import { activeOpportunityWhere } from "@/server/opportunities/countries";
+import { visibleOpportunityWhere } from "@/server/opportunities/countries";
 import { removeSavedOpportunity, saveOpportunity, SavedOpportunityError } from "@/server/opportunities/saved-opportunities";
 
 type Context = { params: Promise<{ id: string }> };
@@ -11,7 +11,7 @@ const headers = { "Cache-Control": "private, no-store" };
 async function counts(id: string, userId?: string, existing = false) {
   const db = getDb();
   const row = await db.opportunity.findFirst({
-    where: { id, ...(existing ? {} : activeOpportunityWhere(new Date(), true)) },
+    where: { id, ...(existing ? {} : visibleOpportunityWhere(new Date(), true)) },
     select: { viewCount: true, _count: { select: { savedBy: true } },
       ...(userId ? { savedBy: { where: { userId }, select: { userId: true }, take: 1 } } : {}) },
   });
@@ -33,7 +33,7 @@ export async function POST(request: NextRequest, { params }: Context) {
     if (input?.action === "view") {
       await consumeClientRateLimit(request, "opportunities:view", { windowSeconds: 60, max: 45 });
       const updated = await db.opportunity.updateMany({
-        where: { id, ...activeOpportunityWhere(new Date(), true) }, data: { viewCount: { increment: 1 } },
+        where: { id, ...visibleOpportunityWhere(new Date(), true) }, data: { viewCount: { increment: 1 } },
       });
       if (!updated.count) return NextResponse.json({ success: false }, { status: 404, headers });
       return counts(id, (await getCurrentUser())?.id);
@@ -44,7 +44,7 @@ export async function POST(request: NextRequest, { params }: Context) {
     const user = await getCurrentUser();
     if (!user) return NextResponse.json({ success: false }, { status: 401, headers });
     await consumeRateLimit("saved-opportunities:write", "user:" + user.id, { windowSeconds: 3600, max: 300 });
-    const found = await db.opportunity.findFirst({ where: { id, ...(input.saved ? activeOpportunityWhere(new Date(), true) : {}) }, select: { id: true } });
+    const found = await db.opportunity.findFirst({ where: { id, ...(input.saved ? visibleOpportunityWhere(new Date(), true) : {}) }, select: { id: true } });
     if (!found) return NextResponse.json({ success: false }, { status: 404, headers });
     if (input.saved) {
       await saveOpportunity({ opportunityId: id }, false);

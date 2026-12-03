@@ -1,9 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 165" fill="none" stroke="#c3d9ff" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
-  <defs><linearGradient id="wash" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#9bbff5" stop-opacity=".58"/><stop offset="1" stop-color="#6f8fcc" stop-opacity=".13"/></linearGradient></defs>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 178" fill="none" stroke="#c3d9ff" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="ticker-left"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".69" stop-color="#fff"/></linearGradient>
+    <linearGradient id="ticker-bottom" x2="0" y2="1"><stop offset=".57" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="ticker-haze" cx=".86" cy=".45" r=".65">
+      <stop stop-color="#769bf4" stop-opacity=".24"/>
+      <stop offset=".52" stop-color="#769bf4" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#769bf4" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="ticker-side-fade"><rect width="170" height="178" fill="url(#ticker-left)"/></mask>
+    <mask id="ticker-base-fade"><rect width="170" height="178" fill="url(#ticker-bottom)"/></mask>
+    <filter id="ticker-soften" x="-4%" y="-4%" width="108%" height="108%">
+      <feGaussianBlur stdDeviation=".58"/>
+    </filter>
+  </defs>
+  <g mask="url(#ticker-side-fade)"><g mask="url(#ticker-base-fade)">
+    <rect width="170" height="178" fill="url(#ticker-haze)" stroke="none"/>
+    <g opacity=".34" filter="url(#ticker-soften)">
+      <defs><linearGradient id="wash" x1="0%" y1="0%" x2="95%" y2="100%"><stop stop-color="#9bbff5" stop-opacity=".58"/><stop offset="1" stop-color="#6f8fcc" stop-opacity=".13"/></linearGradient></defs>
   <g opacity=".36" stroke-width=".7"><path d="M37 33h16m-8-8v16M149 32v10m-5-5h10M27 130h25m-13-5v10"/><path d="M61 145h26m-16 5h19m51-7h14" opacity=".8"/></g><g opacity=".64" stroke-width="1">
       <path d="M27 58c24 8 41-24 64-21s29 15 49 10 24-9 32-6" transform="translate(0 0)"/><path d="M27 58c24 8 41-24 64-21s29 15 49 10 24-9 32-6" transform="translate(0 10)"/><path d="M27 58c24 8 41-24 64-21s29 15 49 10 24-9 32-6" transform="translate(0 20)"/><path d="M27 58c24 8 41-24 64-21s29 15 49 10 24-9 32-6" transform="translate(0 30)"/><path d="M27 58c24 8 41-24 64-21s29 15 49 10 24-9 32-6" transform="translate(0 40)"/><path d="M27 58c24 8 41-24 64-21s29 15 49 10 24-9 32-6" transform="translate(0 50)"/>
       </g>
       <path d="m61 94 23-22 18 11 26-28 22 25-15 26-33-23-10 34-31-23m74 12 10 24" stroke-dasharray="3 3"/>
       <circle cx="61" cy="94" r="3" fill="url(#wash)"/><circle cx="84" cy="72" r="3" fill="url(#wash)"/><circle cx="102" cy="83" r="3" fill="url(#wash)"/><circle cx="128" cy="55" r="3" fill="url(#wash)"/><circle cx="150" cy="80" r="3" fill="url(#wash)"/><circle cx="135" cy="106" r="3" fill="url(#wash)"/><circle cx="92" cy="117" r="3" fill="url(#wash)"/><circle cx="145" cy="130" r="3" fill="url(#wash)"/>
       <circle cx="128" cy="55" r="14" opacity=".71"/><circle cx="128" cy="55" r="20" stroke-width=".7" opacity=".52"/><circle cx="102" cy="83" r="9" opacity=".54"/>
+    </g>
+  </g></g>
 </svg>

@@ -398,7 +398,7 @@ function StartJourney({ ticker }: StartOptions) {
                     {item.researchInterests.length ? <p className={styles.subjects} data-original-content>{item.researchInterests.slice(0, 4).join(" · ")}</p> : null}
                     {item.publishedEligibility ? <p className={styles.subjects}><strong>Eligibility</strong> · <ListingEligibility item={item} /></p> : null}
                     {item.competition ? <p className={styles.subjects}><Competition item={item} /></p> : null}
-                    <a className={styles.applyNow} href={item.applicationUrl || item.sourceUrl} target="_blank" rel="noopener noreferrer">Apply now</a>
+                    {item.closed ? null : <a className={styles.applyNow} href={item.applicationUrl || item.sourceUrl} target="_blank" rel="noopener noreferrer">Apply now</a>}
                   </div>
                   <div className={styles.resultSignals}><OpportunitySignals item={item} /></div>
                   <div className={styles.resultSide}>
@@ -481,8 +481,8 @@ function StartJourney({ ticker }: StartOptions) {
                   </ul>
                 </>
               ) : null}
-              <a className={styles.official} href={applyHref} target="_blank" rel="noopener noreferrer">
-                Apply now
+              <a className={styles.official} href={selected.closed ? selected.sourceUrl : applyHref} target="_blank" rel="noopener noreferrer">
+                {selected.closed ? "Review original source" : "Apply now"}
               </a>
               <p className={styles.smallprint}>
                 Source: {selected.source.name} · last verified {new Date(selected.lastVerifiedAt).toLocaleDateString()}

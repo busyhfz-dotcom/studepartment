@@ -25,6 +25,7 @@ export function useTickerScroll(playing: boolean, entryCount: number) {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [dragging, setDragging] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     const list = viewport.current;
@@ -48,8 +49,26 @@ export function useTickerScroll(playing: boolean, entryCount: number) {
 
   useEffect(() => {
     const list = viewport.current;
+    if (!list) return;
+    let onScreen = typeof IntersectionObserver === "undefined";
+    const syncVisibility = () => setVisible(onScreen && !document.hidden);
+    const observer = onScreen ? undefined : new IntersectionObserver(([entry]) => {
+      onScreen = entry.isIntersecting;
+      syncVisibility();
+    });
+    observer?.observe(list);
+    document.addEventListener("visibilitychange", syncVisibility);
+    syncVisibility();
+    return () => {
+      observer?.disconnect();
+      document.removeEventListener("visibilitychange", syncVisibility);
+    };
+  }, [entryCount]);
+
+  useEffect(() => {
+    const list = viewport.current;
     const row = track.current;
-    if (!list || !row || !overflowing || !playing || hovered || focused || dragging) return;
+    if (!list || !row || !overflowing || !playing || !visible || hovered || focused || dragging) return;
     const playback = motion.current;
 
     let offset = Math.max(0, list.scrollLeft);
@@ -81,7 +100,7 @@ export function useTickerScroll(playing: boolean, entryCount: number) {
       row.style.removeProperty("transform");
       playback.update?.();
     };
-  }, [playing, overflowing, hovered, focused, dragging]);
+  }, [playing, overflowing, visible, hovered, focused, dragging]);
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
     suppressClick.current = false;

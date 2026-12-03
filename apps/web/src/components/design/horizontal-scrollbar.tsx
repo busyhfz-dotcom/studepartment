@@ -31,6 +31,9 @@ export function HorizontalScrollbar({ target, controls, label, onManualScroll, m
       input.value = String(position * 100);
       rail.style.setProperty("--thumb-offset", `${position * travel * (rtl ? -1 : 1)}px`);
     };
+    const syncManualPosition = () => {
+      if (playback?.position == null) syncPosition();
+    };
 
     const measure = () => {
       max = viewport.scrollWidth - viewport.clientWidth;
@@ -56,14 +59,14 @@ export function HorizontalScrollbar({ target, controls, label, onManualScroll, m
     const mutations = new MutationObserver(observeChildren);
     mutations.observe(viewport, { childList: true, subtree: true });
     mutations.observe(document.documentElement, { attributes: true, attributeFilter: ["dir"] });
-    viewport.addEventListener("scroll", syncPosition, { passive: true });
+    viewport.addEventListener("scroll", syncManualPosition, { passive: true });
     if (playback) playback.update = syncPosition;
     observeChildren();
 
     return () => {
       mutations.disconnect();
       resize.disconnect();
-      viewport.removeEventListener("scroll", syncPosition);
+      viewport.removeEventListener("scroll", syncManualPosition);
       if (playback) delete playback.update;
       delete viewport.dataset.horizontalScrollbar;
       rail.hidden = true;

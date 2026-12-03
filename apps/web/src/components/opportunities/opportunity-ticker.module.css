@@ -70,6 +70,7 @@
 .urgent .badge { background: #ebecf5; color: #282b44; }
 .soon .badge { background: #4c4d7c; }
 .open .badge { background: #3a3e5b; }
+.closed .badge { color: #e2e5f6; background: #464c65; }
 .tickerShare { position: absolute; inset-block-end: 7px; inset-inline-start: 16px; }
 .tickerBookmark { position: absolute; inset-block-end: 7px; inset-inline-end: 12px; color: #e7dfff; }
 .opportunityDetail { position: absolute; inset: 0; z-index: 2; overflow: auto; padding: 16px 20px; background: #2d315e; border-radius: inherit; }
@@ -233,23 +234,12 @@
   inset: 0 0 0 auto;
   inline-size: min(74%, 228px);
   border-radius: inherit;
-  overflow: hidden;
   pointer-events: none;
-  background: radial-gradient(ellipse at 86% 44%, #769bf43e, #779deb22 32%, transparent 69%);
-  mask-image: linear-gradient(90deg, transparent, #000 68%), linear-gradient(180deg, #000 52%, transparent 98%);
-  mask-composite: intersect;
+  background-position: right -7px center;
+  background-size: auto 105%;
+  background-repeat: no-repeat;
 }
-.tickerArtwork::after {
-  content: "";
-  position: absolute;
-  inset: 0 0 0 3%;
-  background: var(--ticker-art) right -10px center / auto 105% no-repeat;
-  opacity: .31;
-  filter: blur(.55px);
-}
-.tickerItem[data-kind="grant"] .tickerArtwork {
-  background: radial-gradient(ellipse at 86% 45%, #b296ed48, #927acb25 29%, transparent 70%);
-}
+.tickerArtwork[data-artwork-ready] { background-image: var(--ticker-art); }
 .tickerItem .latestRow :is(strong, small, time) { text-shadow: 0 1px 5px #15203eeb; }
 
 @media (max-width: 700px) {
@@ -295,8 +285,6 @@
     inset-block: 3px auto;
     inline-size: min(95%, 210px);
     block-size: 77%;
-  }
-  .tickerArtwork::after {
     background-position: right -12px top;
     background-size: 105% auto;
   }

@@ -44,7 +44,7 @@ export function GrantTable({items,params,onReview}:{items:OpportunityResult[];pa
       </tr><tr><td colSpan={2} className={styles.engagementCell}>
         <div className={styles.engagement}>
           <OpportunitySignals item={item}/>
-          <a className={styles.apply} href={item.applicationUrl || item.sourceUrl} target="_blank" rel="noopener noreferrer">Apply now</a>
+          {item.closed ? null : <a className={styles.apply} href={item.applicationUrl || item.sourceUrl} target="_blank" rel="noopener noreferrer">Apply now</a>}
         </div>
       </td></tr></tbody>)}
     </table></div>

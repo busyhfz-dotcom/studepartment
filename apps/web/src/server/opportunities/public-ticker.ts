@@ -4,7 +4,7 @@ import { opportunityRegion, opportunityRegions, opportunitySubjects } from "@/li
 import { positionIllustration, type PositionArtwork } from "@/lib/opportunity-illustration";
 import { getDb } from "@studepartment/db";
 import { getCurrentUser } from "@/server/auth/current-user";
-import { activeOpportunityWhere } from "./countries";
+import { visibleOpportunityWhere } from "./countries";
 
 export type PublicTickerItem = {
   id: string;
@@ -20,6 +20,7 @@ export type PublicTickerItem = {
   saves: number;
   saved: boolean;
   artwork?: PositionArtwork;
+  closed?: boolean;
 };
 
 export type PublicOpportunityTicker = {
@@ -83,7 +84,7 @@ export async function loadPublicOpportunityTicker(
   if (subject === "machine-learning") conditions.push({ methods:{ some:{method:{slug:subject}} } });
   else if (subject) conditions.push({ topics:{ some:{topic:{slug:subject}} } });
   const activeUpcoming = {
-    ...activeOpportunityWhere(now),
+    ...visibleOpportunityWhere(now),
     publishedAt: { gte: cutoff, lte: now },
     AND: conditions,
   };
@@ -138,6 +139,7 @@ export async function loadPublicOpportunityTicker(
     deadline: row.deadline?.toISOString() ?? null,
     deadlinePrecision: row.deadlinePrecision.toLowerCase().replaceAll("_", "-"),
     deadlineLabel: formatDeadline(row.deadline, row.deadlinePrecision),
+    closed: Boolean(row.deadline && row.deadline < now),
     isNew: (row.publishedAt ?? row.firstSeenAt).getTime() >= newSince,
     saves: row._count?.savedBy ?? 0,
     saved: Boolean(userId && row.savedBy?.length),

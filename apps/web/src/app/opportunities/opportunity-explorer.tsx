@@ -418,7 +418,7 @@ export function OpportunityExplorer(_options: { countryCodes: string[] }) {
                     <ListingActions item={opportunity} primary={<a href={opportunity.sourceUrl} rel="noreferrer" target="_blank">Review source</a>} />
                   </div>
                   <a className={styles.secondaryAction} href={"/assistant?opportunity=" + opportunity.id}>Ask assistant</a>
-                  <a className={styles.primaryAction} href={opportunity.applicationUrl ?? opportunity.sourceUrl} rel="noreferrer" target="_blank">Apply now</a>
+                  {opportunity.closed ? null : <a className={styles.primaryAction} href={opportunity.applicationUrl ?? opportunity.sourceUrl} rel="noreferrer" target="_blank">Apply now</a>}
                 </aside>
               </article>
             ))}

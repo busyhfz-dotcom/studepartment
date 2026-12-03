@@ -3,14 +3,14 @@ import { deadlineClosingSoon } from "@/lib/opportunity-filters";
 import { entryDeadlineLabel } from "@/app/start/entry-paths";
 import styles from "./opportunity-actions.module.css";
 
-export function DueDate({ item }: { item: Pick<OpportunityResult, "deadline" | "deadlinePrecision"> }) {
-  const urgent = deadlineClosingSoon(item.deadline, item.deadlinePrecision);
+export function DueDate({ item }: { item: Pick<OpportunityResult, "deadline" | "deadlinePrecision" | "closed"> }) {
+  const urgent = !item.closed && deadlineClosingSoon(item.deadline, item.deadlinePrecision);
   const exact = item.deadlinePrecision === "exact" && item.deadline && Number.isFinite(Date.parse(item.deadline))
     ? new Intl.DateTimeFormat("en", { month:"short", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit", timeZone:"UTC", timeZoneName:"short" }).format(new Date(item.deadline))
     : null;
   return <span className={styles.due} data-urgent={urgent}>
     {urgent ? <span className={styles.dueDot} aria-hidden="true" /> : null}
-    {item.deadline ? "Due " : ""}{exact ?? entryDeadlineLabel(item, "en")}
+    {item.deadline ? item.closed ? "Closed " : "Due " : ""}{exact ?? entryDeadlineLabel(item, "en")}
   </span>;
 }
 

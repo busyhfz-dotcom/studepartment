@@ -42,8 +42,7 @@ test("an empty ticker retains real zero counts and never supplies demo opportuni
 test("a real position does not fabricate a grant feed or overwrite zero totals", async () => {
   const row = { id: "test-position", title: "Synthetic nursing research position", countryCode: "IR", deadline: null, deadlinePrecision: "ROLLING", firstSeenAt: new Date(), organization: { name: "Synthetic Medical Unit" } };
   const db = { opportunity: {
-    findMany: async ({ where }: { where: { OR: unknown[]; type?: unknown; countryCode?: unknown } }) => {
-      assert.equal(where.OR.length, 2);
+    findMany: async ({ where }: { where: { type?: unknown; countryCode?: unknown } }) => {
       if (where.countryCode) return [{ countryCode: "IR" }];
       return where.type === "GRANT" ? [] : [row];
     },
@@ -79,8 +78,33 @@ test("ticker listings and counts use recent publication dates and a 30-day deadl
     assert.deepEqual(filter.OR, [
       { status: { in: ["ACTIVE", "STALE"] }, deadline: { gte: now } },
       { status: "ACTIVE", deadline: null, lastSeenAt: { gte: new Date("2026-10-07T12:00:00Z") } },
+      { status: { in: ["ACTIVE", "STALE", "EXPIRED"] }, deadline: { gt: new Date("2026-11-20T12:00:00Z"), lt: now } },
+      { status: "STALE", deadline: null, lastSeenAt: { gt: new Date("2026-11-20T12:00:00Z") } },
     ]);
   }
+});
+
+test("recently expired opportunities stay visible as closed through the public grace period", async () => {
+  const now = new Date("2026-12-03T12:00:00Z");
+  const recent = new Date("2026-12-02T18:00:00Z");
+  const boundary = new Date("2026-12-02T12:00:00Z");
+  const row = {
+    id: "recently-expired", title: "Doctoral research position", deadline: recent, deadlinePrecision: "EXACT",
+    organization: { name: "Research Unit" }, countryCode: "GB", firstSeenAt: now,
+  };
+  const db = { opportunity: {
+    findMany: async ({ where }: { where: { type?: string | object; OR: { status?: { in?: string[] }; deadline?: { gt?: Date; lt?: Date } }[] } }) => {
+      if (!where.type || where.type === "GRANT") return [];
+      const rule = where.OR.find(entry => entry.status?.in?.includes("EXPIRED"));
+      assert.deepEqual(rule?.deadline, { gt: boundary, lt: now });
+      return [row];
+    },
+    count: async ({ where }: { where: { type: unknown } }) => where.type === "GRANT" ? 0 : 1,
+    aggregate: async () => ({ _max: { lastSeenAt: now } }),
+  } } as unknown as Parameters<typeof loadPublicOpportunityTicker>[0];
+  const ticker = await loadPublicOpportunityTicker(db, now);
+  assert.equal(ticker.positions[0].closed, true);
+  assert.equal(ticker.stats.totalPositions, 1);
 });
 
 test("ticker always returns aggregate saves and returns a bookmark only for the current viewer", async () => {

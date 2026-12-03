@@ -1,5 +1,22 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 178" fill="none" stroke="#c3a9ff" stroke-linecap="round" stroke-linejoin="round">
-  <g stroke-width="1">
+  <defs>
+    <linearGradient id="ticker-left"><stop stop-color="#fff" stop-opacity="0"/><stop offset=".69" stop-color="#fff"/></linearGradient>
+    <linearGradient id="ticker-bottom" x2="0" y2="1"><stop offset=".57" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <radialGradient id="ticker-haze" cx=".86" cy=".45" r=".65">
+      <stop stop-color="#af93ec" stop-opacity=".24"/>
+      <stop offset=".52" stop-color="#af93ec" stop-opacity=".10"/>
+      <stop offset="1" stop-color="#af93ec" stop-opacity="0"/>
+    </radialGradient>
+    <mask id="ticker-side-fade"><rect width="170" height="178" fill="url(#ticker-left)"/></mask>
+    <mask id="ticker-base-fade"><rect width="170" height="178" fill="url(#ticker-bottom)"/></mask>
+    <filter id="ticker-soften" x="-4%" y="-4%" width="108%" height="108%">
+      <feGaussianBlur stdDeviation=".58"/>
+    </filter>
+  </defs>
+  <g mask="url(#ticker-side-fade)"><g mask="url(#ticker-base-fade)">
+    <rect width="170" height="178" fill="url(#ticker-haze)" stroke="none"/>
+    <g opacity=".33" filter="url(#ticker-soften)">
+      <g stroke-width="1">
     <path d="M-1 62c28 4 39-41 73-43 24-1 34 19 53 21 17 2 32-16 46-13"/>
     <path d="M-3 71c36 5 45-39 77-41 25-2 34 17 53 18 17 1 32-13 44-12"/>
     <path d="M3 82c34 2 45-35 74-39 21-2 31 14 49 14s31-10 45-10"/>
@@ -23,4 +40,6 @@
     <rect x="126" y="60" width="20" height="20" rx="5" fill="#9682d5"/>
     <path d="M131 70h10m-5-5v10" stroke-width="2"/>
   </g>
+    </g>
+  </g></g>
 </svg>

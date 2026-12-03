@@ -12,7 +12,7 @@ import { OpportunitySignals } from "@/components/opportunities/opportunity-signa
 import { getSiteUrl } from "@/lib/site";
 import { getShellViewer } from "@/server/auth/shell-viewer";
 import { grantDetails } from "@/server/opportunities/grant-details";
-import { activeOpportunityWhere } from "@/server/opportunities/countries";
+import { visibleOpportunityWhere } from "@/server/opportunities/countries";
 import { publishedFacts } from "@/server/opportunities/published-facts";
 import styles from "./detail.module.css";
 
@@ -31,12 +31,12 @@ const typeLabels: Record<string, string> = {
 };
 const fundingTypes = new Set(["GRANT", "MASTERS_SCHOLARSHIP", "PHD_SCHOLARSHIP", "MD_SCHOLARSHIP"]);
 
-/** One public, indexable page per listing that is open and still present at its source. */
+/** Keep recently closed listings readable during the public grace period. */
 const loadOpportunity = cache(async (id: string) => {
   if (!/^[a-zA-Z0-9_-]{8,64}$/.test(id)) return null;
   const now = new Date();
-  return getDb().opportunity.findFirst({
-    where: { ...activeOpportunityWhere(now, true), id },
+  const opportunity = await getDb().opportunity.findFirst({
+    where: { ...visibleOpportunityWhere(now, true), id },
     select: {
       id: true, type: true, title: true, description: true, city: true, countryCode: true,
       deadline: true, deadlinePrecision: true, sourceUrl: true, applicationUrl: true, sourceName: true,
@@ -47,6 +47,7 @@ const loadOpportunity = cache(async (id: string) => {
       provenance: { select: { metadata: true }, orderBy: { observedAt: "desc" }, take: 1 },
     },
   });
+  return opportunity ? { ...opportunity, closed: Boolean(opportunity.deadline && opportunity.deadline < now) } : null;
 });
 
 function summary(text: string | null, length: number) {
@@ -67,6 +68,7 @@ export async function generateMetadata({ params }: { params: Promise<{ id: strin
   return {
     title,
     description,
+    ...(opportunity.closed ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: `/opportunities/${opportunity.id}` },
     openGraph: { title, description, type: "article", url: `/opportunities/${opportunity.id}` },
   };
@@ -126,7 +128,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
 
   return (
     <ProductShell {...viewer}>
-      <script type="application/ld+json" nonce={requestHeaders.get("x-nonce") ?? undefined} dangerouslySetInnerHTML={{ __html: structuredJson }} />
+      {opportunity.closed ? null : <script type="application/ld+json" nonce={requestHeaders.get("x-nonce") ?? undefined} dangerouslySetInnerHTML={{ __html: structuredJson }} />}
       <article className={styles.shell}>
         <nav className={styles.crumbs} aria-label="Breadcrumb">
           <Link href="/opportunities">Opportunities</Link>
@@ -144,7 +146,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
 
         <dl className={styles.facts}>
           <div>
-            <dt>Due</dt>
+            <dt>{opportunity.closed ? "Closed" : "Due"}</dt>
             <dd>{opportunity.deadlinePrecision === "ROLLING" ? "Rolling" : opportunity.deadline ? formatDate(opportunity.deadline) : "Not published"}</dd>
           </div>
           <div>
@@ -166,8 +168,8 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
         <div className={styles.actions}>
           <div className={styles.listingActionGroup}>
             <OpportunitySignals item={{ id: opportunity.id, title: opportunity.title, type: opportunity.type }} recordView />
-            <ListingActions item={{ id: opportunity.id, title: opportunity.title, type: opportunity.type, deadline: opportunity.deadline?.toISOString() ?? null, deadlinePrecision: opportunity.deadlinePrecision.toLowerCase().replaceAll("_", "-") }}
-              primary={<a href={applyUrl} rel="noreferrer" target="_blank">Apply now</a>} />
+            <ListingActions item={{ id: opportunity.id, title: opportunity.title, type: opportunity.type, deadline: opportunity.deadline?.toISOString() ?? null, deadlinePrecision: opportunity.deadlinePrecision.toLowerCase().replaceAll("_", "-"), closed: opportunity.closed }}
+              primary={<a href={opportunity.closed ? opportunity.sourceUrl : applyUrl} rel="noreferrer" target="_blank">{opportunity.closed ? "View source" : "Apply now"}</a>} />
           </div>
           <a className={styles.secondary} href={opportunity.sourceUrl} rel="noreferrer" target="_blank">Review original source</a>
         </div>

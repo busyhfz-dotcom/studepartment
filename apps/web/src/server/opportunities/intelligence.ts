@@ -1,6 +1,6 @@
 import { opportunityRegions, positionRoles } from "@/lib/opportunity-filters";
 import { publishedFacts } from "./published-facts";
-import { activeOpportunityWhere } from "./countries";
+import { visibleOpportunityWhere } from "./countries";
 import { getDb, type Prisma } from "@studepartment/db";
 import type {
   OpportunityFreshness,
@@ -241,7 +241,7 @@ export async function discoverOpportunities(query: OpportunityQuery): Promise<Op
 
   const now = new Date();
   const where: Prisma.OpportunityWhereInput = {
-    ...activeOpportunityWhere(now, query.includeStale),
+    ...visibleOpportunityWhere(now, query.includeStale),
     ...(query.id ? { id: query.id } : {}),
   };
   if (query.types.length) where.type = { in: query.types.map((type) => typeToDb[type]) };
@@ -388,6 +388,13 @@ export async function discoverOpportunities(query: OpportunityQuery): Promise<Op
     const metadata = opportunity.provenance[0]?.metadata;
     const { publishedEligibility, competition, swiss } = publishedFacts(opportunity.sourceUrl, metadata, opportunity.eligibleCountryCodes);
     const grantMetadata = swiss ? { ...(metadata && typeof metadata === "object" ? metadata : {}), awardMax: 375000, awardCurrency: "CHF" } : metadata;
+    const closed = Boolean(opportunity.deadline && opportunity.deadline < now);
+    const grant = opportunity.type === "GRANT" ? grantDetails({
+      sourceName: opportunity.sourceName, sourceRecordId: opportunity.sourceRecordId,
+      sourceUrl: opportunity.sourceUrl, organization: opportunity.organization.name,
+      description: opportunity.description, eligibleCountryCodes: opportunity.eligibleCountryCodes,
+      metadata: grantMetadata,
+    }) : undefined;
     return {
       id: opportunity.id,
       views: opportunity.viewCount,
@@ -395,7 +402,8 @@ export async function discoverOpportunities(query: OpportunityQuery): Promise<Op
       saved: currentUser ? Boolean(opportunity.savedBy?.length) : false,
       publishedEligibility,
       competition,
-      ...(opportunity.type === 'GRANT' ? { grant: grantDetails({sourceName:opportunity.sourceName,sourceRecordId:opportunity.sourceRecordId,sourceUrl:opportunity.sourceUrl,organization:opportunity.organization.name,description:opportunity.description,eligibleCountryCodes:opportunity.eligibleCountryCodes,metadata:grantMetadata}) } : {}),
+      closed,
+      ...(grant ? { grant: { ...grant, status: closed ? "Closed" : grant.status } } : {}),
       type: typeFromDb[opportunity.type],
       title: opportunity.title,
       description: opportunity.description ?? undefined,

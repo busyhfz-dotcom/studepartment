@@ -390,10 +390,11 @@ export type OpportunityResult = {
   views?: number;
   saves?: number;
   saved?: boolean;
+  closed?: boolean;
   publishedEligibility?: string;
   competition?: { label: string; rate: number; basis: string; url: string };
   grant?: {
-    status: 'Open' | 'Upcoming' | 'Check source';
+    status: 'Open' | 'Upcoming' | 'Check source' | 'Closed';
     agency: string;
     region: string;
     regionContext: string;

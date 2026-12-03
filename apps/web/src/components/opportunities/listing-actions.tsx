@@ -9,7 +9,7 @@ export function ListingActions({ item, primary }: { item: ShareableOpportunity; 
     <div className={styles.listingActions} data-listing-actions="">
       <div className={styles.primaryRow}>{primary}</div>
       <ShareOpportunity item={item} />
-      <DeadlineReminder items={[item]} />
+      {item.closed ? null : <DeadlineReminder items={[item]} />}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { getDb, type Prisma } from "@studepartment/db";
-import { activeOpportunityWhere } from "./countries";
+import { activeOpportunityWhere, OPPORTUNITY_REMOVAL_GRACE_MS } from "./countries";
 
 export type OpportunityIngestionSource = {
   type: "INSTITUTIONAL_CAREERS" | "FUNDER" | "LAB_WEBSITE" | "RESEARCH_NETWORK" | "MANUAL" | "IMPORT";
@@ -285,7 +285,7 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
           deadlinePrecision: deadline.precision,
           deadlineTimezone: deadline.timezone,
           sourceUrl: record.sourceUrl,
-          publishedAt,
+          publishedAt: publishedAt ?? undefined,
           lastSeenAt: observedAt,
           lastVerifiedAt: batch.source.verified ? observedAt : undefined,
           eligibleCareerStages,
@@ -352,6 +352,10 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
 
   let markedStale = 0;
   if (batch.completeSnapshot) {
+    const staleBefore = new Date(Math.min(
+      observedAt.getTime() - OPPORTUNITY_REMOVAL_GRACE_MS,
+      batch.staleBefore?.getTime() ?? Infinity,
+    ));
     const result = await db.opportunity.updateMany({
       where: {
         sourceType: batch.source.type,
@@ -359,7 +363,7 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
         sourceRecordId: { notIn: Array.from(seenRecordIds) },
         status: "ACTIVE",
         OR: [{ deadline: null }, { deadline: { lt: observedAt } }],
-        ...(batch.staleBefore ? { lastSeenAt: { lt: batch.staleBefore } } : {}),
+        lastSeenAt: { lt: staleBefore },
       },
       data: { status: "STALE" },
     });
