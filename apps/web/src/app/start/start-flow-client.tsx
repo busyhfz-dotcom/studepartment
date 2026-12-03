@@ -6,7 +6,7 @@ import type { PublicOpportunityTicker } from "@/server/opportunities/public-tick
 import { LanguagePicker } from "@/components/i18n/language-provider";
 
 import Link from "next/link";
-import { Suspense, useEffect, useState, type PointerEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type PointerEvent } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { OpportunityIntelligenceResponse, OpportunityResult } from "@/lib/api-contracts";
 import { readOpportunityPage } from "@/lib/opportunity-pagination";
@@ -16,6 +16,7 @@ import { entryKind, entryDeadlineLabel as deadlineLabel, entryLabels as kindLabe
 import { BrandSymbol } from "@/components/design/research-art";
 import { ScientificBackdrop } from "@/components/design/scientific-backdrop";
 import { BackgroundMotionButton, MicroscopyBackdrop } from "@/components/design/microscopy-backdrop";
+import { MobileScrollbar } from "@/components/design/mobile-scrollbar";
 import { OpportunityLocationPicker } from "@/components/forms/opportunity-location-picker";
 import { OpportunityFilterSelect } from "@/components/forms/opportunity-filter-select";
 import { LocationFeature } from "@/components/opportunities/location-feature";
@@ -104,6 +105,7 @@ export function StartFlow(options: StartOptions) {
 
 function StartJourney({ ticker }: StartOptions) {
   const router = useRouter();
+  const categoryRail = useRef<HTMLElement>(null);
   const searchParams = useSearchParams();
   const requestedStep = searchParams.get("step");
   const step: Step = requestedStep === "browse" || requestedStep === "detail" || requestedStep === "next" || requestedStep === "institutions" ? requestedStep : "welcome";
@@ -281,7 +283,7 @@ function StartJourney({ ticker }: StartOptions) {
         <main className={`${styles.wrap} ${styles.browse}`}>
           {ticker ? <OpportunityTicker ticker={ticker} /> : null}
           <h1 className={styles.srOnly}>Browse research opportunities</h1>
-          <nav className={styles.routeSwitch} data-doctoral-open={doctoralFunding} aria-label="Opportunity type">
+          <nav ref={categoryRail} id="opportunity-categories" className={styles.routeSwitch} data-doctoral-open={doctoralFunding} aria-label="Opportunity type">
             <button
               type="button"
               aria-pressed={isPosition}
@@ -334,12 +336,13 @@ function StartJourney({ ticker }: StartOptions) {
               </div>
             </div>
           </nav>
+          <MobileScrollbar target={categoryRail} controls="opportunity-categories" label="Scroll opportunity categories" />
           <div className={styles.routeLinks}><Link href="/opportunities/directory">Programme & conference directory</Link></div>
 
           {kind==='masters-scholarship' && <aside className={styles.sourceGuidance}><strong>Consider the programme as well as the award.</strong><p>DAAD programmes are included in these results. Erasmus Mundus funding is offered through individual consortia; check each programme’s current scholarship availability.</p><a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank" rel="noopener noreferrer">Explore the official Erasmus Mundus catalogue</a></aside>}
           {kind==='md-phd-scholarship' && <aside className={styles.sourceGuidance}><strong>Support for the physician-scientist route.</strong><p>NIH F30 fellowships support students already enrolled in eligible dual-degree programmes. Check citizenship or residency, enrolment and sponsor requirements. T32 awards fund institutions; trainee places are offered by the participating programmes.</p><a href="https://www.cancer.gov/grants-training/training/funding/f30" target="_blank" rel="noopener noreferrer">Understand the F30 route</a><a href="https://grants.nih.gov/funding/activity-codes/T32" target="_blank" rel="noopener noreferrer">Explore institutional training through T32</a></aside>}
 
-          <div className={styles.filterRow}>
+          <div className={styles.filterRow} data-three-filters={isPosition || isGrant}>
             <input
               className={styles.searchbox}
               aria-label="Search opportunities"

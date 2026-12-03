@@ -185,13 +185,15 @@
     transition: grid-template-rows 240ms var(--ease), opacity 180ms ease, visibility 0s linear 240ms;
   }
   .personalizeReveal[data-open="true"] { transition-delay: 0s; }
-  .heroDesk:has(.latestList[tabindex]) .deskFooter::before {
-    content: "";
-    position: absolute;
-    inset: -1px 5px auto;
-    block-size: 2px;
-    pointer-events: none;
-    background: radial-gradient(ellipse 75px 2px at var(--ticker-scroll-position, 0%) 50%, #b2c6ff 20%, #91aeff 48%, transparent);
+  @media (min-width: 701px) {
+    .heroDesk:has(.latestList[tabindex]) .deskFooter::before {
+      content: "";
+      position: absolute;
+      inset: -1px 5px auto;
+      block-size: 2px;
+      pointer-events: none;
+      background: radial-gradient(ellipse 75px 2px at var(--ticker-scroll-position, 0%) 50%, #b2c6ff 20%, #91aeff 48%, transparent);
+    }
   }
   .opportunityDetail { animation: opportunityPanelArrival 240ms var(--ease) both; }
   @keyframes opportunityPanelArrival {

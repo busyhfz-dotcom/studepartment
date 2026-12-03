@@ -191,3 +191,33 @@ select:focus {
   --feature-ink: #383660;
   --feature-shadow: 0 1px 2px #17233c0a, 0 10px 24px #23234712;
 }
+
+@media (max-width: 700px) {
+  :root {
+    --mobile-scroll-size: 3px;
+    --mobile-scroll-track: #8796d32c;
+    --mobile-scroll-highlight: linear-gradient(90deg, #879bed, #c0d0ff 47%, #9f8ae6);
+  }
+  *::-webkit-scrollbar { width: var(--mobile-scroll-size); height: var(--mobile-scroll-size); background: transparent; }
+  *::-webkit-scrollbar-track { background: var(--mobile-scroll-track); box-shadow: none; }
+  *::-webkit-scrollbar-corner { background: transparent; }
+  *::-webkit-scrollbar-thumb,
+  *::-webkit-scrollbar-thumb:vertical:active,
+  *::-webkit-scrollbar-thumb:vertical:hover {
+    min-width: 22px;
+    min-height: 22px;
+    border: 0;
+    background: linear-gradient(180deg, #879bed, #c0d0ff 47%, #9f8ae6);
+  }
+  *::-webkit-scrollbar-thumb:horizontal,
+  *::-webkit-scrollbar-thumb:horizontal:hover,
+  *::-webkit-scrollbar-thumb:horizontal:active { background: var(--mobile-scroll-highlight); }
+  select::picker(select) { scrollbar-color: #9caff8 var(--mobile-scroll-track); scrollbar-width: thin; }
+
+  @supports (-moz-appearance: none) {
+    * { scrollbar-width: thin; scrollbar-color: #9caff8 var(--mobile-scroll-track); }
+  }
+
+  [data-mobile-scrollbar] { scrollbar-width: none; }
+  [data-mobile-scrollbar]::-webkit-scrollbar { display: none; }
+}
