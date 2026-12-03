@@ -63,6 +63,7 @@
 .latestRow strong { font-size: 14px; line-height: 1.4; }
 .latestRow small { margin-top: 4px; color: #c3c4dc; font-size: 11px; }
 .kind { display: block; margin-bottom: 5px; color: #dbdceb; font-size: 10px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.kindIcon { display: none; }
 .newChip, .badge { display: inline-block; border-radius: 4px; padding: 2px 6px; background: #3e4260; color: #f2f3f9; font-size: 10px; font-weight: 750; }
 .newChip { margin-inline-start: 6px; background: #e9eaf4; color: #282b44; letter-spacing: normal; }
 .deadline { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; font-size: 11px; color: #c3c4dc; }
@@ -224,5 +225,114 @@
 .latestList:not([data-dragging="true"]) .tickerItem:is(:hover,:focus-within) {
   background:radial-gradient(ellipse at var(--opportunity-pointer, 50%) 100%, #7986bf45, transparent 67%),
     linear-gradient(140deg,#3a4571,#30395d);
+}
+
+@media (max-width: 700px) {
+  .heroDesk { border-radius: 20px; }
+  .deskHeading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px 8px;
+    padding: 14px 12px;
+    border-bottom: 0;
+  }
+  .liveLabel { grid-column: 1; grid-row: 1; font-size: 15px; line-height: 1.25; }
+  .deskHeading > span:nth-child(2) {
+    grid-column: 1;
+    grid-row: 2;
+    padding-inline-start: 15px;
+    color: #d3daf5;
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+  .headingControls { grid-column: 2; grid-row: 1 / span 2; }
+
+  .latestList {
+    container-type: inline-size;
+    margin-inline: 12px;
+    border-radius: 12px;
+  }
+  .latestGroup { gap: 8px; }
+  /* Match the gap at the loop seam without making a two-item feed scroll. */
+  .latestTrack:has(> .latestGroup + .latestGroup) .latestGroup { padding-inline-end: 8px; }
+  .tickerItem {
+    --tile-edge: #90b8f5;
+    --tile-fill: linear-gradient(145deg, #314973, #253253 73%);
+    --tile-rule: #a6bfe449;
+    box-sizing: border-box;
+    width: calc((100cqw - 8px) / 2);
+    border: 1px solid var(--tile-rule);
+    border-block-start: 2px solid var(--tile-edge);
+    border-radius: 12px;
+  }
+  .tickerItem:only-child { width: 100cqw; }
+  .tickerItem[data-kind="grant"] {
+    --tile-edge: #bea8fc;
+    --tile-fill: linear-gradient(145deg, #42396c, #302d55 73%);
+    --tile-rule: #c4b5fc4b;
+  }
+  .latestList .tickerItem,
+  .latestList .tickerItem:nth-child(even),
+  .latestList:not([data-dragging="true"]) .tickerItem:is(:hover,:focus-within) { background: var(--tile-fill); }
+  .tickerItem::before {
+    content: "";
+    position: absolute;
+    inset: auto 9px 48px;
+    border-block-start: 1px solid var(--tile-rule);
+    pointer-events: none;
+  }
+  .latestRow {
+    gap: 8px;
+    min-height: 188px;
+    padding: 10px 9px 55px;
+    border-radius: inherit;
+  }
+  .latestRow:hover { background: #ffffff08; }
+  .kind {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px;
+    color: var(--tile-edge);
+    font-size: 9px;
+    letter-spacing: .07em;
+  }
+  .kindIcon { display: block; inline-size: 13px; block-size: 13px; flex: none; }
+  .newChip { margin-inline-start: 0; padding: 1px 3px; font-size: 8px; }
+  .latestRow strong {
+    display: -webkit-box;
+    min-block-size: 2.45em;
+    font-size: 14px;
+    line-height: 1.22;
+    white-space: normal;
+    overflow-wrap: anywhere;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+  .latestRow small { color: #d0d7ee; white-space: normal; font-size: 10.5px; line-height: 1.35; }
+  .latestRow small > span { gap: 5px; }
+  .latestRow small > span > span:last-child {
+    display: -webkit-box;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  .deadline { display: grid; justify-items: start; gap: 4px; margin-block-start: auto; font-size: 10.5px; }
+  .deadline time { color: #dce1f6; overflow-wrap: anywhere; }
+  .deadline .badge { padding: 2px 4px; font-size: 9px; }
+  .tickerShare { inset-inline-start: 6px; inset-block-end: 2px; }
+  .tickerBookmark { inset-inline-end: 5px; inset-block-end: 2px; }
+  .latestList .tickerItem .tickerShare > span > button {
+    inline-size: 44px;
+    block-size: 44px;
+    gap: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: 0;
+  }
+  .latestList .tickerItem .tickerShare > span > button:hover { background: #ffffff12; }
+  .latestList .tickerItem .tickerShare > span > button svg { inline-size: 18px; block-size: 18px; }
+  .deskFooter { gap: 5px 12px; padding: 10px 12px; font-size: 10.5px; }
 }
 

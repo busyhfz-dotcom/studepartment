@@ -271,7 +271,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
                     saves: entry.saves, saved: entry.saved,
                   };
                   return (
-                    <div className={styles.tickerItem} key={`${duplicate ? "dup-" : ""}${entry.id}-${index}`} onPointerMove={followOpportunityEdge}>
+                    <div className={styles.tickerItem} data-kind={item.type} key={`${duplicate ? "dup-" : ""}${entry.id}-${index}`} onPointerMove={followOpportunityEdge}>
                     <button
                       type="button"
                       className={styles.latestRow}
@@ -280,7 +280,14 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
                       onClick={() => setSelected(entry)}
                     >
                       <span>
-                        <span className={styles.kind}>{entry.kind}{entry.isNew ? <b className={styles.newChip}>New</b> : null}</span>
+                        <span className={styles.kind}>
+                          {entry.kind === "Position"
+                            ? <ControlIcon name="role" className={styles.kindIcon} />
+                            : <svg className={styles.kindIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d="M3 9h18l-9-5-9 5Zm2 11h14M7 12v5m5-5v5m5-5v5" />
+                            </svg>}
+                          {entry.kind}{entry.isNew ? <b className={styles.newChip}>New</b> : null}
+                        </span>
                         <strong data-original-content>{entry.title}</strong>
                         <small><Institution name={entry.organization} website={entry.organizationWebsite} /></small>
                       </span>
