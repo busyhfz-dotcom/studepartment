@@ -41,7 +41,7 @@
 .latestList[data-dragging="true"], .latestList[data-dragging="true"] * { cursor: grabbing; user-select: none; }
 .latestTrack { display: flex; width: max-content; }
 .latestGroup { display: flex; }
-.tickerItem { position: relative; width: clamp(235px, 31vw, 330px); border-inline-end: 1px solid #383a6b; }
+.tickerItem { position: relative; isolation: isolate; width: clamp(235px, 31vw, 330px); border-inline-end: 1px solid #383a6b; }
 .latestRow {
   display: flex;
   flex-direction: column;
@@ -227,6 +227,31 @@
     linear-gradient(140deg,#3a4571,#30395d);
 }
 
+.tickerArtwork {
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 0 auto;
+  inline-size: min(74%, 228px);
+  border-radius: inherit;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 86% 44%, #769bf43e, #779deb22 32%, transparent 69%);
+  mask-image: linear-gradient(90deg, transparent, #000 68%), linear-gradient(180deg, #000 52%, transparent 98%);
+  mask-composite: intersect;
+}
+.tickerArtwork::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 3%;
+  background: var(--ticker-art) right -10px center / auto 105% no-repeat;
+  opacity: .31;
+  filter: blur(.55px);
+}
+.tickerItem[data-kind="grant"] .tickerArtwork {
+  background: radial-gradient(ellipse at 86% 45%, #b296ed48, #927acb25 29%, transparent 70%);
+}
+.tickerItem .latestRow :is(strong, small, time) { text-shadow: 0 1px 5px #15203eeb; }
+
 @media (max-width: 700px) {
   .heroDesk { border-radius: 20px; }
   .deskHeading {
@@ -266,6 +291,15 @@
     border-radius: 12px;
   }
   .tickerItem:only-child { width: 100cqw; }
+  .tickerArtwork {
+    inset-block: 3px auto;
+    inline-size: min(95%, 210px);
+    block-size: 77%;
+  }
+  .tickerArtwork::after {
+    background-position: right -12px top;
+    background-size: 105% auto;
+  }
   .tickerItem[data-kind="grant"] {
     --tile-edge: #bea8fc;
     --tile-fill: linear-gradient(145deg, #42396c, #302d55 73%);
@@ -335,4 +369,3 @@
   .latestList .tickerItem .tickerShare > span > button svg { inline-size: 18px; block-size: 18px; }
   .deskFooter { gap: 5px 12px; padding: 10px 12px; font-size: 10.5px; }
 }
-

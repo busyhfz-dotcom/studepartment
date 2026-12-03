@@ -6,6 +6,29 @@ import { retryAfterSeconds } from "../src/lib/retry-after";
 import { effectiveMonthlyPrice, lowestMonthlyPlan, proPlans } from "../src/lib/plans";
 import { parseProfileUpdateInput } from "../src/server/validation/profile";
 import { loadPublicOpportunityTicker } from "../src/server/opportunities/public-ticker";
+import { positionIllustration } from "../src/lib/opportunity-illustration";
+
+test("position art reuses specialty designs and has a neutral fallback", () => {
+  const cases = [
+    { title: "Cancer Research Fellow", artwork: "oncology" },
+    { title: "Postdoc in computational oncology", artwork: "oncology" },
+    { title: "Research Associate", topics: ["parasitology", "microbiology"], artwork: "microbiology" },
+    { title: "Clinical Research Practitioner", topics: ["clinical-trials"], artwork: "clinical" },
+    { title: "Statistical Scientist", artwork: "data" },
+    { title: "Research Fellow", topics: ["oncology"], methods: ["machine-learning"], artwork: "oncology" },
+    { title: "Research Scientist", methods: ["machine-learning"], artwork: "data" },
+    { title: "Research Associate", topics: ["parasitology", "neuroscience"], artwork: "general" },
+    { title: "Research Associate", artwork: "general" },
+  ];
+  for (const { title, topics, methods, artwork } of cases) {
+    assert.equal(positionIllustration(title, topics, methods), artwork, title);
+  }
+  for (const [slug] of researchTopics) {
+    const artwork = positionIllustration("Research Associate", [slug]);
+    assert.notEqual(artwork, "general", slug);
+    assert.match(readFileSync(new URL("../public/images/opportunities/" + artwork + ".svg", import.meta.url), "utf8"), /viewBox=/);
+  }
+});
 
 test("an empty ticker retains real zero counts and never supplies demo opportunities", async () => {
   const db = { opportunity: { findMany: async () => [], count: async () => 0, aggregate: async () => ({ _max: { lastSeenAt: null } }) } } as unknown as Parameters<typeof loadPublicOpportunityTicker>[0];
@@ -29,6 +52,7 @@ test("a real position does not fabricate a grant feed or overwrite zero totals",
   } } as unknown as Parameters<typeof loadPublicOpportunityTicker>[0];
   const ticker = await loadPublicOpportunityTicker(db);
   assert.equal(ticker.positions[0].id, row.id);
+  assert.equal(ticker.positions[0].artwork, "clinical");
   assert.equal(ticker.positions[0].isNew, true, "a listing collected today is flagged as new");
   assert.ok(ticker.lastCollectedAt);
   assert.deepEqual(ticker.grants, []);

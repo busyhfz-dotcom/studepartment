@@ -1,6 +1,7 @@
 import type { Prisma } from "@studepartment/db";
 import { isCountryCode } from "@/lib/countries";
 import { opportunityRegion, opportunityRegions, opportunitySubjects } from "@/lib/opportunity-filters";
+import { positionIllustration, type PositionArtwork } from "@/lib/opportunity-illustration";
 import { getDb } from "@studepartment/db";
 import { getCurrentUser } from "@/server/auth/current-user";
 import { activeOpportunityWhere } from "./countries";
@@ -18,6 +19,7 @@ export type PublicTickerItem = {
   isNew: boolean;
   saves: number;
   saved: boolean;
+  artwork?: PositionArtwork;
 };
 
 export type PublicOpportunityTicker = {
@@ -104,7 +106,11 @@ export async function loadPublicOpportunityTicker(
       where: { ...activeUpcoming, type: { notIn: ["GRANT", "MASTERS_SCHOLARSHIP", "PHD_SCHOLARSHIP", "MD_SCHOLARSHIP"] } },
       orderBy: newestFirst,
       take: 8,
-      select: itemSelection,
+      select: {
+        ...itemSelection,
+        topics: { select: { topic: { select: { slug: true } } } },
+        methods: { select: { method: { select: { slug: true } } } },
+      },
     }),
     db.opportunity.findMany({
       where: { ...activeUpcoming, type: "GRANT" },
@@ -123,27 +129,33 @@ export async function loadPublicOpportunityTicker(
   ]);
   const newSince = now.getTime() - 86_400_000;
 
-  const map = (rows: typeof positions): PublicTickerItem[] =>
-    rows.map((row) => ({
-      id: row.id,
-      title: row.title,
-      organization: row.organization.name,
-      organizationWebsite: row.organization.website,
-      countryCode: row.countryCode,
-      deadline: row.deadline?.toISOString() ?? null,
-      deadlinePrecision: row.deadlinePrecision.toLowerCase().replaceAll("_", "-"),
-      deadlineLabel: formatDeadline(row.deadline, row.deadlinePrecision),
-      isNew: (row.publishedAt ?? row.firstSeenAt).getTime() >= newSince,
-      saves: row._count?.savedBy ?? 0,
-      saved: Boolean(userId && row.savedBy?.length),
-    }));
+  const mapItem = (row: typeof grants[number]): PublicTickerItem => ({
+    id: row.id,
+    title: row.title,
+    organization: row.organization.name,
+    organizationWebsite: row.organization.website,
+    countryCode: row.countryCode,
+    deadline: row.deadline?.toISOString() ?? null,
+    deadlinePrecision: row.deadlinePrecision.toLowerCase().replaceAll("_", "-"),
+    deadlineLabel: formatDeadline(row.deadline, row.deadlinePrecision),
+    isNew: (row.publishedAt ?? row.firstSeenAt).getTime() >= newSince,
+    saves: row._count?.savedBy ?? 0,
+    saved: Boolean(userId && row.savedBy?.length),
+  });
 
   return {
     available: true,
     generatedAt: now.toISOString(),
     lastCollectedAt: latest._max.lastSeenAt?.toISOString() ?? null,
-    positions: map(positions),
-    grants: map(grants),
+    positions: positions.map(row => ({
+      ...mapItem(row),
+      artwork: positionIllustration(
+        row.title,
+        row.topics?.map(({ topic }) => topic.slug),
+        row.methods?.map(({ method }) => method.slug),
+      ),
+    })),
+    grants: grants.map(mapItem),
     stats: {
       totalPositions,
       totalGrants,

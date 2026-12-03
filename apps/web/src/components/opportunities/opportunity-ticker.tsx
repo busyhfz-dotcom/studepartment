@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useId, useRef, useState, type PointerEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { PublicOpportunityTicker } from "@/server/opportunities/public-ticker";
 import { OpportunityLocationPicker } from "@/components/forms/opportunity-location-picker";
 import { OpportunityFilterSelect } from "@/components/forms/opportunity-filter-select";
 import { deadlineClosingSoon, opportunitySubjects } from "@/lib/opportunity-filters";
+import type { PositionArtwork } from "@/lib/opportunity-illustration";
 import { ControlIcon } from "@/components/design/control-icon";
 import { HorizontalScrollbar } from "@/components/design/horizontal-scrollbar";
 import { ShareOpportunity } from "./share-opportunity";
@@ -19,6 +20,7 @@ import styles from "./opportunity-ticker.module.css";
 type TickerEntry = {
   id: string;
   kind: "Position" | "Grant";
+  artwork: PositionArtwork | "grant";
   title: string;
   organization: string;
   organizationWebsite?: string | null;
@@ -40,6 +42,7 @@ function buildEntries(ticker: PublicOpportunityTicker): TickerEntry[] {
   const positions: TickerEntry[] = ticker.positions.map((item) => ({
     id: item.id,
     kind: "Position",
+    artwork: item.artwork ?? "general",
     title: item.title,
     organization: item.countryCode ? `${item.organization} · ${item.countryCode}` : item.organization,
     organizationWebsite: item.organizationWebsite,
@@ -53,6 +56,7 @@ function buildEntries(ticker: PublicOpportunityTicker): TickerEntry[] {
   const grants: TickerEntry[] = ticker.grants.map((item) => ({
     id: item.id,
     kind: "Grant",
+    artwork: "grant",
     title: item.title,
     organization: item.countryCode ? `${item.organization} · ${item.countryCode}` : item.organization,
     organizationWebsite: item.organizationWebsite,
@@ -83,7 +87,7 @@ function badgeStatus(deadline: string | null): "urgent" | "soon" | "open" {
 const REFRESH_MS = 3 * 60_000;
 
 function tickerSignature(ticker: PublicOpportunityTicker) {
-  const entries = [...ticker.positions, ...ticker.grants].map(({ id, saves, saved }) => `${id}:${saves}:${saved}`);
+  const entries = [...ticker.positions, ...ticker.grants].map(({ id, saves, saved, artwork }) => `${id}:${saves}:${saved}:${artwork ?? ""}`);
   return [ticker.stats.totalPositions, ticker.stats.totalGrants, ...entries].join("|");
 }
 
@@ -272,6 +276,11 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
                   };
                   return (
                     <div className={styles.tickerItem} data-kind={item.type} key={`${duplicate ? "dup-" : ""}${entry.id}-${index}`} onPointerMove={followOpportunityEdge}>
+                    <span
+                      className={styles.tickerArtwork}
+                      aria-hidden="true"
+                      style={{ "--ticker-art": `url("/images/opportunities/${entry.artwork}.svg")` } as CSSProperties}
+                    />
                     <button
                       type="button"
                       className={styles.latestRow}
