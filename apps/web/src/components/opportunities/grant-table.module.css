@@ -55,7 +55,7 @@
 }
 .srOnly { white-space: nowrap; }
 .scroll th, .scroll td { padding: 9px; text-align: start; overflow-wrap: anywhere; }
-.scroll th { background: #364166; color: #e3e7fb; font-size: 11px; font-weight: 750; }
+.scroll th { background: #364166; color: #e3e7fb; font-size: 11px; font-weight: 750; letter-spacing: normal; }
 .scroll td { min-inline-size: 0; vertical-align: top; }
 .scroll td small { display: block; margin-block-start: 4px; color: #d2d7ee; font-size: 11px; line-height: 1.4; }
 .title :is(a, button) {
@@ -132,13 +132,13 @@
   .scroll thead { position: static; inline-size: auto; block-size: auto; overflow: visible; clip-path: none; }
   .scroll th:nth-child(1) { width: 7.6%; }
   .scroll th:nth-child(2) { width: 7.2%; }
-  .scroll th:nth-child(3) { width: 17.4%; }
+  .scroll th:nth-child(3) { width: 16.9%; }
   .scroll th:nth-child(4) { width: 11%; }
   .scroll th:nth-child(5) { width: 7.5%; }
   .scroll th:nth-child(6) { width: 8.2%; }
   .scroll th:nth-child(7) { width: 8.4%; }
   .scroll th:nth-child(8) { width: 10.7%; }
-  .scroll th:nth-child(9) { width: 7.5%; }
+  .scroll th:nth-child(9) { width: 8%; padding-inline: 5px; }
   .scroll th:nth-child(10) { width: 14.5%; }
   .scroll th { padding-block: 9px; }
   .scroll td { padding-block: 11px; border-block-start: 1px solid #a8b1e325; }
