@@ -89,9 +89,10 @@ export function HorizontalScrollbar({ target, controls, label, onManualScroll, m
         onInput={event => {
           const viewport = target.current;
           if (!viewport) return;
+          const value = event.currentTarget.valueAsNumber;
           onManualScroll?.();
           const direction = railRef.current?.dir === "rtl" ? -1 : 1;
-          viewport.scrollLeft = direction * (viewport.scrollWidth - viewport.clientWidth) * event.currentTarget.valueAsNumber / 100;
+          viewport.scrollLeft = direction * (viewport.scrollWidth - viewport.clientWidth) * value / 100;
         }}
       />
       <span className={styles.line} aria-hidden="true"><span className={styles.thumb} /></span>

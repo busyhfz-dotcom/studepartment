@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type MouseEvent, type PointerEvent } from "react";
 import type { ScrollbarMotion } from "@/components/design/horizontal-scrollbar";
 
 const dragThreshold = 6;
-const pixelsPerSecond = 40;
+const accelerationMs = 850;
 
 type Drag = {
   pointerId: number;
@@ -18,10 +18,11 @@ export function useTickerScroll(playing: boolean, entryCount: number) {
   const track = useRef<HTMLDivElement>(null);
   const firstGroup = useRef<HTMLDivElement>(null);
   const motion = useRef<ScrollbarMotion>({ position: null });
-  const loopWidth = useRef(0);
+  const stop = useRef<(() => void) | null>(null);
   const drag = useRef<Drag | null>(null);
   const suppressClick = useRef(false);
-  const [overflowing, setOverflowing] = useState(false);
+  const [layout, setLayout] = useState({ width: 0, overflowing: false });
+  const { width: loopWidth, overflowing } = layout;
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -33,8 +34,9 @@ export function useTickerScroll(playing: boolean, entryCount: number) {
     if (!list || !group) return;
 
     const measure = () => {
-      loopWidth.current = group.getBoundingClientRect().width;
-      setOverflowing(loopWidth.current > list.clientWidth);
+      const width = group.getBoundingClientRect().width;
+      const overflowing = width - list.clientWidth > 1;
+      setLayout(previous => previous.width === width && previous.overflowing === overflowing ? previous : { width, overflowing });
     };
     measure();
     if (typeof ResizeObserver === "undefined") {
@@ -65,42 +67,61 @@ export function useTickerScroll(playing: boolean, entryCount: number) {
     };
   }, [entryCount]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const list = viewport.current;
     const row = track.current;
-    if (!list || !row || !overflowing || !playing || !visible || hovered || focused || dragging) return;
+    if (!list || !row || row.childElementCount < 2 || !overflowing || !playing || !visible || hovered || focused || dragging) return;
     const playback = motion.current;
 
-    let offset = Math.max(0, list.scrollLeft);
-    let previous: number | undefined;
-    let frame: number;
-    let elapsed = 0;
+    // Let the browser animate the track without rewriting layout on every frame.
+    const speed = Math.min(34, Math.max(20, loopWidth / entryCount / 8));
+    const duration = loopWidth / speed * 1000;
+    const offset = Math.max(0, list.scrollLeft) % loopWidth;
+    const animation = row.animate(
+      [{ transform: "translate3d(0, 0, 0)" }, { transform: `translate3d(-${loopWidth}px, 0, 0)` }],
+      { duration, iterations: Infinity, easing: "linear" },
+    );
+    animation.playbackRate = 0.18;
+    animation.currentTime = offset / loopWidth * duration;
+    list.scrollLeft = 0;
 
-    function advance(now: number) {
-      if (list && row && previous !== undefined && !drag.current && loopWidth.current > 0) {
-        const step = Math.min(now - previous, 45);
-        elapsed += step;
-        const progress = Math.min(elapsed / 340, 1);
-        const pace = progress * (2 - progress);
-        offset = (offset + step * pixelsPerSecond * pace / 1000) % loopWidth.current;
-        playback.position = offset;
-        list.scrollLeft = offset;
-        // Account for browser scroll rounding without moving the real scrollbar twice.
-        row.style.transform = `translate3d(${list.scrollLeft - offset}px, 0, 0)`;
-        playback.update?.();
-      }
-      previous = now;
-      frame = requestAnimationFrame(advance);
-    }
-
-    frame = requestAnimationFrame(advance);
-    return () => {
-      cancelAnimationFrame(frame);
-      playback.position = null;
-      row.style.removeProperty("transform");
+    const position = () => (Number(animation.currentTime ?? 0) % duration) / duration * loopWidth;
+    const updateThumb = () => {
+      playback.position = position();
       playback.update?.();
     };
-  }, [playing, overflowing, visible, hovered, focused, dragging]);
+    updateThumb();
+    const thumbTimer = window.setInterval(updateThumb, 40);
+
+    let frame = 0;
+    const began = performance.now();
+    function accelerate(now: number) {
+      const progress = Math.min((now - began) / accelerationMs, 1);
+      const ease = (1 - Math.cos(progress * Math.PI)) / 2;
+      animation.updatePlaybackRate(0.18 + ease * 0.82);
+      if (progress < 1) frame = requestAnimationFrame(accelerate);
+    }
+    frame = requestAnimationFrame(accelerate);
+
+    const finish = () => {
+      if (stop.current !== finish) return;
+      stop.current = null;
+      cancelAnimationFrame(frame);
+      window.clearInterval(thumbTimer);
+      const visualOffset = position();
+      animation.cancel();
+      // Hand the same visible cards back to native scrolling when motion pauses.
+      if (list.isConnected) list.scrollLeft += visualOffset;
+      playback.position = null;
+      playback.update?.();
+    };
+    stop.current = finish;
+    return finish;
+  }, [playing, loopWidth, entryCount, overflowing, visible, hovered, focused, dragging]);
+
+  function stopMotion() {
+    stop.current?.();
+  }
 
   function startDrag(event: PointerEvent<HTMLDivElement>) {
     suppressClick.current = false;
@@ -142,5 +163,5 @@ export function useTickerScroll(playing: boolean, entryCount: number) {
     event.stopPropagation();
   }
 
-  return { viewport, track, firstGroup, motion, overflowing, dragging, setHovered, setFocused, startDrag, moveDrag, endDrag, blockDragClick };
+  return { viewport, track, firstGroup, motion, overflowing, dragging, setHovered, setFocused, stopMotion, startDrag, moveDrag, endDrag, blockDragClick };
 }

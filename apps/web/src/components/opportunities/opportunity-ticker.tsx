@@ -200,6 +200,11 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
   const artworkKey = entries.map(({ id, artwork }) => `${id}:${artwork}`).join("|");
   const tickerViewport = scroll.viewport;
 
+  function pauseMotion() {
+    scroll.stopMotion();
+    setPaused(true);
+  }
+
   useEffect(() => {
     const viewport = tickerViewport.current;
     if (!viewport) return;
@@ -243,7 +248,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
           aria-label={playing ? "Pause opportunity motion" : motionEnabled ? "Resume opportunity motion" : "Play opportunity motion"}
           onClick={() => {
             if (playing) {
-              setPaused(true);
+              pauseMotion();
             } else {
               setSelected(null);
               setPaused(false);
@@ -285,7 +290,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
           onBlur={event => { if (!event.currentTarget.contains(event.relatedTarget)) scroll.setFocused(false); }}
           onPointerDown={event => {
             if (!event.isPrimary || event.button !== 0) return;
-            setPaused(true);
+            pauseMotion();
             scroll.startDrag(event);
           }}
           onPointerMove={scroll.moveDrag}
@@ -293,8 +298,8 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
           onPointerCancel={scroll.endDrag}
           onLostPointerCapture={scroll.endDrag}
           onClickCapture={scroll.blockDragClick}
-          onWheel={event => { if (event.deltaX || event.shiftKey) setPaused(true); }}
-          onKeyDown={event => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") setPaused(true); }}
+          onWheel={event => { if (event.deltaX || event.shiftKey) pauseMotion(); }}
+          onKeyDown={event => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") pauseMotion(); }}
         >
           <div ref={scroll.track} className={styles.latestTrack}>
             {(duplicateTrack ? [false, true] : [false]).map((duplicate) => (
@@ -349,7 +354,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
           </div>
         </div>
         <HorizontalScrollbar target={scroll.viewport} controls="latest-opportunities-track" label="Scroll latest opportunities" motion={scroll.motion}
-          onManualScroll={() => setPaused(true)} />
+          onManualScroll={pauseMotion} />
         </>
       ) : (
         <p className={styles.latestLoading}>{filtering ? "Loading your feed…" : ticker.available ? "No recent opportunities match this feed." : "The opportunity feed is unavailable right now."} <Link href="/scanner">Explore official sources in Scanner</Link></p>
