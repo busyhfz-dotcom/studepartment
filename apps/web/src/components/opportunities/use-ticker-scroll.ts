@@ -45,7 +45,7 @@ export function useTickerScroll(playing: boolean, entryCount: number) {
     }
     const observer = new ResizeObserver(measure);
     observer.observe(list);
-    observer.observe(group);
+    observer.observe(group, { box: "border-box" });
     return () => observer.disconnect();
   }, [entryCount]);
 
@@ -70,22 +70,24 @@ export function useTickerScroll(playing: boolean, entryCount: number) {
   useLayoutEffect(() => {
     const list = viewport.current;
     const row = track.current;
-    if (!list || !row || row.childElementCount < 2 || !overflowing || !playing || !visible || hovered || focused || dragging) return;
+    const group = firstGroup.current;
+    if (!list || !row || !group || row.childElementCount < 2 || !overflowing || !playing || !visible || hovered || focused || dragging) return;
     const playback = motion.current;
 
     // Let the browser animate the track without rewriting layout on every frame.
-    const speed = Math.min(34, Math.max(20, loopWidth / entryCount / 8));
-    const duration = loopWidth / speed * 1000;
-    const offset = Math.max(0, list.scrollLeft) % loopWidth;
+    const span = group.getBoundingClientRect().width;
+    const speed = Math.min(34, Math.max(20, span / entryCount / 8));
+    const duration = span / speed * 1000;
+    const offset = Math.max(0, list.scrollLeft) % span;
     const animation = row.animate(
-      [{ transform: "translate3d(0, 0, 0)" }, { transform: `translate3d(-${loopWidth}px, 0, 0)` }],
+      [{ transform: "translate3d(0, 0, 0)" }, { transform: `translate3d(-${span}px, 0, 0)` }],
       { duration, iterations: Infinity, easing: "linear" },
     );
     animation.playbackRate = 0.18;
-    animation.currentTime = offset / loopWidth * duration;
+    animation.currentTime = offset / span * duration;
     list.scrollLeft = 0;
 
-    const position = () => (Number(animation.currentTime ?? 0) % duration) / duration * loopWidth;
+    const position = () => (Number(animation.currentTime ?? 0) % duration) / duration * span;
     const updateThumb = () => {
       playback.position = position();
       playback.update?.();
