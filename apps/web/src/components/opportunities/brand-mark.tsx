@@ -1,13 +1,18 @@
 import marks from "@/lib/institution-marks.json";
 import additionalMarks from "@/lib/additional-institution-marks.json";
 import confirmedMarks from "@/lib/additional-verified-marks.json";
+import catalogMarks from "@/lib/catalog-institution-marks.json";
 import styles from "./brand-mark.module.css";
 
 const institutionMarks: Record<string, number> = marks.slots;
 const extraSlots: Record<string, number> = additionalMarks.slots;
 const nameAliases: Record<string, string> = additionalMarks.aliases;
 const verifiedSlots: Record<string, { slot: number; name: string }> = confirmedMarks.marks;
-const markDomains = [...new Set([...Object.keys(institutionMarks), ...Object.keys(extraSlots), ...Object.keys(verifiedSlots)])].sort((a,b) => b.length - a.length);
+const catalogSlots: Record<string, { sheet: number; slot: number }> = catalogMarks.marks;
+const catalogAliases: Record<string, string> = catalogMarks.aliases;
+const markDomains = [...new Set([
+  ...Object.keys(institutionMarks), ...Object.keys(extraSlots), ...Object.keys(verifiedSlots),
+])].sort((a, b) => b.length - a.length);
 const normalizeName = (name: string) => name.normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 const verifiedNames = new Map(Object.entries(verifiedSlots).map(([domain, record]) => [normalizeName(record.name), domain]));
 const institutionAliases: readonly [RegExp, string][] = [
@@ -33,19 +38,28 @@ const institutionAliases: readonly [RegExp, string][] = [
 ];
 
 function findMark(name: string, website: string | null | undefined) {
-  const domain = host(website);
-  const known = markDomains.find(key => domain === key || domain.endsWith("." + key));
-  const nameKey = normalizeName(name);
-  const alias = nameAliases[nameKey] ?? verifiedNames.get(nameKey) ?? institutionAliases.find(([pattern]) => pattern.test(name))?.[1];
-  const key = known ?? alias ?? "";
+  const nameKey = normalizeName(name.replace(/\s+·\s+[A-Z]{2}$/, ""));
+  const key = (Object.hasOwn(catalogAliases, nameKey) ? catalogAliases[nameKey] : undefined) ?? existingMark(name, nameKey, website);
+  const catalogMark = Object.hasOwn(catalogSlots, key) ? catalogSlots[key] : undefined;
+  if (catalogMark) return {
+    columns: catalogMarks.columns,
+    rows: catalogMarks.rows[catalogMark.sheet],
+    slot: catalogMark.slot,
+    src: `/images/institutions/catalog-${catalogMark.sheet + 1}.webp`,
+  };
   if (Object.hasOwn(verifiedSlots, key)) return { columns: confirmedMarks.columns, rows: confirmedMarks.rows, slot: verifiedSlots[key].slot, src: "/images/institutions/additional-verified.webp" };
   if (Object.hasOwn(extraSlots, key)) return { columns: additionalMarks.columns, rows: additionalMarks.rows, slot: extraSlots[key], src: "/images/institutions/additional-marks.webp" };
   if (Object.hasOwn(institutionMarks, key)) return { columns: marks.columns, rows: marks.rows, slot: institutionMarks[key], src: "/images/institutions/marks.webp" };
 }
 
-export function InstitutionalMark({ name, website, className }: { name: string; website?: string | null; className?: string }) {
-  const mark = findMark(name, website);
-  if (!mark) return null;
+function existingMark(name: string, nameKey: string, website?: string | null) {
+  if (/^(?:various\b|(?:multiple funders|conference organisers|pediatric cancer foundations|chinese universities)$)/i.test(name.trim())) return "";
+  const domain = host(website);
+  return markDomains.find(key => domain === key || domain.endsWith("." + key)) ?? nameAliases[nameKey] ??
+    verifiedNames.get(nameKey) ?? institutionAliases.find(([pattern]) => pattern.test(name))?.[1] ?? "";
+}
+
+function MarkTile({ mark, className }: { mark: NonNullable<ReturnType<typeof findMark>>; className?: string }) {
   return <span className={className ?? styles.tile} aria-hidden="true" style={{
     backgroundImage: `url("${mark.src}")`,
     backgroundSize: `${mark.columns * 100}% ${mark.rows * 100}%`,
@@ -53,12 +67,19 @@ export function InstitutionalMark({ name, website, className }: { name: string; 
   }} />;
 }
 
-export function Institution({ name, website }: { name: string; website?: string | null }) {
+export function InstitutionalMark({ name, website, className }: { name: string; website?: string | null; className?: string }) {
+  const mark = findMark(name, website);
+  return mark ? <MarkTile mark={mark} className={className} /> : null;
+}
+
+export function Institution({ name, website, showFallback = true }: { name: string; website?: string | null; showFallback?: boolean }) {
+  const mark = findMark(name, website);
+  if (!mark && !showFallback) return <span data-original-content>{name}</span>;
   const initials = name.trim().split(/[\s–,&-]+/).filter(Boolean).slice(0, 2).map(word => Array.from(word)[0]).join("").toUpperCase();
   return <span className={styles.institution} data-original-content>
     <span className={styles.mark}>
       <span className={styles.initials} aria-hidden="true">{initials}</span>
-      <InstitutionalMark name={name} website={website} />
+      {mark ? <MarkTile mark={mark} /> : null}
     </span>
     <span className={styles.name}>{name}</span>
   </span>;

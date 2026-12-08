@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDb } from "@studepartment/db";
 import { ProductShell } from "@/components/shell/product-shell";
+import { Institution } from "@/components/opportunities/brand-mark";
 import { getShellViewer } from "@/server/auth/shell-viewer";
 import styles from "../../institutions/[id]/page.module.css";
 
@@ -57,7 +58,7 @@ export default async function LaboratoryPage({ params }: { params: Promise<{ id:
         <header className={styles.hero}>
           <div>
             <span className="eyebrow">{lab.verified ? "Verified laboratory" : "Laboratory profile"}</span>
-            <h1>{lab.name}</h1>
+            <h1>{lab.verified ? <Institution name={lab.name} website={website} showFallback={false} /> : lab.name}</h1>
             <p><Link href={"/institutions/" + lab.organization.id}>{lab.organization.name}</Link>{lab.organization.countryCode ? " · " + lab.organization.countryCode : ""}</p>
           </div>
           {website ? <a href={website} rel="noreferrer" target="_blank">Official laboratory website</a> : null}

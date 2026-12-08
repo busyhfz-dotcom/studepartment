@@ -1,0 +1,2541 @@
+[
+  {
+    "domain": "aaai.org",
+    "names": [
+      "AAAI"
+    ],
+    "website": "https://aaai.org/",
+    "image": "https://aaai.org/wp-content/uploads/2022/12/cropped-white-logo-192x192.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "aaic.alz.org",
+    "names": [
+      "Alzheimer's Association"
+    ],
+    "website": "https://aaic.alz.org/",
+    "image": "https://www.alz.org/getmedia/61040591-18e4-4f86-969a-313149d34d30/AAIC27-Logo-Header.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "abcellera.com",
+    "names": [
+      "AbCellera"
+    ],
+    "website": "https://www.abcellera.com/",
+    "image": "https://cdn.prod.website-files.com/67d79fe0c99c1f4195be7a40/67d9557116f3d811c3dccfaa_Favicon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "academictransfer.com",
+    "names": [
+      "AcademicTransfer"
+    ],
+    "website": "https://www.academictransfer.com/en/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://academictransfer.com&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "acf.hhs.gov",
+    "names": [
+      "Administration for Children and Families"
+    ],
+    "website": "https://acf.gov/",
+    "image": "https://acf.gov/themes/custom/acf_uswds/images/logos/acf_main_logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "acl.gov",
+    "names": [
+      "Administration for Community Living"
+    ],
+    "website": "https://acl.gov/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://acl.gov&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "acmedsci.ac.uk",
+    "names": [
+      "The Academy of Medical Sciences",
+      "Academy of Medical Sciences"
+    ],
+    "website": "https://acmedsci.ac.uk/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://acmedsci.ac.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "acmg.net",
+    "names": [
+      "American College of Medical Genetics and Genomics"
+    ],
+    "website": "https://acmg.net/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://acmg.net&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "age.mpg.de",
+    "names": [
+      "Max Planck Institute for Biology of Ageing (Cologne)"
+    ],
+    "website": "https://www.age.mpg.de/en",
+    "image": "https://www.age.mpg.de/assets/touch-icon-180x180-a3e396f9294afe6618861344bef35fc0075f9631fe80702eb259befcd682a42c.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "alleninstitute.org",
+    "names": [
+      "Paul G. Allen Frontiers Group"
+    ],
+    "website": "https://alleninstitute.org/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://alleninstitute.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "amia.org",
+    "names": [
+      "AMIA"
+    ],
+    "website": "https://amia.org/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://amia.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "amsterdamumc.org",
+    "names": [
+      "Amsterdam UMC / VU",
+      "Amsterdam UMC / University of Amsterdam"
+    ],
+    "website": "https://www.amsterdamumc.org/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://amsterdamumc.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "antaresrx.com",
+    "names": [
+      "Antares Therapeutics"
+    ],
+    "website": "https://antaresrx.com/",
+    "image": "https://antaresrx.com/wp-content/uploads/2025/05/antares-rx-sphere-298x300.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "anu.edu.au",
+    "names": [
+      "Australian National University",
+      "Australian National University (ANU)"
+    ],
+    "website": "https://www.anu.edu.au/",
+    "image": "https://d1zkbwgd2iyy9p.cloudfront.net/themes/custom/webstyle/favicon.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "aphis.usda.gov",
+    "names": [
+      "Animal and Plant Health Inspection Service"
+    ],
+    "website": "https://www.aphis.usda.gov/",
+    "image": "https://www.aphis.usda.gov/sites/default/files/logo.jpeg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "arvo.org",
+    "names": [
+      "Association for Research in Vision and Ophthalmology"
+    ],
+    "website": "https://arvo.org/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://arvo.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "asbmr.org",
+    "names": [
+      "American Society for Bone and Mineral Research"
+    ],
+    "website": "https://asbmr.org/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://asbmr.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "asco.org",
+    "names": [
+      "ASCO",
+      "American Society of Clinical Oncology"
+    ],
+    "website": "https://www.asco.org/",
+    "image": "https://www.asco.org/assets/images/asco-logo-header-desktop-580.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "astrazeneca.com",
+    "names": [
+      "AstraZeneca"
+    ],
+    "website": "https://astrazeneca.com/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://astrazeneca.com&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "astro.org",
+    "names": [
+      "American Society for Radiation Oncology"
+    ],
+    "website": "https://astro.org/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://astro.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "atcmeeting.org",
+    "names": [
+      "AST / ASTS"
+    ],
+    "website": "https://www.atcmeeting.org/",
+    "image": "https://www.atcmeeting.org/Portals/_default/skins/siteskin27/images/favicon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "balzan.org",
+    "names": [
+      "International Balzan Prize Foundation"
+    ],
+    "website": "https://balzan.org/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://balzan.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "bangor.ac.uk",
+    "names": [
+      "Bangor University"
+    ],
+    "website": "https://www.bangor.ac.uk/",
+    "image": "https://www.bangor.ac.uk/themes/custom/bangor/favicon/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "barncancerfonden.se",
+    "names": [
+      "Barncancerfonden"
+    ],
+    "website": "https://www.barncancerfonden.se/",
+    "image": "https://www.barncancerfonden.se/web/webmanifest/favicon.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "bartscharity.org.uk",
+    "names": [
+      "Barts Charity"
+    ],
+    "website": "https://www.bartscharity.org.uk/",
+    "image": "https://www.bartscharity.org.uk/wp-content/themes/barts/assets//images/logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "beamtx.com",
+    "names": [
+      "Beam Therapeutics"
+    ],
+    "website": "https://beamtx.com/",
+    "image": "https://beamtx.com/favicon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "bhrhospitals.nhs.uk",
+    "names": [
+      "Barking, Havering and Redbridge University Hospitals NHS Trust"
+    ],
+    "website": "https://www.bhrhospitals.nhs.uk/",
+    "image": "https://www.bhrhospitals.nhs.uk/base-install/images/main-logo/company-logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "bi.mpg.de",
+    "names": [
+      "Max Planck Institute for Biological Intelligence"
+    ],
+    "website": "https://www.bi.mpg.de/de",
+    "image": "https://www.bi.mpg.de/2717901/original-1731319005.jpg?t=ZXlKM2FXUjBhQ0k2TlRVMUxDSm9aV2xuYUhRaU9qTTNNQ3dpWm1sMElqb2lZM0p2Y0NJc0ltWnBiR1ZmWlhoMFpXNXphVzl1SWpvaWFuQm5JaXdpYUdsbmFGOWtjR2tpT21aaGJITmxMQ0p2WW1wZmFXUWlPakkzTVRjNU1ERjktLTZjMjU3OGMyZTQyMWE3NzM4YmQ0ODMzMzIxOGQzY2E4MDUwYzQ4NWQ",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "bihealth.org",
+    "names": [
+      "Charite / BIH Berlin",
+      "Berlin Institute of Health at Charité"
+    ],
+    "website": "https://bihealth.org/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://bihealth.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "biochem.mpg.de",
+    "names": [
+      "Max Planck Institute of Biochemistry (Martinsried)"
+    ],
+    "website": "https://www.biochem.mpg.de/de",
+    "image": "https://www.biochem.mpg.de/assets/institutes/biochem/favicon-e0314bee3e8537d646686070f67b5f81e4de2316cc9a3db4b2a5d773b65353f9.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "bioe.northeastern.edu",
+    "names": [
+      "Northeastern University"
+    ],
+    "website": "https://bioe.northeastern.edu/",
+    "image": "https://bioe.northeastern.edu/wp-content/uploads/sites/2/2019/05/images-1.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "bloodcancerunited.org",
+    "names": [
+      "Leukemia & Lymphoma Society",
+      "LLS"
+    ],
+    "website": "https://bloodcancerunited.org/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://bloodcancerunited.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "bme.gatech.edu",
+    "names": [
+      "Georgia Tech / Emory University"
+    ],
+    "website": "https://bme.gatech.edu/",
+    "image": "https://bme.gatech.edu/core/misc/favicon.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "boernecancerfonden.dk",
+    "names": [
+      "Bornecancerfonden"
+    ],
+    "website": "https://boernecancerfonden.dk/",
+    "image": "https://boernecancerfonden.dk/favicon.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "boku.ac.at",
+    "names": [
+      "BOKU Vienna"
+    ],
+    "website": "https://boku.ac.at/",
+    "image": "https://boku.ac.at/_assets/5fee3b26762914ebc9177571484054fc/Images/logo-2024-web.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "bournemouth.ac.uk",
+    "names": [
+      "Bournemouth University"
+    ],
+    "website": "https://www.bournemouth.ac.uk/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://bournemouth.ac.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "breakthroughprize.org",
+    "names": [
+      "Breakthrough Prize Foundation"
+    ],
+    "website": "https://breakthroughprize.org/",
+    "image": "https://breakthroughprize.org/favicon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "bridge.ch",
+    "names": [
+      "Innosuisse & SNSF"
+    ],
+    "website": "https://www.bridge.ch/de",
+    "image": "https://media.bridge.ch/imgproxy/0/rs:fill:57:57:0/g:no/q:75/aHR0cHM6Ly9zdG9yYWdlLmdvb2dsZWFwaXMuY29tL3NuZi1tZWRpYS1zdG9yYWdlL2JyaWRnZS1wcm9kdWN0aW9uX1EzWlZWRW1qb1JlanFjZm0vVUY4cGJRMFVOQWJHd05IRA==.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "brown.edu",
+    "names": [
+      "Brown University"
+    ],
+    "website": "https://www.brown.edu/",
+    "image": "https://www.brown.edu/themes/custom/brown/static/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "brunel.ac.uk",
+    "names": [
+      "Brunel University of London"
+    ],
+    "website": "https://www.brunel.ac.uk/",
+    "image": "https://www.brunel.ac.uk/_MB34Eg_a91b28a2-fea8-4e1f-87a7-5df2675fe422/static-main/img/icons/favicons/favicon.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "bucks.ac.uk",
+    "names": [
+      "Buckinghamshire New University"
+    ],
+    "website": "https://www.bucks.ac.uk/",
+    "image": "https://www.bucks.ac.uk/themes/custom/bucks/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "cancer.illinois.edu",
+    "names": [
+      "Cancer Center at Illinois (CCIL)"
+    ],
+    "website": "https://cancer.illinois.edu/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://cancer.illinois.edu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "carlsbergfondet.dk",
+    "names": [
+      "Carlsberg Foundation"
+    ],
+    "website": "https://carlsbergfondet.dk/",
+    "image": "https://carlsbergfondet.dk/dist/favicon/leaf-180.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "carreras-stiftung.de",
+    "names": [
+      "DJCLS"
+    ],
+    "website": "https://www.carreras-stiftung.de/",
+    "image": "https://www.carreras-stiftung.de/app/uploads/2022/08/favicon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "cas.cn",
+    "names": [
+      "Chinese Academy of Sciences"
+    ],
+    "website": "https://english.cas.cn/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://cas.cn&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "cavuhb.nhs.wales",
+    "names": [
+      "Cardiff and Vale University Health Board"
+    ],
+    "website": "https://cavuhb.nhs.wales/",
+    "image": "https://cavuhb.nhs.wales/sites/CAVUhb/images/logo/CAVUhb2.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "chalmers.se",
+    "names": [
+      "Chalmers University of Technology"
+    ],
+    "website": "https://www.chalmers.se/",
+    "image": "https://www.chalmers.se/favicon.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "christie.nhs.uk",
+    "names": [
+      "The Christie NHS FT"
+    ],
+    "website": "https://www.christie.nhs.uk/",
+    "image": "https://www.christie.nhs.uk/media/gj5fnavl/nhs-logo.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "cicbiomagune.es",
+    "names": [
+      "CIC biomaGUNE / San Sebastian"
+    ],
+    "website": "https://cicbiomagune.es/",
+    "image": "https://cicbiomagune.es/sites/default/files/logo_biomagune.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "cityofhope.org",
+    "names": [
+      "City of Hope / Beckman Research Institute"
+    ],
+    "website": "https://cityofhope.org/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://cityofhope.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "citytx.com",
+    "names": [
+      "City Therapeutics"
+    ],
+    "website": "https://www.citytx.com/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://citytx.com&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "cnic.es",
+    "names": [
+      "CNIC Madrid"
+    ],
+    "website": "https://cnic.es/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://cnic.es&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "conquer.org",
+    "names": [
+      "ASCO / Conquer Cancer Foundation",
+      "Conquer Cancer Foundation"
+    ],
+    "website": "https://www.conquer.org/",
+    "image": "https://cdn.bfldr.com/KOIHB2Q3/at/vrw7nfvtfpk6q9s8p9ktnrsb/conquer-cancer-logo-web.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "covwarkpt.nhs.uk",
+    "names": [
+      "Coventry and Warwickshire Partnership Trust"
+    ],
+    "website": "https://www.covwarkpt.nhs.uk/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://www.covwarkpt.nhs.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "cpft.nhs.uk",
+    "names": [
+      "Cambridgeshire and Peterborough NHS Foundation Trust"
+    ],
+    "website": "https://www.cpft.nhs.uk/",
+    "image": "https://www.cpft.nhs.uk/base-install/images/main-logo/company-logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "crick.ac.uk",
+    "names": [
+      "Francis Crick Institute"
+    ],
+    "website": "https://www.crick.ac.uk/",
+    "image": "https://www.crick.ac.uk/themes/custom/crick/favicons/favicon.svg?v=20261023",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "crs-src.ca",
+    "names": [
+      "Cancer Research Society (Montreal)"
+    ],
+    "website": "https://crs-src.ca/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://crs-src.ca&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "crukscotlandinstitute.ac.uk",
+    "names": [
+      "Cancer Research UK Beatson Institute / CRUK Scotland Institute"
+    ],
+    "website": "https://www.crukscotlandinstitute.ac.uk/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://crukscotlandinstitute.ac.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "csco.org.cn",
+    "names": [
+      "CSCO"
+    ],
+    "website": "https://csco.org.cn/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://csco.org.cn&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "cygnetgroup.com",
+    "names": [
+      "Cygnet Health Care"
+    ],
+    "website": "https://www.cygnetgroup.com/",
+    "image": "https://www.cygnetgroup.com/wp-content/themes/cygnethealth/assets/img/favicons/apple-touch-icon-57x57.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "datascience.ch",
+    "names": [
+      "Swiss Data Science Center (EPFL/ETH)"
+    ],
+    "website": "https://datascience.ch/",
+    "image": "https://cdn.prod.website-files.com/63ea083f4e797cf53055586b/63eded22275f2aee8f534bc9_Favicon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "decode.com",
+    "names": [
+      "deCODE Genetics / University of Iceland"
+    ],
+    "website": "https://www.decode.com/",
+    "image": "https://www.decode.com/wp-content/uploads/2024/02/decode-logo-2024.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "derbyshirehealthcareft.nhs.uk",
+    "names": [
+      "Derbyshire Healthcare NHS Foundation Trust"
+    ],
+    "website": "https://www.derbyshirehealthcareft.nhs.uk/",
+    "image": "https://www.derbyshirehealthcareft.nhs.uk/application/files/5015/3977/8825/header-logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "dff.dk",
+    "names": [
+      "DFF"
+    ],
+    "website": "https://dff.dk/",
+    "image": "https://dff.dk/media/suwfkpe4/dff-logo.png?format=webp&quality=92",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "dg.dk",
+    "names": [
+      "DNRF"
+    ],
+    "website": "https://dg.dk/",
+    "image": "https://dg.dk/wp-content/uploads/2025/08/cropped-logo-192x192.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "doherty.edu.au",
+    "names": [
+      "University of Melbourne / Doherty Institute",
+      "Doherty Institute / University of Melbourne"
+    ],
+    "website": "https://www.doherty.edu.au/",
+    "image": "https://www.doherty.edu.au/wp-content/themes/doherty/dist/images/favicons/favicon.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "duke-nus.edu.sg",
+    "names": [
+      "Duke-NUS Medical School",
+      "Duke-NUS / NUS"
+    ],
+    "website": "https://duke-nus.edu.sg/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://duke-nus.edu.sg&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "dundee.ac.uk",
+    "names": [
+      "University of Dundee / Drug Discovery Unit",
+      "University of Dundee"
+    ],
+    "website": "https://dundee.ac.uk/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://dundee.ac.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "dzne.de",
+    "names": [
+      "German Center for Neurodegenerative Diseases (DZNE)",
+      "DZNE"
+    ],
+    "website": "https://www.dzne.de/",
+    "image": "https://www.dzne.de/_assets/aa513461c0883a6d6d4fabc5c9a63fe8/AppIcons/apple-icon-57x57.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "e-cancer.fr",
+    "names": [
+      "Institut National du Cancer"
+    ],
+    "website": "https://e-cancer.fr/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://e-cancer.fr&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "easd.org",
+    "names": [
+      "European Association for the Study of Diabetes",
+      "EASD / ADA"
+    ],
+    "website": "https://www.easd.org/",
+    "image": "https://www.easd.org/assets/img/easd-logo-blue.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "ebi.ac.uk",
+    "names": [
+      "EMBL-EBI / Wellcome Sanger",
+      "Wellcome Sanger Institute / EMBL-EBI"
+    ],
+    "website": "https://www.ebi.ac.uk/",
+    "image": "https://ebi.emblstatic.net/web_guidelines/EBI-Framework/v1.4/images/logos/EMBL-EBI/favicons/android-chrome-192x192.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "ed.ac.uk",
+    "names": [
+      "University of Edinburgh"
+    ],
+    "website": "https://www.ed.ac.uk/",
+    "image": "https://www.ed.ac.uk/themes/upstream/wpp_theme/images/logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "education.gov.au",
+    "names": [
+      "Australian Government"
+    ],
+    "website": "https://www.education.gov.au/",
+    "image": "https://www.education.gov.au/themes/custom/gurney/logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "ekfs.de",
+    "names": [
+      "EKFS"
+    ],
+    "website": "https://ekfs.de/",
+    "image": "https://ekfs.de/profiles/ekfs/theme/relekfs/icon.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "elixir-europe.org",
+    "names": [
+      "AI4Health / EOSC / ELIXIR"
+    ],
+    "website": "https://elixir-europe.org/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://elixir-europe.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "emory.edu",
+    "names": [
+      "Emory University"
+    ],
+    "website": "https://emory.edu/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://emory.edu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "en.westlake.edu.cn",
+    "names": [
+      "Westlake University",
+      "Tsinghua / Peking / Westlake"
+    ],
+    "website": "https://en.westlake.edu.cn/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://en.westlake.edu.cn&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "english.ucas.ac.cn",
+    "names": [
+      "University of Chinese Academy of Sciences",
+      "University of Chinese Academy of Sciences (UCAS)"
+    ],
+    "website": "https://english.ucas.ac.cn/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://english.ucas.ac.cn&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "enherts-tr.nhs.uk",
+    "names": [
+      "East and North Hertfordshire Teaching NHS Trust"
+    ],
+    "website": "https://www.enherts-tr.nhs.uk/",
+    "image": "https://www.enherts-tr.nhs.uk/wp-content/themes/enherts/assets/imgs/logo.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "enroll.kmu.edu.tw",
+    "names": [
+      "Kaohsiung Medical University"
+    ],
+    "website": "https://enroll.kmu.edu.tw/",
+    "image": "https://enroll.kmu.edu.tw/wp-content/uploads/2020/11/cropped-kmu_logo-192x192.jpg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "eoeprimarycarecareers.nhs.uk",
+    "names": [
+      "Primary Care Careers"
+    ],
+    "website": "https://www.eoeprimarycarecareers.nhs.uk/",
+    "image": "https://www.eoeprimarycarecareers.nhs.uk/wp-content/themes/primary-care-careers/dist/images/logo_5ec950af.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "eortc.org",
+    "names": [
+      "European Organisation for Research and Treatment of Cancer (Brussels)"
+    ],
+    "website": "https://eortc.org/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://eortc.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "epa.gov",
+    "names": [
+      "Environmental Protection Agency"
+    ],
+    "website": "https://www.epa.gov/",
+    "image": "https://www.epa.gov/themes/epa_theme/images/favicon-196.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "epm.unifesp.br",
+    "names": [
+      "Escola Paulista de Medicina, Universidade Federal de São Paulo (EPM-Unifesp)"
+    ],
+    "website": "https://epm.unifesp.br/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://epm.unifesp.br&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "eppendorf.com",
+    "names": [
+      "Eppendorf / Science",
+      "Eppendorf / EMBL"
+    ],
+    "website": "https://www.eppendorf.com/de-de",
+    "image": "https://www.eppendorf.com/_ui/responsive/theme-lambda/images/favicon.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "era-online.org",
+    "names": [
+      "European Renal Association",
+      "ERA"
+    ],
+    "website": "https://era-online.org/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://era-online.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "esp-congress.org",
+    "names": [
+      "ESP"
+    ],
+    "website": "https://esp-congress.org/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://esp-congress.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "eurosciencejobs.com",
+    "names": [
+      "EuroScienceJobs"
+    ],
+    "website": "https://www.eurosciencejobs.com/",
+    "image": "https://www2.eurosciencejobs.com/images/eurosciencejobs_favicon.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "famerp.br",
+    "names": [
+      "Faculdade de Medicina de São José do Rio Preto (FAMERP)"
+    ],
+    "website": "https://www.famerp.br/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://www.famerp.br&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "fciencias-id.pt",
+    "names": [
+      "FCiências.ID"
+    ],
+    "website": "https://www.fciencias-id.pt/",
+    "image": "https://www.fciencias-id.pt/sites/fciencias-id/files/logo_fciencias_id.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "fhft.nhs.uk",
+    "names": [
+      "Frimley Health NHS Foundation Trust"
+    ],
+    "website": "https://www.fhft.nhs.uk/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://fhft.nhs.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "fimsa.net",
+    "names": [
+      "FIMSA"
+    ],
+    "website": "https://fimsa.net/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://fimsa.net&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "fnih.org",
+    "names": [
+      "Foundation for the NIH"
+    ],
+    "website": "https://fnih.org/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://fnih.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "fondazionecariplo.it",
+    "names": [
+      "Fondazione Cariplo"
+    ],
+    "website": "https://fondazionecariplo.it/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://fondazionecariplo.it&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "fudan.edu.cn",
+    "names": [
+      "Fudan University"
+    ],
+    "website": "https://fudan.edu.cn/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://fudan.edu.cn&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "fundacionlacaixa.org",
+    "names": [
+      "La Caixa Foundation"
+    ],
+    "website": "https://fundacionlacaixa.org/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://fundacionlacaixa.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "gairdner.org",
+    "names": [
+      "Gairdner Foundation (Canada)",
+      "Gairdner Foundation"
+    ],
+    "website": "https://www.gairdner.org/",
+    "image": "https://www.gairdner.org/images/default-source/default-album/logos/gairdner_logo-red.svg?sfvrsn=4757c219_2",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "garvan.org.au",
+    "names": [
+      "UNSW Sydney / Garvan Institute",
+      "Garvan Institute / UNSW"
+    ],
+    "website": "https://www.garvan.org.au/",
+    "image": "https://www.garvan.org.au/favicon/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "gcb.unibe.ch",
+    "names": [
+      "University of Bern / Universitatsklinik"
+    ],
+    "website": "https://www.gcb.unibe.ch/",
+    "image": "https://www.gcb.unibe.ch/assets/media/image/logo_unibern@2x.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "goldenjubilee.scot.nhs.uk",
+    "names": [
+      "NHS Golden Jubilee"
+    ],
+    "website": "https://www.nhsgoldenjubilee.co.uk/",
+    "image": "https://www.nhsgoldenjubilee.co.uk/application/files/5217/6113/9874/favicon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "griffith.edu.au",
+    "names": [
+      "Griffith University"
+    ],
+    "website": "https://griffith.edu.au/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://griffith.edu.au&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "gulbenkian.pt",
+    "names": [
+      "Instituto Gulbenkian de Ciencia"
+    ],
+    "website": "https://gulbenkian.pt/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://gulbenkian.pt&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "hampshirehospitals.nhs.uk",
+    "names": [
+      "Hampshire Hospitals NHS Foundation Trust"
+    ],
+    "website": "https://www.hampshirehospitals.nhs.uk/",
+    "image": "https://www.hampshirehospitals.nhs.uk/application/files/8915/4712/7175/hhft-logo.jpg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "hansonwade.com",
+    "names": [
+      "Hanson Wade"
+    ],
+    "website": "https://hansonwade.com/",
+    "image": "https://hansonwade.com/favicon-32x32.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "healthtech.com",
+    "names": [
+      "Cambridge Healthtech Institute"
+    ],
+    "website": "https://www.healthtech.com/",
+    "image": "https://www.healthtech.com/images/librariesprovider52/template-images/chi-logo_221x75.png?sfvrsn=7a3a94bf_2",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "heart.org",
+    "names": [
+      "American Heart Association"
+    ],
+    "website": "https://www.heart.org/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://heart.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "helmholtz-hida.de",
+    "names": [
+      "Helmholtz Information & Data Science Academy (HIDA)"
+    ],
+    "website": "https://www.helmholtz-hida.de/",
+    "image": "https://www.helmholtz-hida.de/_assets/7bbbb645b543a31252e4922d5f49a7b3/dist/images/favicons/hida/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "herts.ac.uk",
+    "names": [
+      "University of Hertfordshire"
+    ],
+    "website": "https://www.herts.ac.uk/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://herts.ac.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "hhmi.org",
+    "names": [
+      "Howard Hughes Medical Institute"
+    ],
+    "website": "https://hhmi.org/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://hhmi.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "hhs.gov",
+    "names": [
+      "Office of the Assistant Secretary for Health"
+    ],
+    "website": "https://www.hhs.gov/",
+    "image": "https://www.hhs.gov/themes/custom/hhs_uswds/favicon.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "hopkinsmedicine.org",
+    "names": [
+      "Johns Hopkins Medicine",
+      "Johns Hopkins Wilmer Eye Institute"
+    ],
+    "website": "https://hopkinsmedicine.org/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://hopkinsmedicine.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "houstonmethodist.org",
+    "names": [
+      "Houston Methodist Research Institute"
+    ],
+    "website": "https://houstonmethodist.org/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://houstonmethodist.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "hss.edu",
+    "names": [
+      "Hospital for Special Surgery / NYU"
+    ],
+    "website": "https://www.hss.edu/",
+    "image": "https://www.hss.edu/globalassets/images/logos/hss-back-in-the-game-logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "iasociety.org",
+    "names": [
+      "International AIDS Society"
+    ],
+    "website": "https://iasociety.org/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://iasociety.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "iasp-pain.org",
+    "names": [
+      "International Association for the Study of Pain"
+    ],
+    "website": "https://iasp-pain.org/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://iasp-pain.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "ibb.unesp.br",
+    "names": [
+      "Instituto de Biociências – UNESP, Câmpus de Botucatu"
+    ],
+    "website": "https://www.ibb.unesp.br/",
+    "image": "https://www.ibb.unesp.br/imagens/icones/unesp.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "iclr.cc",
+    "names": [
+      "ICLR"
+    ],
+    "website": "https://iclr.cc/",
+    "image": "https://iclr.cc/static/core/img/iclr-navbar-logo.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "icml.cc",
+    "names": [
+      "IMLS"
+    ],
+    "website": "https://icml.cc/",
+    "image": "https://icml.cc/static/core/img/icml-navbar-logo.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "icr.ac.uk",
+    "names": [
+      "Institute of Cancer Research (ICR)",
+      "Institute of Cancer Research",
+      "Institute of Cancer Research / Crick"
+    ],
+    "website": "https://icr.ac.uk/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://icr.ac.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "ieee.org",
+    "names": [
+      "IEEE"
+    ],
+    "website": "https://www.ieee.org/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ieee.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "iit.it",
+    "names": [
+      "Italian Institute of Technology (IIT)"
+    ],
+    "website": "https://www.iit.it/",
+    "image": "https://www.iit.it/image/company_logo?img_id=155280&t=1795524368008",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "ilae.org",
+    "names": [
+      "ILAE / IBE"
+    ],
+    "website": "https://ilae.org/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ilae.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "immunology.org.au",
+    "names": [
+      "ASI"
+    ],
+    "website": "https://immunology.org.au/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://immunology.org.au&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "immunology.utoronto.ca",
+    "names": [
+      "University of Toronto / Sunnybrook"
+    ],
+    "website": "https://immunology.utoronto.ca/",
+    "image": "https://immunology.utoronto.ca/themes/webpac/images/icons/temerty-medicine-wordmark-coloured.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "imperial.nhs.uk",
+    "names": [
+      "Imperial College Healthcare NHS Trust"
+    ],
+    "website": "https://www.imperial.nhs.uk/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://imperial.nhs.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "imprs-ml.mpg.de",
+    "names": [
+      "Max Planck Institute of Biochemistry"
+    ],
+    "website": "https://imprs-ml.mpg.de/",
+    "image": "https://imprs-ml.mpg.de/assets/touch-icon-180x180-a3e396f9294afe6618861344bef35fc0075f9631fe80702eb259befcd682a42c.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "imprs.is.mpg.de",
+    "names": [
+      "Max Planck / Tubingen",
+      "Max Planck / University of Tubingen"
+    ],
+    "website": "https://imprs.is.mpg.de/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://imprs.is.mpg.de&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "infectious-diseases-one-health.eu",
+    "names": [
+      "Université de Tours and consortium"
+    ],
+    "website": "https://infectious-diseases-one-health.eu/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://infectious-diseases-one-health.eu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "inserm.fr",
+    "names": [
+      "Inserm DR Paris centre de l’IDF nord",
+      "CNRS & Inserm"
+    ],
+    "website": "https://www.inserm.fr/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://inserm.fr&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "iqm.unicamp.br",
+    "names": [
+      "Instituto de Química, Universidade Estadual de Campinas (IQ-Unicamp)"
+    ],
+    "website": "https://www.iqm.unicamp.br/",
+    "image": "https://www.iqm.unicamp.br/wp-content/uploads/2022/06/IQ-Unicamp-logo-antigo-80h.jpg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "irblleida.org",
+    "names": [
+      "Institut de Recerca Biomèdica de Lleida, Fundació Dr. Pifarré (IRBLleida)"
+    ],
+    "website": "https://www.irblleida.org/en/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://irblleida.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "ispor.org",
+    "names": [
+      "ISPOR"
+    ],
+    "website": "https://ispor.org/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ispor.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "isrec.ch",
+    "names": [
+      "ISREC Foundation (Lausanne)"
+    ],
+    "website": "https://isrec.ch/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://isrec.ch&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "isth.org",
+    "names": [
+      "International Society on Thrombosis and Haemostasis"
+    ],
+    "website": "https://isth.org/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://isth.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "iucr.org",
+    "names": [
+      "IUCr / ECA"
+    ],
+    "website": "https://iucr.org/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://iucr.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "iuis.org",
+    "names": [
+      "IUIS",
+      "International Union of Immunological Societies"
+    ],
+    "website": "https://iuis.org/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://iuis.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "izi.fraunhofer.de",
+    "names": [
+      "Fraunhofer IZI / Leipzig"
+    ],
+    "website": "https://www.izi.fraunhofer.de/",
+    "image": "https://www.izi.fraunhofer.de/static/css/fraunhofer/resources/img/favicons/apple-touch-icon_180x180.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "jax.org",
+    "names": [
+      "Jackson Laboratory / Tufts"
+    ],
+    "website": "https://www.jax.org/",
+    "image": "https://www.jax.org/icon1.png?54b275ccce87e332",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "jhu.edu",
+    "names": [
+      "Johns Hopkins University"
+    ],
+    "website": "https://www.jhu.edu/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://jhu.edu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "jung-stiftung.de",
+    "names": [
+      "Jung Foundation for Science and Research"
+    ],
+    "website": "https://jung-stiftung.de/",
+    "image": "https://jung-stiftung.de/wp-includes/images/w-logo-gray-white-bg.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "kingfaisalprize.org",
+    "names": [
+      "King Faisal Foundation"
+    ],
+    "website": "https://kingfaisalprize.org/",
+    "image": "https://kingfaisalprize.org/wp-content/uploads/2020/03/circle-200x200.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "krebsgesellschaft.de",
+    "names": [
+      "German Cancer Society"
+    ],
+    "website": "https://www.krebsgesellschaft.de/",
+    "image": "https://www.krebsgesellschaft.de/files/theme/30_custom/images/share/icon-128x128.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "kva.se",
+    "names": [
+      "Royal Swedish Academy of Sciences",
+      "Royal Swedish Academy of Sciences / Sjoberg Foundation"
+    ],
+    "website": "https://www.kva.se/",
+    "image": "https://www.kva.se/app/uploads/2025/02/Favicon_stjarna.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "laskerfoundation.org",
+    "names": [
+      "Albert and Mary Lasker Foundation",
+      "Lasker Foundation"
+    ],
+    "website": "https://laskerfoundation.org/",
+    "image": "https://laskerfoundation.org/wp-content/uploads/2021/11/Favorites_icon_180x180.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "leenaards.ch",
+    "names": [
+      "Fondation Leenaards"
+    ],
+    "website": "https://leenaards.ch/",
+    "image": "https://leenaards.ch/wp-content/uploads/2025/12/favicon-leenaards-black..png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "liverpool.ac.uk",
+    "names": [
+      "University of Liverpool"
+    ],
+    "website": "https://www.liverpool.ac.uk/",
+    "image": "https://www.liverpool.ac.uk/rb/assets/icon.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "liverpoolft.nhs.uk",
+    "names": [
+      "Liverpool University Hospitals NHS Foundation Trust"
+    ],
+    "website": "https://www.liverpoolft.nhs.uk/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://liverpoolft.nhs.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "lmu.de",
+    "names": [
+      "LMU Munich",
+      "LMU / TUM Munich"
+    ],
+    "website": "https://www.lmu.de/en/",
+    "image": "https://cms-cdn.lmu.de/assets/img/Logo_LMU.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "lornecancer.org",
+    "names": [
+      "Lorne Conferences"
+    ],
+    "website": "https://www.lornecancer.org/",
+    "image": "https://images.squarespace-cdn.com/content/v1/64055927dd77bb7a22405474/f30d09e4-b5f1-40de-bec6-5a716dd62ef7/LCC+27_Logo_WHT_Date+Bottom+%28transparent%29.png?format=1500w",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "lshtm.ac.uk",
+    "names": [
+      "London School of Hygiene & Tropical Medicine",
+      "London School of Hygiene and Tropical Medicine",
+      "Trinity College Dublin / LSHTM"
+    ],
+    "website": "https://lshtm.ac.uk/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://lshtm.ac.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "lstmed.ac.uk",
+    "names": [
+      "Liverpool School of Tropical Medicine"
+    ],
+    "website": "https://lstmed.ac.uk/",
+    "image": "https://liverpool-school-tropical-medicine.s3.eu-west-2.amazonaws.com/wp-content/uploads/2025/09/30114555/cropped-LSTM_Sails_RGB.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "lvc.ch",
+    "names": [
+      "Ligue vaudoise contre le cancer"
+    ],
+    "website": "https://lvc.ch/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://lvc.ch&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "lymphcon.ch",
+    "names": [
+      "Lymphoma Foundation"
+    ],
+    "website": "https://reg.icml.ch/flow/ior/icml27/icml/page/overview",
+    "image": "https://static.eu.rainfocus.com/ior/icml27/static/logo/staticfile/favicon_icml_favicon_1769786278201001XzJV.jpeg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "magnetbiomedicine.com",
+    "names": [
+      "Magnet Biomedicine"
+    ],
+    "website": "https://magnetbio.com/",
+    "image": "https://magnetbio.com/icons/icon-48x48.png?v=bf3184fc2e4113336108771aa4b7ad59",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "miccai.org",
+    "names": [
+      "MICCAI Society"
+    ],
+    "website": "https://miccai.org/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://miccai.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "michaeljfox.org",
+    "names": [
+      "The Michael J. Fox Foundation"
+    ],
+    "website": "https://michaeljfox.org/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://michaeljfox.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "microsoft.com",
+    "names": [
+      "Microsoft Research"
+    ],
+    "website": "https://www.microsoft.com/de-de",
+    "image": "https://cdn-dynmedia-1.microsoft.com/is/image/microsoftcorp/mcaps-facebook-logo?resMode=sharp2&op_usm=1.5,0.65,15,0&qlt=85",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "midl.io",
+    "names": [
+      "MIDL"
+    ],
+    "website": "https://www.midl.io/",
+    "image": "https://www.midl.io/assets/logos/favicon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "mila.quebec",
+    "names": [
+      "Mila / Universite de Montreal / McGill",
+      "Mila"
+    ],
+    "website": "https://mila.quebec/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://mila.quebec&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "ml4health.github.io",
+    "names": [
+      "ML4H"
+    ],
+    "website": "https://ml4health.github.io/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ml4health.github.io&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "moffitt.org",
+    "names": [
+      "Moffitt Cancer Center / USF"
+    ],
+    "website": "https://moffitt.org/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://moffitt.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "molgen.mpg.de",
+    "names": [
+      "Max Planck Institute for Molecular Genetics (Berlin)"
+    ],
+    "website": "https://molgen.mpg.de/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://www.molgen.mpg.de&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "monash.edu",
+    "names": [
+      "Monash University",
+      "Monash University / Biomedicine Discovery Institute"
+    ],
+    "website": "https://monash.edu/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://monash.edu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "mpg.de",
+    "names": [
+      "Max Planck Society",
+      "Max Planck Institute for Terrestrial Microbiology and the Center for Synthetic Microbiology",
+      "Max Planck Institute for Multidisciplinary Science",
+      "Helmholtz / Max Planck Society"
+    ],
+    "website": "https://www.mpg.de/de",
+    "image": "https://www.mpg.de/27095874/original-1795005681.jpg?t=ZXlKM2FXUjBhQ0k2TlRVMUxDSm9aV2xuYUhRaU9qTTNNQ3dpWm1sMElqb2lZM0p2Y0NJc0ltWnBiR1ZmWlhoMFpXNXphVzl1SWpvaWFuQm5JaXdpYUdsbmFGOWtjR2tpT21aaGJITmxMQ0p2WW1wZmFXUWlPakkzTURrMU9EYzBmUT09LS04MTAyN2Q2NjNhZTYyYjU5ZGNjYjRmY2FiMmI0NTAzZDMxNThiOWU5",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "mur.gov.it",
+    "names": [
+      "Ministry of University & Research (MUR)",
+      "MUR"
+    ],
+    "website": "https://mur.gov.it/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://www.mur.gov.it&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "ncc-gcsp.ac.kr",
+    "names": [
+      "National Cancer Center Korea"
+    ],
+    "website": "https://www.ncc-gcsp.ac.kr/n_index.jsp",
+    "image": "https://www.ncc-gcsp.ac.kr/n_images/common/logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "ncc.go.jp",
+    "names": [
+      "National Cancer Center Japan"
+    ],
+    "website": "https://ncc.go.jp/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://www.ncc.go.jp&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "ncl.ac.uk",
+    "names": [
+      "Newcastle University"
+    ],
+    "website": "https://www.ncl.ac.uk/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ncl.ac.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "neurips.cc",
+    "names": [
+      "NeurIPS Foundation"
+    ],
+    "website": "https://neurips.cc/",
+    "image": "https://neurips.cc/static/core/img/neurips-navbar-logo.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "nfcr.org",
+    "names": [
+      "National Foundation for Cancer Research"
+    ],
+    "website": "https://nfcr.org/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://nfcr.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "nhsggc.scot",
+    "names": [
+      "NHS Greater Glasgow & Clyde"
+    ],
+    "website": "https://www.nhsggc.scot/",
+    "image": "https://www.nhsggc.scot/wp-content/uploads/Logos/cropped-NHSGGC-logo-1-1.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "nhslothian.scot",
+    "names": [
+      "NHS Lothian"
+    ],
+    "website": "https://www.nhslothian.scot/",
+    "image": "https://www.nhslothian.scot/wp-content/themes/brochure-theme/images/nhslogofoot.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "nhstayside.scot.nhs.uk",
+    "names": [
+      "NHS Tayside"
+    ],
+    "website": "https://www.nhstayside.scot.nhs.uk/index.htm",
+    "image": "https://www.nhstaysidecdn.scot.nhs.uk/NHSTaysideWeb/groups/communications/documents/documents/prod_217610.jpg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "nihes.com",
+    "names": [
+      "Erasmus MC / NIHES"
+    ],
+    "website": "https://www.erasmusmc.nl/en/graduate-school/nihes",
+    "image": "https://www.erasmusmc.nl/assets/images/favicon/academy/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "nihr.ac.uk",
+    "names": [
+      "National Institute for Health and Care Research"
+    ],
+    "website": "https://nihr.ac.uk/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://nihr.ac.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "nsfc.gov.cn",
+    "names": [
+      "NSFC",
+      "National Natural Science Foundation of China"
+    ],
+    "website": "https://nsfc.gov.cn/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://www.nsfc.gov.cn&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "ntnu.edu",
+    "names": [
+      "NTNU Norwegian University of Science and Technology"
+    ],
+    "website": "https://www.ntnu.edu/",
+    "image": "https://www.ntnu.edu/o/ntnu-theme/images/ntnu-logo-web-v1.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "nus.edu.sg",
+    "names": [
+      "National University of Singapore",
+      "National University of Singapore (NUS)",
+      "NUS, NTU, Duke-NUS"
+    ],
+    "website": "https://www.nus.edu.sg/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://nus.edu.sg&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "ohri.ca",
+    "names": [
+      "Ottawa Hospital Research Institute"
+    ],
+    "website": "https://ohri.ca/en",
+    "image": "https://ohri.ca/themes/custom/ohri/logo.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "owsd.net",
+    "names": [
+      "Organization for Women in Science for the Developing World"
+    ],
+    "website": "https://owsd.net/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://owsd.net&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "paul-ehrlich-stiftung.de",
+    "names": [
+      "Paul Ehrlich Foundation (Germany)",
+      "Paul Ehrlich Foundation"
+    ],
+    "website": "https://www.uni-frankfurt.de/34854380/Paul_Ehrlich_Stiftung?",
+    "image": "https://www.uni-frankfurt.de/assets/favicon-f27a033e3fb1c9fd004b6ed4cc021495b503a16f5cb445b321b8521813d546e8.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "petermac.org",
+    "names": [
+      "Peter MacCallum Cancer Centre"
+    ],
+    "website": "https://www.petermac.org/",
+    "image": "https://www.petermac.org/images/site-logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "pewtrusts.org",
+    "names": [
+      "Pew Charitable Trusts"
+    ],
+    "website": "https://pewtrusts.org/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://pewtrusts.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "pirbright.ac.uk",
+    "names": [
+      "Pirbright Institute"
+    ],
+    "website": "https://pirbright.ac.uk/",
+    "image": "https://pirbright.ac.uk/themes/custom/pirbright/favicons/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "pku.edu.cn",
+    "names": [
+      "Peking University"
+    ],
+    "website": "https://english.pku.edu.cn/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://pku.edu.cn&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "port.lukasiewicz.gov.pl",
+    "names": [
+      "Łukasiewicz Research Network – PORT Polish Center for Technology Development"
+    ],
+    "website": "https://port.lukasiewicz.gov.pl/",
+    "image": "https://port.lukasiewicz.gov.pl/wp-content/uploads/fbrfg/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "prairie-institute.fr",
+    "names": [
+      "PRAIRIE Institute / Universite PSL"
+    ],
+    "website": "https://prairie-institute.fr/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://prairie-institute.fr&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "princeton.edu",
+    "names": [
+      "Princeton University"
+    ],
+    "website": "https://www.princeton.edu/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://princeton.edu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "psu.edu",
+    "names": [
+      "Pennsylvania State University"
+    ],
+    "website": "https://psu.edu/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://psu.edu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "psychiatry.org",
+    "names": [
+      "American Psychiatric Association"
+    ],
+    "website": "https://psychiatry.org/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://psychiatry.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "publichealth.jhu.edu",
+    "names": [
+      "Johns Hopkins Bloomberg School of Public Health"
+    ],
+    "website": "https://publichealth.jhu.edu/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://publichealth.jhu.edu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "pumc.edu.cn",
+    "names": [
+      "Chinese Academy of Medical Sciences / Peking Union"
+    ],
+    "website": "https://pumc.edu.cn/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://pumc.edu.cn&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "purdue.edu",
+    "names": [
+      "Purdue University"
+    ],
+    "website": "https://purdue.edu/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://purdue.edu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "qimrberghofer.edu.au",
+    "names": [
+      "QIMR Berghofer"
+    ],
+    "website": "https://qimrberghofer.edu.au/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://qimrberghofer.edu.au&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "qub.ac.uk",
+    "names": [
+      "Queen’s University Belfast"
+    ],
+    "website": "https://www.qub.ac.uk/",
+    "image": "https://www.qub.ac.uk/media/qub-shield-favicon.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "radiumhemmetsforskningsfonder.se",
+    "names": [
+      "Radiumhemmets Forskningsfonder (Stockholm)"
+    ],
+    "website": "https://radiumhemmetsforskningsfonder.se/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://radiumhemmetsforskningsfonder.se&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "recomb.org",
+    "names": [
+      "RECOMB"
+    ],
+    "website": "https://recomb.org/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://recomb.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "research.chop.edu",
+    "names": [
+      "Children's Hospital of Philadelphia / Penn"
+    ],
+    "website": "https://research.chop.edu/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://research.chop.edu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "rheumatology.org",
+    "names": [
+      "American College of Rheumatology"
+    ],
+    "website": "https://rheumatology.org/",
+    "image": "https://rheumatology.org/_next/image?url=https%3A%2F%2Fimages.contentstack.io%2Fv3%2Fassets%2Fbltee37abb6b278ab2c%2Fblt4ca79d50810e3d88%2F64027547ec12cd34d0060451%2Famerican-college-of-rheumatology-logo.png&w=384&q=75",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "roh.nhs.uk",
+    "names": [
+      "The Royal Orthopaedic Hospital NHS Foundation Trust"
+    ],
+    "website": "https://roh.nhs.uk/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://roh.nhs.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "royaldevon.nhs.uk",
+    "names": [
+      "Royal Devon University Healthcare NHS Foundation Trust"
+    ],
+    "website": "https://www.royaldevon.nhs.uk/",
+    "image": "https://www.royaldevon.nhs.uk/assets/images/Logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "royalmarsden.nhs.uk",
+    "names": [
+      "The Royal Marsden NHS Foundation Trust"
+    ],
+    "website": "https://www.royalmarsden.nhs.uk/",
+    "image": "https://www.royalmarsden.nhs.uk/themes/custom/Trust_theme/images/design/trmTrustLogo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "royalpapworth.nhs.uk",
+    "names": [
+      "Royal Papworth Hospital NHS Foundation Trust"
+    ],
+    "website": "https://royalpapworth.nhs.uk/",
+    "image": "https://royalpapworth.nhs.uk/application/files/8015/3787/9287/logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "rsna.org",
+    "names": [
+      "Radiological Society of North America"
+    ],
+    "website": "https://www.rsna.org/",
+    "image": "https://www.rsna.org/images/rsna/favicon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "rug.nl",
+    "names": [
+      "University of Groningen"
+    ],
+    "website": "https://rug.nl/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://rug.nl&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "rvc.ac.uk",
+    "names": [
+      "Royal Veterinary College"
+    ],
+    "website": "https://www.rvc.ac.uk/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://rvc.ac.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "salute.gov.it",
+    "names": [
+      "Ministero della Salute"
+    ],
+    "website": "https://salute.gov.it/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://www.salute.gov.it&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "scripps.edu",
+    "names": [
+      "Scripps Research"
+    ],
+    "website": "https://www.scripps.edu/",
+    "image": "https://www.scripps.edu/wp-content/uploads/2026/11/cropped-scripps-site-icon-transparent-512-192x192.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "seri.com.sg",
+    "names": [
+      "Singapore Eye Research Institute (SERI)"
+    ],
+    "website": "https://seri.com.sg/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://seri.com.sg&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "serifbiomedicines.com",
+    "names": [
+      "Serif Biomedicines"
+    ],
+    "website": "https://serifbiomedicines.com/",
+    "image": "https://serifbiomedicines.com/dist/favicon.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "shanghaitech.edu.cn",
+    "names": [
+      "ShanghaiTech University"
+    ],
+    "website": "https://shanghaitech.edu.cn/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://shanghaitech.edu.cn&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "shawprize.org",
+    "names": [
+      "Shaw Prize Foundation (Hong Kong)"
+    ],
+    "website": "https://www.shawprize.org/en",
+    "image": "https://www.shawprize.org/favicon.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "singaporecancersociety.org.sg",
+    "names": [
+      "Singapore Cancer Society"
+    ],
+    "website": "https://singaporecancersociety.org.sg/",
+    "image": "https://singaporecancersociety.org.sg/wp-content/uploads/2026/01/SCS_Logo_Eng_Exclusion-Area-22-1-white-300x204.webp",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "sjtu.edu.cn",
+    "names": [
+      "Shanghai Jiao Tong University"
+    ],
+    "website": "https://en.sjtu.edu.cn/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://www.sjtu.edu.cn&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "somersetft.nhs.uk",
+    "names": [
+      "Somerset NHS Foundation Trust"
+    ],
+    "website": "https://www.somersetft.nhs.uk/",
+    "image": "https://www.somersetft.nhs.uk/wp-content/uploads/2025/11/somerset-nhs-header-logo.webp",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "southtees.nhs.uk",
+    "names": [
+      "South Tees Hospitals NHS Foundation Trust"
+    ],
+    "website": "https://www.southtees.nhs.uk/",
+    "image": "https://www.southtees.nhs.uk/wp-content/themes/southtees-nhs-uk/assets/imgs/logo.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "spie.org",
+    "names": [
+      "SPIE"
+    ],
+    "website": "https://spie.org/",
+    "image": "https://spie.org/images/icon/logo_spie_mobile.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "sr-tiget.it",
+    "names": [
+      "San Raffaele Telethon Institute (SR-Tiget), Milan"
+    ],
+    "website": "https://sr-tiget.it/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://sr-tiget.it&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "st-andrews.ac.uk",
+    "names": [
+      "University of St Andrews"
+    ],
+    "website": "https://www.st-andrews.ac.uk/",
+    "image": "https://www.st-andrews.ac.uk/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "state.gov",
+    "names": [
+      "Bureau of Global Health Security and Diplomacy"
+    ],
+    "website": "https://www.state.gov/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://state.gov&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "stipendien.oeaw.ac.at",
+    "names": [
+      "Austrian Academy of Sciences"
+    ],
+    "website": "https://stipendien.oeaw.ac.at/",
+    "image": "https://stipendien.oeaw.ac.at/_assets/e612ad5deda4b21dc8c22e901ba5e67b/Icons/OEAW-Logo-RGB-blue-de.svg?1796300543",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "stir.ac.uk",
+    "names": [
+      "University of Stirling"
+    ],
+    "website": "https://www.stir.ac.uk/",
+    "image": "https://pxl-v6-stiracuk.terminalfour.net/prod01/cdn/media/dist/css/images/logos/logo.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "stsft.nhs.uk",
+    "names": [
+      "South Tyneside and Sunderland NHS Foundation Trust"
+    ],
+    "website": "https://www.stsft.nhs.uk/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://stsft.nhs.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "study.unimelb.edu.au",
+    "names": [
+      "University of Melbourne / Monash"
+    ],
+    "website": "https://study.unimelb.edu.au/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://study.unimelb.edu.au&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "su.se",
+    "names": [
+      "Stockholm University"
+    ],
+    "website": "https://www.su.se/",
+    "image": "https://www.su.se/images/18.2a59d8a1196f66569aa1ec1/1749456267448/android-chrome-192x192.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "superluminalrx.com",
+    "names": [
+      "Superluminal Medicines"
+    ],
+    "website": "https://superluminalrx.com/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://superluminalrx.com&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "swgc.org",
+    "names": [
+      "Wenner-Gren Foundations"
+    ],
+    "website": "https://www.swgc.org/",
+    "image": "https://www.swgc.org/favicon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "swissbridge.ch",
+    "names": [
+      "Swiss Bridge Foundation"
+    ],
+    "website": "https://swissbridge.ch/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://swissbridge.ch&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "syntheticbiology.northwestern.edu",
+    "names": [
+      "Northwestern University / CSGE"
+    ],
+    "website": "https://syntheticbiology.northwestern.edu/",
+    "image": "https://syntheticbiology.northwestern.edu/app/uploads/2023/09/cropped-Favicon-192x192.jpg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "syopasaatio.fi",
+    "names": [
+      "Cancer Foundation Finland"
+    ],
+    "website": "https://syopasaatio.fi/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://syopasaatio.fi&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "sysu.edu.cn",
+    "names": [
+      "Sun Yat-sen University"
+    ],
+    "website": "https://sysu.edu.cn/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://sysu.edu.cn&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "talentech.com",
+    "names": [
+      "Talentech"
+    ],
+    "website": "https://talentech.com/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://talentech.com&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "tang-prize.org",
+    "names": [
+      "Tang Prize Foundation"
+    ],
+    "website": "https://tang-prize.org/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://www.tang-prize.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "thebrainprize.org",
+    "names": [
+      "Lundbeck Foundation (Denmark)"
+    ],
+    "website": "https://thebrainprize.org/",
+    "image": "https://t0.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://thebrainprize.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "theisn.org",
+    "names": [
+      "International Society of Nephrology"
+    ],
+    "website": "https://theisn.org/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://theisn.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "thoracic.org",
+    "names": [
+      "American Thoracic Society"
+    ],
+    "website": "https://site.thoracic.org/",
+    "image": "https://site.thoracic.org/static/img/favicon/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "turing.ac.uk",
+    "names": [
+      "Alan Turing Institute"
+    ],
+    "website": "https://turing.ac.uk/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://turing.ac.uk&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "twas.org",
+    "names": [
+      "The World Academy of Sciences",
+      "TWAS"
+    ],
+    "website": "https://twas.org/",
+    "image": "https://twas.org/themes/custom/twas/images/twas-logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "u-bordeaux.fr",
+    "names": [
+      "University of Bordeaux"
+    ],
+    "website": "https://www.u-bordeaux.fr/",
+    "image": "https://www.u-bordeaux.fr/packages/ub/themes/ub/img/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "ualberta.ca",
+    "names": [
+      "University of Alberta"
+    ],
+    "website": "https://www.ualberta.ca/en/index.html",
+    "image": "https://www.ualberta.ca/favicon.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "ub.edu",
+    "names": [
+      "University of Barcelona"
+    ],
+    "website": "https://ub.edu/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://ub.edu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "ucc.ie",
+    "names": [
+      "University College Cork"
+    ],
+    "website": "https://www.ucc.ie/en/",
+    "image": "https://www.ucc.ie/en/media/2017siteassets/images/ucc-central-header-logo.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "ucd.ie",
+    "names": [
+      "University College Dublin"
+    ],
+    "website": "https://www.ucd.ie/",
+    "image": "https://www.ucd.ie/t4media/apple-touch-icon.png?v=0.0.2",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "uchicago.edu",
+    "names": [
+      "University of Chicago"
+    ],
+    "website": "https://www.uchicago.edu/",
+    "image": "https://www.uchicago.edu/dist/intranet/favicon.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "uef.fi",
+    "names": [
+      "Ita-Suomenyliopisto"
+    ],
+    "website": "https://www.uef.fi/en",
+    "image": "https://www.uef.fi/themes/custom/uef/images/favicons/UEF_Favicon_96x96.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "uhbw.nhs.uk",
+    "names": [
+      "Bristol NHS Foundation Trust"
+    ],
+    "website": "https://www.uhbw.nhs.uk/",
+    "image": "https://www.uhbw.nhs.uk/template/uhbw/img/uhbw_logo.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "uicc.org",
+    "names": [
+      "Union for International Cancer Control"
+    ],
+    "website": "https://www.uicc.org/",
+    "image": "https://www.uicc.org/themes/custom/volcano/src/favicon/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "ukaachen.de",
+    "names": [
+      "University Hospital Aachen / RWTH"
+    ],
+    "website": "https://www.ukaachen.de/",
+    "image": "https://www.ukaachen.de/_assets/8eeb2b7c5f93f06d272af8506cc207dd/Theme/assets/logo-uniklinik-rwth-aachen.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "uke.de",
+    "names": [
+      "University of Hamburg / UKE"
+    ],
+    "website": "https://www.uke.de/",
+    "image": "https://www.uke.de/assets/default/images/icons/apple-touch-icon-57x57.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "umn.edu",
+    "names": [
+      "University of Minnesota"
+    ],
+    "website": "https://twin-cities.umn.edu/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://umn.edu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "uni.lu",
+    "names": [
+      "University of Luxembourg"
+    ],
+    "website": "https://www.uni.lu/en/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://uni.lu&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "unimelb.edu.au",
+    "names": [
+      "University of Melbourne"
+    ],
+    "website": "https://www.unimelb.edu.au/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://unimelb.edu.au&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "uniovi.es",
+    "names": [
+      "University of Oviedo"
+    ],
+    "website": "https://www.uniovi.es/",
+    "image": "https://www.uniovi.es/documents/39158/648db59f-58a0-3152-6556-9a1329312d10",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "unisr.it",
+    "names": [
+      "San Raffaele / Vita-Salute University, Milan"
+    ],
+    "website": "https://www.unisr.it/",
+    "image": "https://www.unisr.it/docroot/1.11.2/unisr/favicons/apple-touch-icon.png?v=ng9886WLv9",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "universiteitleiden.nl",
+    "names": [
+      "Leiden University",
+      "Leiden Academic Centre for Drug Research (LACDR)"
+    ],
+    "website": "https://www.universiteitleiden.nl/",
+    "image": "https://www.universiteitleiden.nl/design-1.0/assets/icons/icon-96px.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "universitypositions.eu",
+    "names": [
+      "universitypositions"
+    ],
+    "website": "https://universitypositions.eu/",
+    "image": "https://d3535lqr6sqxto.cloudfront.net/favicons/vHnwsj00zztn4TtUxaAXmaJybW1BpErZ2NF9mpaW.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "uochb.cz",
+    "names": [
+      "IOCB Prague"
+    ],
+    "website": "https://www.uochb.cz/en",
+    "image": "https://www.uochb.cz/favicon/apple-icon-57x57.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "uq.edu.au",
+    "names": [
+      "University of Queensland",
+      "The University of Queensland"
+    ],
+    "website": "https://www.uq.edu.au/",
+    "image": "https://static.uq.net.au/v10/logos/corporate/uq-apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "uroweb.org",
+    "names": [
+      "European Association of Urology"
+    ],
+    "website": "https://uroweb.org/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://uroweb.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "uscap.org",
+    "names": [
+      "United States and Canadian Academy of Pathology"
+    ],
+    "website": "https://uscap.org/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://uscap.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "utoronto.ca",
+    "names": [
+      "University of Toronto"
+    ],
+    "website": "https://www.utoronto.ca/",
+    "image": "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://utoronto.ca&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "utsouthwestern.edu",
+    "names": [
+      "UT Southwestern"
+    ],
+    "website": "https://www.utsouthwestern.edu/",
+    "image": "https://www.utsouthwestern.edu/img/branding/utsw-edu-logo.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "uwe.ac.uk",
+    "names": [
+      "University of the West of England"
+    ],
+    "website": "https://www.uwe.ac.uk/",
+    "image": "https://www.uwe.ac.uk/assets/img/favicon/apple-icon-57x57.png?v=639197114460000000",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "vbcphdprogramme.at",
+    "names": [
+      "University of Vienna / Vienna BioCenter",
+      "Vienna BioCenter (IMP, IMBA, GMI)",
+      "Vienna BioCenter (IMBA / GMI)"
+    ],
+    "website": "https://training.vbc.ac.at/",
+    "image": "https://training.vbc.ac.at/_assets/47f2199eb8c09502dfb29ad0fbadcc72/Favicons/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "venturekick.ch",
+    "names": [
+      "Venture Kick"
+    ],
+    "website": "https://www.venturekick.ch/",
+    "image": "https://www.venturekick.ch/demandit/files/M_BB941CC4DCEF687AD98/dms/Image/vk-favicon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "vhio.net",
+    "names": [
+      "Vall d'Hebron Institute of Oncology (VHIO)"
+    ],
+    "website": "https://vhio.net/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://vhio.net&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "vr.se",
+    "names": [
+      "Swedish Research Council"
+    ],
+    "website": "https://www.vr.se/",
+    "image": "https://www.vr.se/images/18.29cb218116483a311a91a5c/1535351920877/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "warwick.ac.uk",
+    "names": [
+      "University of Warwick"
+    ],
+    "website": "https://warwick.ac.uk/",
+    "image": "https://d36jn9qou1tztq.cloudfront.net/static_war/render/id7/images/crest-dynamic.svg.481631441674",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "washington.edu",
+    "names": [
+      "University of Washington"
+    ],
+    "website": "https://www.washington.edu/",
+    "image": "https://www.washington.edu/static/hometemp/wp-content/themes/uw_home_theme/assets/svg/logo-lockup.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "wasp-sweden.org",
+    "names": [
+      "KTH / Linkoping (WASP)"
+    ],
+    "website": "https://wasp-sweden.org/",
+    "image": "https://wasp-sweden.org/wp-content/themes/wasp/assets/img/wasp_logotype_white.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "wehi.edu.au",
+    "names": [
+      "University of Melbourne / WEHI"
+    ],
+    "website": "https://www.wehi.edu.au/",
+    "image": "https://www.wehi.edu.au/wp-content/themes/wehi/dist/images/favicons/apple-touch-icon.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "westhertshospitals.nhs.uk",
+    "names": [
+      "West Hertfordshire Teaching Hospitals NHS Trust"
+    ],
+    "website": "https://www.westhertshospitals.nhs.uk/",
+    "image": "https://www.westhertshospitals.nhs.uk/application/files/3717/2890/0853/west-herts-nhs-logo.svg",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "windrushmedicalpractice.co.uk",
+    "names": [
+      "Windrush Medical Practice"
+    ],
+    "website": "https://www.windrushmedicalpractice.co.uk/",
+    "image": "https://d2m1owqtx0c1qg.cloudfront.net/themes/resources/favicon/apple-icon-57x57.png",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "worldwidecancerresearch.org",
+    "names": [
+      "Worldwide Cancer Research (UK charity)"
+    ],
+    "website": "https://worldwidecancerresearch.org/",
+    "image": "https://t3.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://worldwidecancerresearch.org&size=128",
+    "retrieval": "indexed website icon"
+  },
+  {
+    "domain": "wur.nl",
+    "names": [
+      "Wageningen University",
+      "Wageningen University and Research Centre via AcademicTransfer"
+    ],
+    "website": "https://www.wur.nl/",
+    "image": "https://www.wur.nl/wurds/favicon/WUR_favicon_48x48px_2025.ico",
+    "retrieval": "published by organization"
+  },
+  {
+    "domain": "zju.edu.cn",
+    "names": [
+      "Zhejiang University"
+    ],
+    "website": "https://zju.edu.cn/",
+    "image": "https://t1.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON&fallback_opts=TYPE,SIZE,URL&url=http://www.zju.edu.cn&size=128",
+    "retrieval": "indexed website icon"
+  }
+]
