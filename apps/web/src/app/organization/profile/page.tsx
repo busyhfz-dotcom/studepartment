@@ -3,6 +3,7 @@ import { DocumentManager } from "@/components/files/document-manager";
 import { redirect } from "next/navigation";
 import { IdentityAvatar } from "@/components/identity/identity-avatar";
 import { ProductShell } from "@/components/shell/product-shell";
+import { findInstitutionMark } from "@/lib/institution-mark";
 import { getCurrentUser } from "@/server/auth/current-user";
 import { getOwnedOrganization } from "@/server/repositories/organization-repository";
 import { OrganizationProfileEditor } from "./organization-profile-editor";
@@ -66,7 +67,7 @@ export default async function OrganizationProfilePage() {
 
         <OrganizationProfileEditor organization={organization} />
         <DocumentManager scope="organization" title="Organization documents & accreditations" />
-        <OrganizationOpportunities />
+        <OrganizationOpportunities hasOrganizationMark={Boolean(findInstitutionMark(organization.name, organization.website, organization.logoUrl))} />
       </div>
     </ProductShell>
   );

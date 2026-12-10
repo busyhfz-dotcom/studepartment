@@ -13,7 +13,7 @@ const types = [
   ["grant", "Grant"], ["collaboration", "Collaboration"], ["research-assistantship", "Research assistantship"],
 ] as const;
 
-export function OrganizationOpportunities() {
+export function OrganizationOpportunities({ hasOrganizationMark }: { hasOrganizationMark: boolean }) {
   const [data, setData] = useState<Data | null>(null);
   const [message, setMessage] = useState("");
   const [saving, setSaving] = useState(false);
@@ -85,6 +85,7 @@ export function OrganizationOpportunities() {
     {data?.opportunities.length ? <div className={styles.postingList}>{data.opportunities.map((item) => <article key={item.id}><div><strong>{item.title}</strong><small>{item.type.replaceAll("_", " ")} · {item.status === "PENDING_REVIEW" ? "awaiting institution verification" : item.status.toLowerCase()} {item.deadline ? " · deadline " + new Date(item.deadline).toLocaleDateString() : ""}</small></div><div><a href={item.sourceUrl} target="_blank" rel="noreferrer">Source</a>{item.status === "ACTIVE" ? <><ShareOpportunity item={item}/><button type="button" onClick={() => void changeStatus(item.id, "ACTIVE", true)}>Refresh</button></> : null}<button type="button" onClick={() => void changeStatus(item.id, item.status === "ACTIVE" || item.status === "PENDING_REVIEW" ? "CLOSED" : "ACTIVE")}>{item.status === "ACTIVE" || item.status === "PENDING_REVIEW" ? "Close" : "Reactivate"}</button></div></article>)}</div> : null}
     <form className={styles.postingForm} onSubmit={publish}>
       <h3>New opportunity</h3>
+      {!hasOrganizationMark ? <p><a href="#organization-logo">Upload your organization’s logo</a> to display it on your postings.</p> : null}
       <div className={styles.grid}>
         <label><span>Title</span><input name="title" maxLength={220} required placeholder="Postdoctoral Researcher in Immuno-Oncology" /></label>
         <label><span>Type</span><select name="type">{types.map(([value, label]) => <option value={value} key={value}>{label}</option>)}</select></label>

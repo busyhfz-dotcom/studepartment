@@ -63,3 +63,15 @@ Possible signals include:
 - recency and consistency across independent sources.
 
 Low-confidence merges should remain reviewable rather than being silently treated as fact.
+
+## Logos for new opportunities and organizations
+
+When adding an opportunity, directory entry or organization, use the logo of the institution or funder actually named on the record. Check for an existing mark first. Register an approved asset and its source together with a new institution or manual import. Use the organization's official brand assets or a source with permission to redistribute the mark. Use an alias for an alternate spelling or abbreviation of the same organization.
+
+```sh
+pnpm institution:mark "Institution name" /path/to/approved-logo.svg "https://organization.example/brand" "Alternate name"
+```
+
+Commit the generated WebP and the reviewed logo registry with the listing data. The registry serves the same logo on opportunity cards, directory entries and institution pages. Verified organizations can also upload a logo in their profile and have it appear on their postings.
+
+The scanner and internal import API report `missingInstitutionMarks` for newly created opportunities without a logo. Use the organization name and website to review these records. A shared careers portal is a source for the listing and may belong to a different organization. If the mark is still being verified, the listing displays the organization's initials.

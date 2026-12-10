@@ -1,5 +1,6 @@
 'use client';
 import type {OpportunityResult} from '@/lib/api-contracts';
+import { normalizeInstitutionName } from '@/lib/institution-mark';
 import {opportunityPath} from '@/lib/opportunity-actions';
 import {ListingActions} from './listing-actions';
 import {DeadlineReminder} from './deadline-reminder';
@@ -19,7 +20,11 @@ export function GrantTable({items,params,onReview}:{items:OpportunityResult[];pa
         <td data-label="Close date"><DueDate item={item}/></td>
         <td data-label="Status"><span className={styles.status}>{item.grant?.status||'Check source'}</span></td>
         <td rowSpan={2} data-label="Title" className={styles.title}>{onReview?<button data-original-content type="button" onClick={()=>onReview(item)}>{item.title}</button>:<a data-original-content href={opportunityPath(item)}>{item.title}</a>}<small data-original-content>{item.source.recordId}</small></td>
-        <td rowSpan={2} data-label="Agency" className={styles.agency}><Institution name={item.grant?.agency || item.organization} website={item.organizationWebsite} /></td>
+        <td rowSpan={2} data-label="Agency" className={styles.agency}><Institution
+          name={item.grant?.agency || item.organization}
+          website={item.organizationWebsite}
+          logoUrl={!item.grant?.agency || normalizeInstitutionName(item.grant.agency) === normalizeInstitutionName(item.organization) ? item.organizationLogoUrl : null}
+        /></td>
         <td rowSpan={2} data-label="Region">
           <span data-original-content>{item.grant?.region || "Not specified"}</span>
           {item.grant?.regionContext ? <small title={item.grant.regionContext}>

@@ -6,6 +6,7 @@ import { cache } from "react";
 import { getDb } from "@studepartment/db";
 import { ProductShell } from "@/components/shell/product-shell";
 import { Institution } from "@/components/opportunities/brand-mark";
+import { publicInstitutionLogo } from "@/lib/institution-mark";
 import { AwardBasis, formatAward } from "@/components/opportunities/listing-facts";
 import { ListingActions } from "@/components/opportunities/listing-actions";
 import { OpportunitySignals } from "@/components/opportunities/opportunity-signals";
@@ -42,7 +43,7 @@ const loadOpportunity = cache(async (id: string) => {
       deadline: true, deadlinePrecision: true, sourceUrl: true, applicationUrl: true, sourceName: true,
       sourceRecordId: true, eligibleCountryCodes: true,
       publishedAt: true, firstSeenAt: true, lastSeenAt: true, lastVerifiedAt: true,
-      organization: { select: { name: true, website: true } },
+      organization: { select: { name: true, website: true, verified: true, logoUrl: true } },
       topics: { select: { topic: { select: { name: true } } }, take: 8 },
       provenance: { select: { metadata: true }, orderBy: { observedAt: "desc" }, take: 1 },
     },
@@ -140,7 +141,7 @@ export default async function OpportunityDetailPage({ params }: { params: Promis
           <span className="eyebrow">{label}</span>
           <h1 data-original-content>{opportunity.title}</h1>
           <p className={styles.organization}>
-            <Institution name={opportunity.organization.name} website={opportunity.organization.website} />{location ? ` · ${location}` : ""}
+            <Institution name={opportunity.organization.name} website={opportunity.organization.website} logoUrl={publicInstitutionLogo(opportunity.organization)} />{location ? ` · ${location}` : ""}
           </p>
         </header>
 

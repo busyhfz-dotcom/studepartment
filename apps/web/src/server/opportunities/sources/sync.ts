@@ -27,6 +27,7 @@ export type SourceRunResult = {
   unchanged?: number;
   duplicatesSkipped?: number;
   markedStale?: number;
+  missingInstitutionMarks?: { name: string; website: string | null }[];
   error?: string;
 };
 
@@ -130,6 +131,9 @@ export async function runSource(
     const staleBefore = new Date(now.getTime() - (connector.staleGraceHours ?? DEFAULT_STALE_GRACE_HOURS) * 3_600_000);
     const result = await ingestOpportunityBatch({ source: connector.source, completeSnapshot, staleBefore, records });
     log(`${connector.source.name}: ${result.created} new, ${result.updated} updated, ${result.unchanged} unchanged, ${result.duplicatesSkipped} duplicates skipped, ${result.markedStale} no longer listed`);
+    if (result.missingInstitutionMarks.length) {
+      log(`${connector.source.name}: review logos for ${JSON.stringify(result.missingInstitutionMarks)}`);
+    }
     run = { ...base, status: "ok", durationMs: Date.now() - started, ...result };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);

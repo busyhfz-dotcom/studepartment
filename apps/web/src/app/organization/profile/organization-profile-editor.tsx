@@ -88,7 +88,7 @@ export function OrganizationProfileEditor({ organization }: { organization: Orga
         confirmed (for example by a verified domain email, a ROR/GRID match or manual review).
       </p>
 
-      <div className={styles.logoEditor}>
+      <div className={styles.logoEditor} id="organization-logo">
         <IdentityAvatar name={draft.name || organization.name} src={draft.logoUrl} website={organization.website} verified={organization.verified} kind="organization" size="large" />
         <ProfileImageUpload kind="organization" value={draft.logoUrl} onChange={(url) => setDraft((current) => ({ ...current, logoUrl: url }))} onBusyChange={setUploading} disabled={saving} />
       </div>

@@ -106,6 +106,7 @@ export type InstitutionalDiscoveryResult = {
   location: string;
   countryCode: string;
   website?: string | null;
+  logoUrl?: string | null;
   verified: boolean;
   activeResearcherCount: number;
   labCount: number;
@@ -411,6 +412,7 @@ export type OpportunityResult = {
   description?: string;
   organization: string;
   organizationWebsite?: string | null;
+  organizationLogoUrl?: string | null;
   location: string;
   countryCode?: string;
   deadline?: string;

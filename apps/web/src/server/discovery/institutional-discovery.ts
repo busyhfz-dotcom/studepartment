@@ -1,4 +1,5 @@
 import { getDb, type Prisma } from "@studepartment/db";
+import { publicInstitutionLogo } from "@/lib/institution-mark";
 import type {
   InstitutionalDiscoveryQuery,
   InstitutionalDiscoveryResponse,
@@ -17,6 +18,7 @@ type Candidate = {
   description: string;
   countryCode: string;
   website?: string | null;
+  logoUrl?: string | null;
   verified: boolean;
   activeResearcherCount: number;
   labCount: number;
@@ -153,6 +155,7 @@ function scoreCandidate(candidate: Candidate, query: InstitutionalDiscoveryQuery
     location: candidate.countryCode || "Location not available",
     countryCode: candidate.countryCode,
     website: candidate.website,
+    logoUrl: candidate.logoUrl,
     verified: candidate.verified,
     activeResearcherCount: candidate.activeResearcherCount,
     labCount: candidate.labCount,
@@ -323,6 +326,7 @@ async function databaseInstitutions(query: InstitutionalDiscoveryQuery): Promise
       description: `${organization.name} profile, built from affiliation and research activity data in Provenant.`,
       countryCode: organization.countryCode ?? "",
       website: organization.website,
+      logoUrl: publicInstitutionLogo(organization),
       verified: organization.verified,
       activeResearcherCount: organization.affiliations.length,
       labCount: organization.labs.length,

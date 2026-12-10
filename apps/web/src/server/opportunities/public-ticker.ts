@@ -1,5 +1,6 @@
 import type { Prisma } from "@studepartment/db";
 import { isCountryCode } from "@/lib/countries";
+import { publicInstitutionLogo } from "@/lib/institution-mark";
 import { opportunityRegion, opportunityRegions, opportunitySubjects } from "@/lib/opportunity-filters";
 import { positionIllustration, type PositionArtwork } from "@/lib/opportunity-illustration";
 import { getDb } from "@studepartment/db";
@@ -11,6 +12,7 @@ export type PublicTickerItem = {
   title: string;
   organization: string;
   organizationWebsite?: string | null;
+  organizationLogoUrl?: string | null;
   countryCode: string | null;
   deadline: string | null;
   deadlinePrecision?: string;
@@ -97,7 +99,7 @@ export async function loadPublicOpportunityTicker(
     deadlinePrecision: true,
     firstSeenAt: true,
     publishedAt: true,
-    organization: { select: { name: true, website: true } },
+    organization: { select: { name: true, website: true, verified: true, logoUrl: true } },
     _count: { select: { savedBy: true } },
     ...(userId ? { savedBy: { where: { userId }, select: { userId: true }, take: 1 } } : {}),
   } satisfies Prisma.OpportunitySelect;
@@ -135,6 +137,7 @@ export async function loadPublicOpportunityTicker(
     title: row.title,
     organization: row.organization.name,
     organizationWebsite: row.organization.website,
+    organizationLogoUrl: publicInstitutionLogo(row.organization),
     countryCode: row.countryCode,
     deadline: row.deadline?.toISOString() ?? null,
     deadlinePrecision: row.deadlinePrecision.toLowerCase().replaceAll("_", "-"),

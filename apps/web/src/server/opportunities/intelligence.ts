@@ -1,4 +1,5 @@
 import { opportunityRegions, positionRoles } from "@/lib/opportunity-filters";
+import { publicInstitutionLogo } from "@/lib/institution-mark";
 import { publishedFacts } from "./published-facts";
 import { visibleOpportunityWhere } from "./countries";
 import { getDb, type Prisma } from "@studepartment/db";
@@ -409,6 +410,7 @@ export async function discoverOpportunities(query: OpportunityQuery): Promise<Op
       description: opportunity.description ?? undefined,
       organization: opportunity.organization.name,
       organizationWebsite: opportunity.organization.website,
+      organizationLogoUrl: publicInstitutionLogo(opportunity.organization),
       location: [opportunity.city, opportunity.countryCode].filter(Boolean).join(" · ") || "Location not published",
       countryCode: opportunity.countryCode ?? undefined,
       deadline: opportunity.deadline?.toISOString(),

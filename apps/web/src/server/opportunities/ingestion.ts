@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { getDb, type Prisma } from "@studepartment/db";
+import { findInstitutionMark, normalizeInstitutionName, publicInstitutionLogo } from "@/lib/institution-mark";
 import { activeOpportunityWhere, OPPORTUNITY_REMOVAL_GRACE_MS } from "./countries";
 
 export type OpportunityIngestionSource = {
@@ -133,6 +134,7 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
   const db = getDb();
   const observedAt = new Date();
   const seenRecordIds = new Set<string>();
+  const missingInstitutionMarks = new Map<string, { name: string; website: string | null }>();
   let created = 0;
   let updated = 0;
   let unchanged = 0;
@@ -154,7 +156,7 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
     const countryCode = (record.countryCode ?? record.organization.countryCode ?? "").toUpperCase().slice(0, 2) || null;
     const eligibleCareerStages = Array.from(new Set((record.eligibleCareerStages ?? []).map(normalizeSlug).filter(Boolean))).slice(0, 16);
     const eligibleCountryCodes = Array.from(new Set((record.eligibleCountryCodes ?? []).map((value) => value.toUpperCase().slice(0, 2)).filter(Boolean))).slice(0, 32);
-    await db.$transaction(async (tx) => {
+    const newOrganization = await db.$transaction(async (tx) => {
       const existing = await tx.opportunity.findUnique({
         where: { sourceKey: key },
         select: {
@@ -345,9 +347,17 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
         },
       });
 
-      if (!existing) created += 1;
-      else updated += 1;
+      if (existing) {
+        updated += 1;
+        return;
+      }
+      created += 1;
+      return organization;
     });
+    if (newOrganization && !findInstitutionMark(newOrganization.name, newOrganization.website, publicInstitutionLogo(newOrganization))) {
+      const { name, website } = newOrganization;
+      missingInstitutionMarks.set(normalizeInstitutionName(name), { name, website: webUrl(website) });
+    }
   }
 
   let markedStale = 0;
@@ -378,5 +388,6 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
     unchanged,
     duplicatesSkipped,
     markedStale,
+    missingInstitutionMarks: [...missingInstitutionMarks.values()],
   };
 }

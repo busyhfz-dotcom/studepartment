@@ -24,6 +24,7 @@ type TickerEntry = {
   title: string;
   organization: string;
   organizationWebsite?: string | null;
+  organizationLogoUrl?: string | null;
   deadline: string | null;
   deadlinePrecision?: string;
   deadlineLabel: string;
@@ -47,6 +48,7 @@ function buildEntries(ticker: PublicOpportunityTicker): TickerEntry[] {
     title: item.title,
     organization: item.countryCode ? `${item.organization} · ${item.countryCode}` : item.organization,
     organizationWebsite: item.organizationWebsite,
+    organizationLogoUrl: item.organizationLogoUrl,
     deadline: item.deadline,
     deadlinePrecision: item.deadlinePrecision,
     deadlineLabel: item.deadlineLabel,
@@ -62,6 +64,7 @@ function buildEntries(ticker: PublicOpportunityTicker): TickerEntry[] {
     title: item.title,
     organization: item.countryCode ? `${item.organization} · ${item.countryCode}` : item.organization,
     organizationWebsite: item.organizationWebsite,
+    organizationLogoUrl: item.organizationLogoUrl,
     deadline: item.deadline,
     deadlinePrecision: item.deadlinePrecision,
     deadlineLabel: item.deadlineLabel,
@@ -337,7 +340,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
                           {entry.kind}{entry.isNew ? <b className={styles.newChip}>New</b> : null}
                         </span>
                         <strong data-original-content>{entry.title}</strong>
-                        <small><Institution name={entry.organization} website={entry.organizationWebsite} /></small>
+                        <small><Institution name={entry.organization} website={entry.organizationWebsite} logoUrl={entry.organizationLogoUrl} /></small>
                       </span>
                       <span className={`${styles.deadline} ${styles[status]}`}>
                         <span className={styles.badge} data-urgent={!entry.closed && deadlineClosingSoon(entry.deadline, entry.deadlinePrecision)}>{label}</span>
@@ -370,7 +373,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
             </button>
           </div>
           <h3>{selected.title}</h3>
-          <p><Institution name={selected.organization} website={selected.organizationWebsite} /></p>
+          <p><Institution name={selected.organization} website={selected.organizationWebsite} logoUrl={selected.organizationLogoUrl} /></p>
           <div className={styles.detailDeadline}>{selected.closed ? "Closed · " : ""}{selected.deadlineLabel}</div>
           <div className={styles.detailActions}>
             <ListingActions

@@ -333,7 +333,7 @@ export function OpportunityExplorer(_options: { countryCodes: string[] }) {
                   </div>
                   <h3 data-original-content><Link href={`/opportunities/${opportunity.id}`}>{opportunity.title}</Link></h3>
                   {titleDistinction(opportunity.title) ? <p style={{ margin: "0 0 6px", fontWeight: 700, color: "#565656" }}>{titleDistinction(opportunity.title)}</p> : null}
-                  <strong><Institution name={opportunity.organization} website={opportunity.organizationWebsite} /></strong>
+                  <strong><Institution name={opportunity.organization} website={opportunity.organizationWebsite} logoUrl={opportunity.organizationLogoUrl} /></strong>
                   <p data-original-content>{opportunity.location}</p>
                   <div className={styles.metaGrid}>
                     <div>

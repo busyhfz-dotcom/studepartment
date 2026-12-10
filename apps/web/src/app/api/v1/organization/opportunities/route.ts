@@ -1,6 +1,7 @@
 import { createHash, randomUUID } from "node:crypto";
 import { NextResponse, type NextRequest } from "next/server";
 import { getDb } from "@studepartment/db";
+import { findInstitutionMark, publicInstitutionLogo } from "@/lib/institution-mark";
 import { AuthenticationRequiredError, requireCurrentUser } from "@/server/auth/current-user";
 import { consumeClientRateLimit, RateLimitExceededError, rateLimitErrorResponse } from "@/server/security/rate-limit";
 
@@ -43,7 +44,7 @@ function onInstitutionSite(url: string, websiteHost: string) {
 const publicStatus = (verified: boolean) => (verified ? "ACTIVE" : "PENDING_REVIEW") as "ACTIVE" | "PENDING_REVIEW";
 
 async function ownedOrganization(userId: string) {
-  return getDb().organization.findUnique({ where: { ownerUserId: userId }, select: { id: true, name: true, website: true, countryCode: true, verified: true } });
+  return getDb().organization.findUnique({ where: { ownerUserId: userId }, select: { id: true, name: true, website: true, countryCode: true, verified: true, logoUrl: true } });
 }
 
 export async function GET() {
@@ -124,6 +125,9 @@ export async function POST(request: NextRequest) {
       },
       select: { id: true, title: true, status: true },
     });
+    if (organization.verified && !findInstitutionMark(organization.name, organization.website, publicInstitutionLogo(organization))) {
+      console.info("[opportunity-publishing] Review institution logo", JSON.stringify({ name: organization.name, website: organization.website }));
+    }
     return NextResponse.json({ success: true, data: opportunity }, { status: 201 });
   } catch (error) {
     if (error instanceof RateLimitExceededError) return rateLimitErrorResponse(error);

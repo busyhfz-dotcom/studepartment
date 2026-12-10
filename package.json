@@ -14,6 +14,7 @@
     "db:seed": "pnpm --filter @studepartment/db seed",
     "db:seed:cancer-centers": "pnpm --filter @studepartment/db seed:cancer-centers",
     "discovery:index": "pnpm --filter @studepartment/db discovery:index",
+    "institution:mark": "pnpm --filter @studepartment/db exec tsx --tsconfig ../../apps/web/tsconfig.json ../../apps/web/scripts/register-institution-mark.ts",
     "env:check": "pnpm --filter @studepartment/web env:check",
     "smoke:runtime": "pnpm --filter @studepartment/web smoke:runtime",
     "db:migrate:status": "pnpm --filter @studepartment/db exec prisma migrate status"

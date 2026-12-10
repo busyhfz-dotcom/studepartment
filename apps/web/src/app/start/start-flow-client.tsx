@@ -394,7 +394,7 @@ function StartJourney({ ticker }: StartOptions) {
                       <span data-original-content>{item.location}</span>
                     </div>
                     <h3 data-original-content>{item.title}</h3>
-                    <p><Institution name={item.organization} website={item.organizationWebsite} /></p>
+                    <p><Institution name={item.organization} website={item.organizationWebsite} logoUrl={item.organizationLogoUrl} /></p>
                     {item.researchInterests.length ? <p className={styles.subjects} data-original-content>{item.researchInterests.slice(0, 4).join(" · ")}</p> : null}
                     {item.publishedEligibility ? <p className={styles.subjects}><strong>Eligibility</strong> · <ListingEligibility item={item} /></p> : null}
                     {item.competition ? <p className={styles.subjects}><Competition item={item} /></p> : null}
@@ -437,7 +437,7 @@ function StartJourney({ ticker }: StartOptions) {
               ← Back to {kindLabels[kind]}
             </button>
             <h1 data-original-content className={styles.serif}>{selected.title}</h1>
-            <p><Institution name={selected.organization} website={selected.organizationWebsite} /> <span data-original-content>{[selected.location, deadlineLabel(selected)].filter(Boolean).join(" · ")}</span></p>
+            <p><Institution name={selected.organization} website={selected.organizationWebsite} logoUrl={selected.organizationLogoUrl} /> <span data-original-content>{[selected.location, deadlineLabel(selected)].filter(Boolean).join(" · ")}</span></p>
           </div>
         </section>
         <main className={`${styles.wrap} ${styles.detail} ${styles.fade}`}>
