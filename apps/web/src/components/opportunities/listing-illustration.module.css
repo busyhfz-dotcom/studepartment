@@ -1,0 +1,48 @@
+:global([data-listing-art-surface]) {
+  position: relative;
+  isolation: isolate;
+}
+
+.artwork {
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+  inline-size: min(57%, 230px);
+  block-size: min(100%, 172px);
+  background-color: #b1c8ff;
+  mask: var(--listing-artwork) right center / contain no-repeat;
+  opacity: .46;
+}
+
+:global([dir="rtl"]) .artwork { mask-position: left center; }
+
+:global([data-listing-art-surface="grant"]) .artwork {
+  inline-size: min(52%, 180px);
+  block-size: min(100%, 108px);
+  opacity: .28;
+}
+
+@media (max-width: 700px) {
+  .artwork {
+    inline-size: min(52%, 155px);
+    block-size: min(100%, 116px);
+    opacity: .34;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .artwork {
+    transition: opacity 240ms ease, transform 420ms ease-out;
+  }
+
+  :is(article, tbody):is(:hover, :focus-within) :global([data-listing-art-surface]) > .artwork {
+    transform: translateY(3px) scale(.97);
+    opacity: .54;
+  }
+
+  :is(article, tbody):is(:hover, :focus-within) :global([data-listing-art-surface="grant"]) > .artwork {
+    opacity: .34;
+  }
+}

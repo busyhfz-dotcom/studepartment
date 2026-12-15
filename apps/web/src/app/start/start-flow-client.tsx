@@ -25,6 +25,7 @@ import { opportunitySubjects, positionRoleLabel, positionRoles } from "@/lib/opp
 import { AwardBasis, Competition, DueDate, formatAward, ListingEligibility } from "@/components/opportunities/listing-facts";
 import { OpportunitySignals } from "@/components/opportunities/opportunity-signals";
 import { GrantTable } from '@/components/opportunities/grant-table';
+import { ListingIllustration } from "@/components/opportunities/listing-illustration";
 
 type Step = "welcome" | "browse" | "detail" | "next" | "institutions";
 
@@ -397,7 +398,8 @@ function StartJourney({ ticker, initialBrowse }: StartOptions) {
             ) : (
               kind === 'grant' ? (!loading&&!searchError?<GrantTable items={results} params={entrySearchParams(kind,query,country,page,subject,role,grantAudience).toString()} onReview={openDetail}/>:null) : results.map((item) => (
                 <article className={styles.result} key={item.id}>
-                  <div className={styles.resultMain}>
+                  <div className={styles.resultMain} data-listing-art-surface="">
+                    <ListingIllustration item={item} />
                     <div className={styles.tags}>
                       <span>{(isPosition && positionRoleLabel(item.title)) || typeLabel(item.type)}</span>
                       <span data-original-content>{item.location}</span>

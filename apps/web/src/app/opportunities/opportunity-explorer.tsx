@@ -26,6 +26,7 @@ import { rememberOpportunityCountry, useOpportunityCountry } from "@/lib/opportu
 import { OpportunityPager } from "@/components/forms/opportunity-pager";
 import { ListingActions } from '@/components/opportunities/listing-actions';
 import { GrantTable } from '@/components/opportunities/grant-table';
+import { ListingIllustration } from "@/components/opportunities/listing-illustration";
 
 type OpportunityApiResponse = ApiSuccess<OpportunityIntelligenceResponse> | ApiError;
 
@@ -324,7 +325,8 @@ export function OpportunityExplorer() {
           data.query.types.length===1&&data.query.types[0]==='grant' ? <GrantTable items={data.results} params={appliedParams.toString()}/> : <div className={styles.resultList}>
             {data.results.map((opportunity) => (
               <article className={styles.card} key={opportunity.id}>
-                <div className={styles.identity}>
+                <div className={styles.identity} data-listing-art-surface="">
+                  <ListingIllustration item={opportunity} />
                   <div className={styles.topline}>
                     <span className={styles.type}>{typeLabel(opportunity.type)}</span>
                     <span className={styles.freshness + " " + styles["freshness_" + opportunity.freshness]}>

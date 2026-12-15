@@ -7,6 +7,7 @@ import {DeadlineReminder} from './deadline-reminder';
 import {AwardBasis, Competition, DueDate, formatAward, ListingEligibility} from './listing-facts';
 import {OpportunitySignals} from './opportunity-signals';
 import { Institution } from './brand-mark';
+import { ListingIllustration } from './listing-illustration';
 import styles from './grant-table.module.css';
 export function GrantTable({items,params,onReview}:{items:OpportunityResult[];params:string;onReview?:(item:OpportunityResult)=>void}){
   return <section className={styles.section} aria-label="Grant comparison">
@@ -19,7 +20,11 @@ export function GrantTable({items,params,onReview}:{items:OpportunityResult[];pa
       {items.map(item=><tbody className={styles.grantRows} key={item.id}><tr>
         <td data-label="Close date"><DueDate item={item}/></td>
         <td data-label="Status"><span className={styles.status}>{item.grant?.status||'Check source'}</span></td>
-        <td rowSpan={2} data-label="Title" className={styles.title}>{onReview?<button data-original-content type="button" onClick={()=>onReview(item)}>{item.title}</button>:<a data-original-content href={opportunityPath(item)}>{item.title}</a>}<small data-original-content>{item.source.recordId}</small></td>
+        <td rowSpan={2} data-label="Title" className={styles.title} data-listing-art-surface="grant">
+          <ListingIllustration item={item} />
+          {onReview?<button data-original-content type="button" onClick={()=>onReview(item)}>{item.title}</button>:<a data-original-content href={opportunityPath(item)}>{item.title}</a>}
+          <small data-original-content>{item.source.recordId}</small>
+        </td>
         <td rowSpan={2} data-label="Agency" className={styles.agency}><Institution
           name={item.grant?.agency || item.organization}
           website={item.organizationWebsite}
