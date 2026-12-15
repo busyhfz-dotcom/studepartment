@@ -758,6 +758,20 @@
   grid-row: 1 / 2;
   inset-inline-end: calc(-1 * var(--result-column-gap));
 }
+@media (min-width: 691px) {
+  .result > .resultArtwork {
+    background-color: transparent;
+    mask: linear-gradient(transparent, #0004 9%, #000 27%);
+  }
+  .result > .resultArtwork::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: var(--listing-artwork-fill);
+    mask: var(--listing-artwork) right center / contain no-repeat;
+  }
+  :global([dir="rtl"]) .result > .resultArtwork::before { mask-position: left center; }
+}
 .resultSignals { display: grid; justify-items: end; align-content: start; }
 .resultDue { display: flex; align-items: center; min-block-size: 36px; }
 .resultControls { min-inline-size: 0; }

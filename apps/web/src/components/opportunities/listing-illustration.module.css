@@ -1,4 +1,5 @@
 .artwork {
+  --listing-artwork-fill: #b1c8ff;
   position: absolute;
   z-index: -1;
   pointer-events: none;
@@ -6,7 +7,7 @@
   inset-inline-end: 0;
   inline-size: min(57%, 230px);
   block-size: min(100%, 172px);
-  background-color: #b1c8ff;
+  background-color: var(--listing-artwork-fill);
   mask: var(--listing-artwork) right center / contain no-repeat;
   opacity: .46;
 }
