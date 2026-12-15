@@ -1,9 +1,11 @@
 "use client";
 
 import { setMotion, useMotionPreference } from "@/lib/motion-preference";
+import { preload } from "react-dom";
 import styles from "./microscopy-backdrop.module.css";
 
 export function MicroscopyBackdrop({ tone = "dark" }: { tone?: "dark" | "light" }) {
+  preload("/images/opportunity-microscopy.webp", { as: "image", fetchPriority: "low" });
   const playing = useMotionPreference("background");
 
   return (

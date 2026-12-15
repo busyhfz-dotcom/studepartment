@@ -200,35 +200,11 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
   const playing = motionEnabled && !paused && !selected;
   const scroll = useTickerScroll(playing, entries.length);
   const duplicateTrack = motionEnabled && scroll.overflowing;
-  const artworkKey = entries.map(({ id, artwork }) => `${id}:${artwork}`).join("|");
-  const tickerViewport = scroll.viewport;
 
   function pauseMotion() {
     scroll.stopMotion();
     setPaused(true);
   }
-
-  useEffect(() => {
-    const viewport = tickerViewport.current;
-    if (!viewport) return;
-    const artwork = viewport.querySelectorAll("[data-ticker-artwork]:not([data-artwork-ready])");
-    const reveal = (element: Element) => element.setAttribute("data-artwork-ready", "");
-    if (typeof IntersectionObserver === "undefined") {
-      artwork.forEach(reveal);
-      return;
-    }
-
-    // Load only visible art and the next artwork entering the ticker.
-    const observer = new IntersectionObserver(changes => {
-      for (const change of changes) {
-        if (!change.isIntersecting) continue;
-        reveal(change.target);
-        observer.unobserve(change.target);
-      }
-    }, { root: viewport, rootMargin: "0px 72px" });
-    artwork.forEach(element => observer.observe(element));
-    return () => observer.disconnect();
-  }, [tickerViewport, artworkKey, duplicateTrack]);
 
   const countryQuery = location ? "&country=" + encodeURIComponent(location) : "";
   function setFeedFilter(key:"location"|"subject", value:string) {
@@ -319,8 +295,6 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
                     <span
                       className={styles.tickerArtwork}
                       aria-hidden="true"
-                      data-ticker-artwork
-                      data-artwork-ready={!duplicate && index < 2 ? "" : undefined}
                       style={{ "--ticker-art": `url("/images/opportunities/${entry.artwork}.svg")` } as CSSProperties}
                     />
                     <button

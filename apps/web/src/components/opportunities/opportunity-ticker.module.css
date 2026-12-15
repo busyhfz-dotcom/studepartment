@@ -7,6 +7,8 @@
   border-radius: 16px;
   overflow: visible;
 }
+.pendingFeed { min-block-size: 262px; }
+@media (max-width: 700px) { .pendingFeed { min-block-size: 243px; } }
 
 .deskHeading, .deskFooter {
   display: flex;
@@ -235,11 +237,11 @@
   inline-size: min(74%, 228px);
   border-radius: inherit;
   pointer-events: none;
+  background-image: var(--ticker-art);
   background-position: right -7px center;
   background-size: auto 105%;
   background-repeat: no-repeat;
 }
-.tickerArtwork[data-artwork-ready] { background-image: var(--ticker-art); }
 .tickerItem .latestRow :is(strong, small, time) { text-shadow: 0 1px 5px #15203eeb; }
 
 @media (max-width: 700px) {

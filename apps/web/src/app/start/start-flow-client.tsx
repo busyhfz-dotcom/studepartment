@@ -1,12 +1,10 @@
 "use client";
 import { IntroductionVideo } from "@/components/design/introduction-video";
-import { OpportunityTicker } from "@/components/opportunities/opportunity-ticker";
 import { rememberOpportunityCountry, useOpportunityCountry } from "@/lib/opportunity-location";
-import type { PublicOpportunityTicker } from "@/server/opportunities/public-ticker";
 import { LanguagePicker } from "@/components/i18n/language-provider";
 
 import Link from "next/link";
-import { Suspense, useEffect, useRef, useState, type PointerEvent } from "react";
+import { Suspense, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { OpportunityIntelligenceResponse, OpportunityResult } from "@/lib/api-contracts";
 import { readOpportunityPage } from "@/lib/opportunity-pagination";
@@ -98,12 +96,15 @@ function FootBar({ showMotionControl = true }: { showMotionControl?: boolean }) 
   );
 }
 
-type StartOptions = { ticker?: PublicOpportunityTicker };
+type StartOptions = { ticker?: ReactNode; initialBrowse?: { query: string; data: OpportunityIntelligenceResponse } };
+export function StartLoading({ browse = false }: { browse?: boolean }) {
+  return <div className={styles.page}>{browse && <MicroscopyBackdrop />}<TopBar /><main className={styles.wrap}><p role="status">Loading your page…</p></main></div>;
+}
 export function StartFlow(options: StartOptions) {
-  return <Suspense fallback={<div className={styles.page}><TopBar /><main className={styles.wrap}><p role="status">Loading your page…</p></main></div>}><StartJourney {...options} /></Suspense>;
+  return <Suspense fallback={<StartLoading />}><StartJourney {...options} /></Suspense>;
 }
 
-function StartJourney({ ticker }: StartOptions) {
+function StartJourney({ ticker, initialBrowse }: StartOptions) {
   const router = useRouter();
   const categoryRail = useRef<HTMLElement>(null);
   const searchParams = useSearchParams();
@@ -125,12 +126,17 @@ function StartJourney({ ticker }: StartOptions) {
   const selected = selectedRecord?.id === opportunityId ? selectedRecord : null;
   const [detailFailure, setDetailFailure] = useState<string | null>(null);
   const [searchAttempt, setSearchAttempt] = useState(0);
-  const browseKey = JSON.stringify([kind, query, country, subject, role, grantAudience, page, searchAttempt]);
-  const loading = step === "browse" && browseResult?.key !== browseKey;
-  const results = loading ? [] : browseResult?.data?.results ?? [];
-  const total = loading ? 0 : browseResult?.data?.totalMatching ?? 0;
-  const searchError = loading ? undefined : browseResult?.error;
-  const pagination = loading ? undefined : browseResult?.data?.pagination;
+  const previousQuery = useRef(query);
+  const browseParams = entrySearchParams(kind, query, country, page, subject, role, grantAudience).toString();
+  const browseKey = `${searchAttempt}:${browseParams}`;
+  const seeded = searchAttempt === 0 && initialBrowse?.query === browseParams ? initialBrowse.data : undefined;
+  const currentBrowse = browseResult?.key === browseKey ? browseResult : undefined;
+  const browseData = currentBrowse?.data ?? seeded;
+  const loading = step === "browse" && !browseData && !currentBrowse?.error;
+  const results = browseData?.results ?? [];
+  const total = browseData?.totalMatching ?? 0;
+  const searchError = currentBrowse?.error;
+  const pagination = browseData?.pagination;
 
   function setStep(nextStep: Step, changes: Record<string, string> = {}) {
     const params = nextStep === "welcome" ? new URLSearchParams() : new URLSearchParams(searchParams.toString());
@@ -180,12 +186,13 @@ function StartJourney({ ticker }: StartOptions) {
   }, [step, opportunityId, selected]);
 
   useEffect(() => {
-    if (step !== "browse") return;
+    const typing = previousQuery.current !== query;
+    previousQuery.current = query;
+    if (step !== "browse" || seeded) return;
     const controller = new AbortController();
-    const params = entrySearchParams(kind, query, country, page, subject, role, grantAudience);
 
-    const timeout = window.setTimeout(() => {
-      fetch(`/api/v1/opportunities?${params.toString()}`, { signal: controller.signal })
+    function search() {
+      fetch(`/api/v1/opportunities?${browseParams}`, { signal: controller.signal })
       .then((response) => response.json())
       .then((body) => {
         if (controller.signal.aborted) return;
@@ -195,13 +202,15 @@ function StartJourney({ ticker }: StartOptions) {
       .catch((error) => {
         if (!controller.signal.aborted) setBrowseResult({ key: browseKey, error: error instanceof Error ? error.message : "Connection interrupted. Try again." });
       });
-    }, 180);
+    }
+    const timeout = typing ? window.setTimeout(search, 180) : undefined;
+    if (!typing) search();
 
     return () => {
       window.clearTimeout(timeout);
       controller.abort();
     };
-  }, [step, kind, query, country, subject, role, grantAudience, page, browseKey]);
+  }, [step, query, browseParams, browseKey, seeded]);
 
   function openBrowse(nextKind: Kind) {
     setStep("browse", { kind: nextKind, q: "", country, opportunity: "", page: "" });
@@ -281,7 +290,7 @@ function StartJourney({ ticker }: StartOptions) {
         <MicroscopyBackdrop />
         <TopBar />
         <main className={`${styles.wrap} ${styles.browse}`}>
-          {ticker ? <OpportunityTicker ticker={ticker} /> : null}
+          {ticker}
           <h1 className={styles.srOnly}>Browse research opportunities</h1>
           <nav ref={categoryRail} id="opportunity-categories" className={styles.routeSwitch} data-doctoral-open={doctoralFunding} aria-label="Opportunity type">
             <button

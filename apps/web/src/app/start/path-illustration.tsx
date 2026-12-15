@@ -6,5 +6,5 @@ const artwork = {
 };
 
 export function PathIllustration({ posting = false }: { posting?: boolean }) {
-  return <Image {...artwork[posting ? "post" : "find"]} alt="" unoptimized />;
+  return <Image {...artwork[posting ? "post" : "find"]} alt="" loading="eager" unoptimized />;
 }

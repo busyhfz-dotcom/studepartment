@@ -306,21 +306,16 @@ export async function discoverOpportunities(query: OpportunityQuery): Promise<Op
     where.AND = [...(Array.isArray(where.AND) ? where.AND : where.AND ? [where.AND] : []), ...textFilters];
   }
 
-  const count = query.page !== undefined ? await db.opportunity.count({ where }) : undefined;
-  const pagination = count !== undefined && query.page !== undefined
-    ? opportunityPagination(count, query.page, query.limit)
-    : undefined;
   const publishedOrder: Prisma.OpportunityOrderByWithRelationInput[] = [
     { publishedAt: { sort: "desc", nulls: "last" } }, { firstSeenAt: "desc" }, { id: "asc" },
   ];
   const orderBy: Prisma.OpportunityOrderByWithRelationInput[] = query.sort === "deadline"
     ? [{ deadline: { sort: "asc", nulls: "last" } }, ...publishedOrder]
     : publishedOrder;
-  const [rows, totalMatching] = await Promise.all([db.opportunity.findMany({
+  const findRows = (take: number, skip?: number) => db.opportunity.findMany({
     where,
-    ...(pagination
-      ? { skip: (pagination.page - 1) * pagination.pageSize, take: pagination.pageSize }
-      : { take: Math.min(150, Math.max(50, query.limit * 8)) }),
+    take,
+    skip,
     orderBy,
     include: {
       organization: true,
@@ -330,7 +325,21 @@ export async function discoverOpportunities(query: OpportunityQuery): Promise<Op
       topics: { include: { topic: true }, orderBy: { weight: "desc" } },
       methods: { include: { method: true } },
     },
-  }), count ?? db.opportunity.count({ where })]);
+  });
+  const requestedPage = query.page;
+  const countRows = db.opportunity.count({ where });
+  const [rows, totalMatching] = requestedPage !== undefined && requestedPage > 1
+    ? await countRows.then(async total => {
+      const { page, pageSize } = opportunityPagination(total, requestedPage, query.limit);
+      return [await findRows(pageSize, (page - 1) * pageSize), total] as const;
+    })
+    : await Promise.all([
+      findRows(requestedPage === 1 ? query.limit : Math.min(150, Math.max(50, query.limit * 8))),
+      countRows,
+    ]);
+  const pagination = requestedPage !== undefined
+    ? opportunityPagination(totalMatching, requestedPage, query.limit)
+    : undefined;
 
   const requestedTopics = query.topicSlugs.length
     ? query.topicSlugs

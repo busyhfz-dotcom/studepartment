@@ -95,7 +95,7 @@ function typeLabel(value: OpportunityTypeValue) {
   return typeOptions.find((option) => option.value === value)?.label.replace(/s$/, "") ?? value;
 }
 
-export function OpportunityExplorer(_options: { countryCodes: string[] }) {
+export function OpportunityExplorer() {
   const urlParams = new URLSearchParams(useSearchParams().toString());
   const rememberedCountry = useOpportunityCountry();
   if (!urlParams.has("country") && rememberedCountry) urlParams.set("country", rememberedCountry);

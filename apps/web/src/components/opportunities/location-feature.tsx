@@ -12,6 +12,6 @@ export function LocationFeature({ value }: { value: string }) {
   return <figure className={styles.feature}>
     {/* eslint-disable-next-line @next/next/no-img-element -- this local asset is already compressed at its display width */}
     <img className={styles.photo} src={photo.src} alt={photo.alt ?? country} width={photo.width} height={photo.height}
-      style={{ objectPosition: photo.position }} loading="lazy" decoding="async" />
+      style={{ objectPosition: photo.position }} decoding="async" />
   </figure>;
 }
