@@ -32,8 +32,9 @@
     transition: opacity 240ms ease, transform 420ms ease-out;
   }
 
-  :is(article, tbody):is(:hover, :focus-within) :global([data-listing-art-surface]) > .artwork {
-    transform: translateY(3px) scale(.97);
+  :is(article, tbody):is(:hover, :focus-within) :global([data-listing-art-surface]) > .artwork,
+  article:global([data-listing-art-surface="result"]):is(:hover, :focus-within) > .artwork {
+    transform: translateY(3px);
     opacity: .54;
   }
 

@@ -745,18 +745,33 @@
 .fundingAmounts span { color: #f0f3ff; font-size: 15px; font-variant-numeric: tabular-nums; }
 .page .filterRow [data-opportunity-filter] select { padding-inline-start: 36px; }
 .filterRow [data-opportunity-filter] { color: #bdccf5; }
-.resultMain {
-  min-inline-size: 0;
+.resultMain { min-inline-size: 0; }
+.page .result {
+  --result-column-gap: 14px;
   position: relative;
   isolation: isolate;
+  grid-template-columns: minmax(0, 1fr) minmax(128px, .28fr) minmax(160px, .48fr);
+  gap: var(--result-column-gap);
 }
-.page .result { grid-template-columns: minmax(0, 1fr) minmax(128px, .28fr) minmax(160px, .48fr); gap: 14px; }
+.result > .resultArtwork {
+  grid-column: 1 / 3;
+  grid-row: 1 / 2;
+  inset-inline-end: calc(-1 * var(--result-column-gap));
+}
 .resultSignals { display: grid; justify-items: end; align-content: start; }
 .resultDue { display: flex; align-items: center; min-block-size: 36px; }
 .resultControls { min-inline-size: 0; }
 .institutionPage .primary { display: inline-flex; align-items: center; min-block-size: 44px; padding: 9px 15px; line-height: 1.3; }
 @media (max-width: 690px) {
   .page .result { grid-template-columns: minmax(0, 1fr) auto; gap: 12px 8px; }
+  .result > .resultArtwork {
+    grid-area: auto;
+    inset-inline-end: 0;
+    block-size: min(100%, 138px);
+    border-start-end-radius: inherit;
+    mask-position: calc(100% + 16px) center;
+  }
+  :global([dir="rtl"]) .result > .resultArtwork { mask-position: -16px center; }
   .resultMain, .resultControls { grid-column: 1 / -1; }
   .resultSide { display: contents; }
   .resultSignals { justify-items: start; }

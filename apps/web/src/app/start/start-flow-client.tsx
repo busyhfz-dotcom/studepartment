@@ -397,9 +397,9 @@ function StartJourney({ ticker, initialBrowse }: StartOptions) {
               <div className={styles.empty}><p>{hasFilters ? "No opportunities match these filters. Try fewer filters or browse original sources." : `No current ${kindLabels[kind]} are listed.`}</p><Link href="/scanner">Explore official sources in Scanner →</Link></div>
             ) : (
               kind === 'grant' ? (!loading&&!searchError?<GrantTable items={results} params={entrySearchParams(kind,query,country,page,subject,role,grantAudience).toString()} onReview={openDetail}/>:null) : results.map((item) => (
-                <article className={styles.result} key={item.id}>
-                  <div className={styles.resultMain} data-listing-art-surface="">
-                    <ListingIllustration item={item} />
+                <article className={styles.result} data-listing-art-surface="result" key={item.id}>
+                  <ListingIllustration item={item} className={styles.resultArtwork} />
+                  <div className={styles.resultMain}>
                     <div className={styles.tags}>
                       <span>{(isPosition && positionRoleLabel(item.title)) || typeLabel(item.type)}</span>
                       <span data-original-content>{item.location}</span>

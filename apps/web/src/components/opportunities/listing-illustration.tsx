@@ -12,13 +12,13 @@ function taxonomySlug(label: string) {
   return taxonomySlugs.get(label) ?? label;
 }
 
-export function ListingIllustration({ item }: { item: Listing }) {
+export function ListingIllustration({ item, className }: { item: Listing; className?: string }) {
   const topic = positionIllustration(item.title, item.researchInterests.map(taxonomySlug), item.methods.map(taxonomySlug));
   const artwork = topic === "general" && (item.type === "grant" || item.type === "fellowship") ? "grant" : topic;
 
   return <span
     aria-hidden="true"
-    className={styles.artwork}
+    className={className ? `${styles.artwork} ${className}` : styles.artwork}
     data-listing-illustration={artwork}
     style={{ "--listing-artwork": `url("/images/opportunities/${artwork}.svg")` } as CSSProperties}
   />;
