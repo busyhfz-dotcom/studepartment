@@ -58,6 +58,7 @@
 .scroll th { background: #364166; color: #e3e7fb; font-size: 11px; font-weight: 750; letter-spacing: normal; }
 .scroll td { min-inline-size: 0; vertical-align: top; }
 .scroll td small { display: block; margin-block-start: 4px; color: #d2d7ee; font-size: 11px; line-height: 1.4; }
+.title { position: relative; isolation: isolate; }
 .title :is(a, button) {
   display: inline-block;
   max-inline-size: 100%;

@@ -745,7 +745,11 @@
 .fundingAmounts span { color: #f0f3ff; font-size: 15px; font-variant-numeric: tabular-nums; }
 .page .filterRow [data-opportunity-filter] select { padding-inline-start: 36px; }
 .filterRow [data-opportunity-filter] { color: #bdccf5; }
-.resultMain { min-inline-size: 0; }
+.resultMain {
+  min-inline-size: 0;
+  position: relative;
+  isolation: isolate;
+}
 .page .result { grid-template-columns: minmax(0, 1fr) minmax(128px, .28fr) minmax(160px, .48fr); gap: 14px; }
 .resultSignals { display: grid; justify-items: end; align-content: start; }
 .resultDue { display: flex; align-items: center; min-block-size: 36px; }
