@@ -8,6 +8,7 @@ import { getPublicOpportunityTicker } from "@/server/opportunities/public-ticker
 import { parseOpportunityQuery } from "@/server/opportunities/query";
 import { entryKind, entrySearchParams } from "./entry-paths";
 import { StartFlow, StartLoading } from "./start-flow-client";
+import { StartWelcome } from "./start-welcome";
 import styles from "@/components/opportunities/opportunity-ticker.module.css";
 
 export const dynamic = "force-dynamic";
@@ -33,7 +34,11 @@ export default async function StartPage({
     }
     redirect(`/start?${query}`);
   }
-  if (params.step !== "browse") return <StartFlow />;
+  if (params.step !== "browse") {
+    return params.step === "detail" || params.step === "next" || params.step === "institutions"
+      ? <StartFlow />
+      : <StartWelcome />;
+  }
   const value = (key: string) => {
     const field = params[key];
     return typeof field === "string" ? field : "";

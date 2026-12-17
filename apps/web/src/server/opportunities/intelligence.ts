@@ -10,7 +10,8 @@ import type {
   OpportunityResult,
   OpportunityTypeValue,
 } from "@/lib/api-contracts";
-import { getCurrentUser } from "@/server/auth/current-user";
+import { getCurrentUser, type CurrentUser } from "@/server/auth/current-user";
+import { createPublicOpportunityCache } from "./public-cache";
 import { suppressedFeedbackIds } from "@/server/feedback/private-feedback";
 import { opportunityPagination } from "@/lib/opportunity-pagination";
 import { searchTerms } from "./search-terms";
@@ -228,17 +229,37 @@ function fixtureResponse(query: OpportunityQuery): OpportunityIntelligenceRespon
   };
 }
 
+const publicFirstPage = createPublicOpportunityCache<OpportunityIntelligenceResponse>(24);
+
+async function searchInterestTopics(userId: string, query: OpportunityQuery) {
+  if (query.text.trim() && (query.page === undefined || query.page === 1)) {
+    await recordSearchAndUpdateInterest(userId, query.text, "opportunities");
+  }
+  return getTopInterestTopicSlugs(userId);
+}
+
 export async function discoverOpportunities(query: OpportunityQuery): Promise<OpportunityIntelligenceResponse> {
   if (!process.env.DATABASE_URL) return fixtureResponse(query);
 
-  const db = getDb();
   const currentUser = await getCurrentUser();
-  const profile = currentUser ? await currentProfileContext(currentUser.id) : null;
-
-  if (currentUser && query.text.trim() && (query.page === undefined || query.page === 1)) {
-    await recordSearchAndUpdateInterest(currentUser.id, query.text, "opportunities");
+  if (!currentUser && query.page === 1 && !query.id && !query.text && !query.includeStale) {
+    return publicFirstPage(JSON.stringify(query), () => loadOpportunities(query, null));
   }
-  const interestTopicSlugs = currentUser ? await getTopInterestTopicSlugs(currentUser.id) : [];
+  return loadOpportunities(query, currentUser);
+}
+
+async function loadOpportunities(query: OpportunityQuery, currentUser: CurrentUser | null): Promise<OpportunityIntelligenceResponse> {
+  const db = getDb();
+  const profileLookup = currentUser ? currentProfileContext(currentUser.id) : Promise.resolve(null);
+  const hiddenLookup = currentUser && query.page !== undefined && !query.id
+    ? suppressedFeedbackIds(currentUser.id, "opportunity")
+    : Promise.resolve([]);
+
+  const [profile, hidden, interestTopicSlugs] = await Promise.all([
+    profileLookup,
+    hiddenLookup,
+    currentUser ? searchInterestTopics(currentUser.id, query) : Promise.resolve([]),
+  ]);
 
   const now = new Date();
   const where: Prisma.OpportunityWhereInput = {
@@ -250,10 +271,7 @@ export async function discoverOpportunities(query: OpportunityQuery): Promise<Op
   if (query.funder) where.organization = { name: { contains: query.funder, mode: "insensitive" } };
   if (query.sourceRecordId) where.sourceRecordId = { contains: query.sourceRecordId, mode: "insensitive" };
   if (query.eligibilityCountry) where.eligibleCountryCodes = { has: query.eligibilityCountry };
-  if (currentUser && query.page !== undefined && !query.id) {
-    const hidden = await suppressedFeedbackIds(currentUser.id, "opportunity");
-    if (hidden.length) where.id = { notIn: hidden };
-  }
+  if (hidden.length) where.id = { notIn: hidden };
   if (query.topicSlugs.length) {
     where.topics = { some: { topic: { slug: { in: query.topicSlugs } } } };
   }

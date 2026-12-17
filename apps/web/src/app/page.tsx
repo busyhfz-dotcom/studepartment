@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ProductShell } from "@/components/shell/product-shell";
 import { getCurrentUser } from "@/server/auth/current-user";
 import { StartFlow } from "./start/start-flow-client";
+import { StartWelcome } from "./start/start-welcome";
 import styles from "./page.module.css";
 import { ResearchOrbit } from "@/components/design/research-art";
 
@@ -98,10 +99,15 @@ const evidencePrinciples = [
   },
 ];
 
-export default async function HomePage() {
+export default async function HomePage({ searchParams }: {
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
+}) {
   const user = await getCurrentUser();
   if (!user) {
-    return <StartFlow />;
+    const { step } = await searchParams;
+    return step === "browse" || step === "detail" || step === "next" || step === "institutions"
+      ? <StartFlow />
+      : <StartWelcome />;
   }
 
   const isInstitution = user.accountKind === "INSTITUTION";

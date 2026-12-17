@@ -3,7 +3,6 @@
 import { createContext, useContext, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { languageCodes, languageDirection, languageName, supportedLanguage } from '@/lib/i18n/languages';
-import { reviewedTranslation } from '@/lib/i18n/reviewed';
 import styles from './language.module.css';
 
 type LanguageState = { locale:string; setLocale:(locale:string)=>void; status:'ready'|'loading'|'unavailable' };
@@ -13,6 +12,7 @@ const flagSlots: Record<string, number> = Object.fromEntries(
   'en fr de es zh ru hi fa ar ja ko pt it tr ur bn id ms vi th nl pl uk sv el'.split(' ').map((code, index) => [code, index]),
 );
 const catalog = () => import('@/lib/i18n/ui-catalog.json').then(module => module.default);
+const reviewedCopy = () => import('@/lib/i18n/reviewed');
 const changeNotice = {
   fa: { title: 'زبان رابط کاربری', search: 'جست‌وجوی زبان', noResults: 'زبانی با این نام پیدا نشد.', close: 'بستن', active: 'انتخاب فعلی' },
   es: { title: 'Idioma de la interfaz', search: 'Buscar idioma', noResults: 'No se encontraron idiomas.', close: 'Cerrar', active: 'Seleccionado' },
@@ -54,7 +54,7 @@ export function LanguageProvider({children}:{children:ReactNode}) {
     const originalAttributes=new Map<Element,Map<string,{original:string;displayed:string}>>();
     let observer:MutationObserver|undefined;
     const normalize=(text:string)=>text.replace(/\s+/g,' ').trim();
-    void catalog().then(async messages=>{
+    void Promise.all([catalog(), reviewedCopy()]).then(async ([messages, { reviewedTranslation }])=>{
       const entries=Object.entries(messages);
       const byText=new Map(entries.map(([key,text])=>[text,key]));
       const local = loadTranslations(locale, messages);
@@ -133,18 +133,30 @@ export function LanguageProvider({children}:{children:ReactNode}) {
 
 export function LanguagePicker({floating=false}:{floating?:boolean}) {
   const {locale,setLocale,status}=useContext(LanguageContext);
-  const copy=changeNotice[locale as keyof typeof changeNotice] ?? {
-    title: reviewedTranslation(locale, changeNotice.en.title) ?? changeNotice.en.title,
-    search: reviewedTranslation(locale, changeNotice.en.search) ?? changeNotice.en.search,
-    noResults: reviewedTranslation(locale, changeNotice.en.noResults) ?? changeNotice.en.noResults,
-    close: reviewedTranslation(locale, changeNotice.en.close) ?? changeNotice.en.close,
-    active: reviewedTranslation(locale, changeNotice.en.active) ?? changeNotice.en.active,
-  };
+  const builtIn = changeNotice[locale as keyof typeof changeNotice];
+  const [extraCopy, setExtraCopy] = useState<{ locale: string; copy: typeof changeNotice.en }>();
+  const copy = builtIn ?? (extraCopy?.locale === locale ? extraCopy.copy : changeNotice.en);
   const [open,setOpen]=useState(false);
   const [query,setQuery]=useState('');
   const button=useRef<HTMLButtonElement>(null);
   const panel=useRef<HTMLDivElement>(null);
   const search=useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (builtIn || !open) return;
+    let active = true;
+    void reviewedCopy().then(({ reviewedTranslation }) => {
+      if (!active) return;
+      const english = changeNotice.en;
+      setExtraCopy({ locale, copy: {
+        title: reviewedTranslation(locale, english.title) ?? english.title,
+        search: reviewedTranslation(locale, english.search) ?? english.search,
+        noResults: reviewedTranslation(locale, english.noResults) ?? english.noResults,
+        close: reviewedTranslation(locale, english.close) ?? english.close,
+        active: reviewedTranslation(locale, english.active) ?? english.active,
+      } });
+    }).catch(() => {});
+    return () => { active = false; };
+  }, [builtIn, locale, open]);
   useEffect(()=>{
     if(!open)return;
     search.current?.focus();

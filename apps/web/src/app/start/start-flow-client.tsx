@@ -1,19 +1,16 @@
 "use client";
-import { IntroductionVideo } from "@/components/design/introduction-video";
 import { rememberOpportunityCountry, useOpportunityCountry } from "@/lib/opportunity-location";
-import { LanguagePicker } from "@/components/i18n/language-provider";
 
 import Link from "next/link";
-import { Suspense, useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
+import { Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import type { OpportunityIntelligenceResponse, OpportunityResult } from "@/lib/api-contracts";
 import { readOpportunityPage } from "@/lib/opportunity-pagination";
 import styles from "./start.module.css";
-import { PathIllustration } from './path-illustration';
+import { FootBar, TopBar } from "./start-shell";
+import { StartWelcome } from "./start-welcome";
 import { entryKind, entryDeadlineLabel as deadlineLabel, entryLabels as kindLabels, entrySearchParams, type EntryKind as Kind } from './entry-paths';
-import { BrandSymbol } from "@/components/design/research-art";
-import { ScientificBackdrop } from "@/components/design/scientific-backdrop";
-import { BackgroundMotionButton, MicroscopyBackdrop } from "@/components/design/microscopy-backdrop";
+import { MicroscopyBackdrop } from "@/components/design/microscopy-backdrop";
 import { HorizontalScrollbar } from "@/components/design/horizontal-scrollbar";
 import { OpportunityLocationPicker } from "@/components/forms/opportunity-location-picker";
 import { OpportunityFilterSelect } from "@/components/forms/opportunity-filter-select";
@@ -28,18 +25,6 @@ import { GrantTable } from '@/components/opportunities/grant-table';
 import { ListingIllustration } from "@/components/opportunities/listing-illustration";
 
 type Step = "welcome" | "browse" | "detail" | "next" | "institutions";
-
-function moveGatewayArtwork(event: PointerEvent<HTMLAnchorElement>) {
-  if (event.pointerType !== "mouse" || !matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
-  const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
-  event.currentTarget.style.setProperty("--art-x", `${(event.clientX - left) / width * 12 - 6}px`);
-  event.currentTarget.style.setProperty("--art-y", `${(event.clientY - top) / height * 8 - 4}px`);
-}
-
-function resetGatewayArtwork(event: PointerEvent<HTMLAnchorElement>) {
-  event.currentTarget.style.removeProperty("--art-x");
-  event.currentTarget.style.removeProperty("--art-y");
-}
 
 function kindOf(type: OpportunityResult["type"]): Kind {
   return type === "grant" || type === "masters-scholarship" || type === "phd-scholarship" || type === "md-scholarship" ? type : "position";
@@ -65,36 +50,6 @@ function typeLabel(type: OpportunityResult["type"]): string {
     default:
       return type;
   }
-}
-
-function TopBar() {
-  return (
-    <header className={styles.topbar}>
-        <Link className={styles.brand} href="/start" aria-label="Provenant home">
-          <span className={styles.mark}><BrandSymbol /></span>
-          <span>
-            provenant<b>.</b>
-          </span>
-        </Link>
-      <nav className={styles.topActions} aria-label="Site navigation">
-        <LanguagePicker />
-        <Link className={styles.join} href="/auth/sign-in">Sign in</Link>
-      </nav>
-    </header>
-  );
-}
-
-function FootBar({ showMotionControl = true }: { showMotionControl?: boolean }) {
-  return (
-    <footer className={styles.footbar}>
-      <span>Provenant · medical research, worldwide</span>
-      <Link href="/opportunities">Open the full opportunity search</Link>
-      <span>
-        <Link href="/about">About</Link> · <Link href="/opportunities/photo-credits">Photo credits</Link> · <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link>
-        {showMotionControl && <> · <BackgroundMotionButton className={styles.backgroundMotion} /></>}
-      </span>
-    </footer>
-  );
 }
 
 type StartOptions = { ticker?: ReactNode; initialBrowse?: { query: string; data: OpportunityIntelligenceResponse } };
@@ -223,38 +178,7 @@ function StartJourney({ ticker, initialBrowse }: StartOptions) {
     setStep("detail", { opportunity: item.id, country });
   }
 
-  if (step === "welcome") {
-    return (
-      <div className={`${styles.page} ${styles.gatewayPage}`}>
-        <ScientificBackdrop className={styles.scienceBackdrop} showTranscript />
-        <TopBar />
-        <main className={styles.gatewayWelcome}>
-          <div className={styles.gatewayIntro}>
-            <h1>Research careers &amp; funding</h1>
-          </div>
-          <div className={styles.gatewayGrid}>
-            <Link href="/start?step=browse" className={`${styles.gatewayCard} ${styles.gatewayFind}`} onPointerMove={moveGatewayArtwork} onPointerLeave={resetGatewayArtwork}>
-              <span className={styles.gatewayAudience}>For researchers &amp; future researchers</span>
-              <span className={styles.gatewayArt}><PathIllustration /></span>
-              <h2>Find grant &amp; position</h2>
-              <p>Explore scholarships, research funding and roles for every stage of your research career.</p>
-              <span className={styles.gatewayAction}>Explore opportunities</span>
-            </Link>
-            <IntroductionVideo />
-            <Link href="/start?step=institutions" className={`${styles.gatewayCard} ${styles.gatewayPost}`} onPointerMove={moveGatewayArtwork} onPointerLeave={resetGatewayArtwork}>
-              <span className={styles.gatewayAudience}>For laboratories &amp; institutions</span>
-              <span className={styles.gatewayArt}><PathIllustration posting /></span>
-              <h2>Post a position</h2>
-              <p>Introduce your research team and invite qualified researchers to become part of its next chapter.</p>
-              <span className={styles.gatewayAction}>Share an opportunity</span>
-            </Link>
-          </div>
-          <p className={styles.gatewayReassurance}>Explore freely. Create an account when you are ready to save an opportunity or publish a position.</p>
-        </main>
-        <FootBar />
-      </div>
-    );
-  }
+  if (step === "welcome") return <StartWelcome />;
 
   if (step === "institutions") {
     return (

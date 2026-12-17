@@ -1,5 +1,6 @@
 import { getDb } from "@studepartment/db";
 import { headers } from "next/headers";
+import { cache } from "react";
 import { auth } from "./auth";
 
 export type AccountRole =
@@ -55,10 +56,12 @@ export const betterAuthSessionProvider: SessionProvider = {
   },
 };
 
+const getRequestUser = cache(() => betterAuthSessionProvider.getCurrentUser());
+
 export async function getCurrentUser(
   provider: SessionProvider = betterAuthSessionProvider,
 ): Promise<CurrentUser | null> {
-  return provider.getCurrentUser();
+  return provider === betterAuthSessionProvider ? getRequestUser() : provider.getCurrentUser();
 }
 
 export function hasProAccess(user: CurrentUser | null) {

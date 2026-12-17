@@ -6,6 +6,7 @@ import { positionIllustration, type PositionArtwork } from "@/lib/opportunity-il
 import { getDb } from "@studepartment/db";
 import { getCurrentUser } from "@/server/auth/current-user";
 import { visibleOpportunityWhere } from "./countries";
+import { createPublicOpportunityCache } from "./public-cache";
 
 export type PublicTickerItem = {
   id: string;
@@ -48,6 +49,7 @@ function formatDeadline(deadline: Date | null, precision: string): string {
 }
 
 export type TickerFilters = { location?: string | null; subject?: string | null };
+const publicTicker = createPublicOpportunityCache<PublicOpportunityTicker>(12);
 
 export async function getPublicOpportunityTicker(filters?: TickerFilters): Promise<PublicOpportunityTicker> {
   const unavailable: PublicOpportunityTicker = {
@@ -57,6 +59,9 @@ export async function getPublicOpportunityTicker(filters?: TickerFilters): Promi
   if (!process.env.DATABASE_URL) return unavailable;
   try {
     const user = await getCurrentUser().catch(() => null);
+    if (!user && !filters?.location && !filters?.subject) {
+      return await publicTicker("latest", () => loadPublicOpportunityTicker(getDb()));
+    }
     return await loadPublicOpportunityTicker(getDb(), new Date(), filters, user?.id);
   } catch (error) {
     console.error("[opportunities] public ticker unavailable", error);
