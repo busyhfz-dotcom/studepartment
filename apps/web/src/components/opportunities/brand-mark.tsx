@@ -2,11 +2,12 @@ import { findInstitutionMark } from "@/lib/institution-mark";
 import styles from "./brand-mark.module.css";
 
 function MarkTile({ mark, className }: { mark: NonNullable<ReturnType<typeof findInstitutionMark>>; className?: string }) {
-  return <span className={className ?? styles.tile} aria-hidden="true" style={{
-    backgroundImage: `url("${mark.src}")`,
-    backgroundSize: "slot" in mark ? `${mark.columns * 100}% ${mark.rows * 100}%` : "contain",
-    backgroundPosition: "slot" in mark ? `${mark.slot % mark.columns * 100 / (mark.columns - 1)}% ${Math.floor(mark.slot / mark.columns) * 100 / (mark.rows - 1)}%` : "center",
-  }} />;
+  const src = "slot" in mark
+    ? `${mark.src.replace(/\/([^/]+)\.webp$/, "/tiles/$1")}/${mark.slot}.webp`
+    : mark.src;
+  // eslint-disable-next-line @next/next/no-img-element -- locally sized logo crops and uploaded logos
+  return <img className={className ?? styles.tile} src={src} alt="" width={22} height={22}
+    loading="lazy" decoding="async" style={{ objectFit: "contain" }} />;
 }
 
 export function InstitutionalMark({ name, website, className }: { name: string; website?: string | null; className?: string }) {

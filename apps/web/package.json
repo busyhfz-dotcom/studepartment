@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "i18n:catalog": "node scripts/build-ui-catalog.mjs",
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/build-institution-tiles.mjs && next dev",
+    "build": "node scripts/build-institution-tiles.mjs && next build",
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",

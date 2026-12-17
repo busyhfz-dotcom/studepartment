@@ -9,6 +9,7 @@ coverage
 .DS_Store
 pnpm-lock.yaml
 apps/web/.next
+apps/web/public/images/institutions/tiles/
 packages/db/generated
 packages/db/src/generated
 .pnpm-store
