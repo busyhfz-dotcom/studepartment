@@ -39,7 +39,33 @@ export async function seedCancerResearchCenters(db: Db) {
     }
   }
 
+  const laboratories = cancerResearchCenters.map(entry => ({
+    id: labId(entry.university, entry.center),
+    organizationId: orgId(entry.university),
+    name: entry.center,
+    website: entry.centerWebsite,
+    description: [
+      entry.qsRank ? `QS World University Ranking: ${entry.qsRank}` : null,
+      `Source list phase: ${entry.phase}`,
+      entry.director ? `Leadership: ${entry.director}` : null,
+    ].filter(Boolean).join(" · "),
+  }));
+  const [presentOrganizations, presentLabs] = await Promise.all([
+    db.organization.findMany({
+      where: { id: { in: [...organizations.keys()] } },
+      select: { id: true, website: true, countryCode: true },
+    }),
+    db.laboratory.findMany({
+      where: { id: { in: laboratories.map(lab => lab.id) } },
+      select: { id: true, name: true, website: true, description: true },
+    }),
+  ]);
+  const organizationById = new Map(presentOrganizations.map(org => [org.id, org]));
+  const labById = new Map(presentLabs.map(lab => [lab.id, lab]));
+
   for (const [id, org] of organizations) {
+    const present = organizationById.get(id);
+    if (present?.website === org.website && present.countryCode === org.countryCode) continue;
     await db.organization.upsert({
       where: { id },
       update: {
@@ -59,28 +85,16 @@ export async function seedCancerResearchCenters(db: Db) {
     });
   }
 
-  for (const entry of cancerResearchCenters) {
-    const organizationId = orgId(entry.university);
-    const id = labId(entry.university, entry.center);
-    const descriptionParts = [
-      entry.qsRank ? `QS World University Ranking: ${entry.qsRank}` : null,
-      `Source list phase: ${entry.phase}`,
-      entry.director ? `Leadership: ${entry.director}` : null,
-    ].filter(Boolean);
-
+  for (const { id, organizationId, ...fields } of laboratories) {
+    const present = labById.get(id);
+    if (present?.name === fields.name && present.website === fields.website && present.description === fields.description) continue;
     await db.laboratory.upsert({
       where: { id },
-      update: {
-        name: entry.center,
-        website: entry.centerWebsite,
-        description: descriptionParts.join(" · "),
-      },
+      update: fields,
       create: {
         id,
         organizationId,
-        name: entry.center,
-        website: entry.centerWebsite,
-        description: descriptionParts.join(" · "),
+        ...fields,
         verified: true,
       },
     });
