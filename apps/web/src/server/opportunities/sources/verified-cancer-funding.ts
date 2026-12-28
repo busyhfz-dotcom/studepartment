@@ -20,7 +20,9 @@ type Call = {
   summary: string;
   applicationUrl?: string;
   reviewUntil?: string;
-  award?: { max: number; currency: string };
+  award?: { max: number; currency: string; fixed?: boolean };
+  eligibility?: string;
+  postdoc?: boolean;
 };
 
 const calls: readonly Call[] = [
@@ -217,6 +219,27 @@ const calls: readonly Call[] = [
     summary: "Research support for teams studying monosomy 7 and its role in cancer and related disorders. Consult the eligibility criteria and scope of the current call.",
   },
   {
+    id: "aacr-rising-innovator-2027", type: "GRANT", country: null, region: "International",
+    title: "Rising Innovator Research Grants for Women's Cancers (Victoria's Secret, Pelotonia and AACR)",
+    funder: "American Association for Cancer Research",
+    url: "https://www.aacr.org/grants/victorias-secret-rising-innovator-grants/",
+    match: "February 3, 2027", deadline: "2027-02-03T13:00:00-05:00", timezone: "America/New_York",
+    award: { max: 700000, currency: "USD", fixed: true },
+    summary: "Three years of funding for breast or gynecologic cancer research. The February deadline is for the mandatory letter of intent. Invited full proposals are due May 13, 2027.",
+    eligibility: "Worldwide. Women at associate professor level or equivalent with a first R01 or equivalent in the past ten years. At least 75% of research effort must be in breast or gynecologic cancer. See AACR membership and other conditions.",
+  },
+  {
+    id: "aacr-astrazeneca-start-2027", type: "GRANT", country: "US", region: "United States",
+    title: "AACR-AstraZeneca START Grant for Cancer Research Training",
+    funder: "American Association for Cancer Research",
+    url: "https://www.aacr.org/grants/aacr-astrazeneca-stimulating-therapeutic-advances-through-research-training-start-grants/",
+    match: "February 10, 2027", deadline: "2027-02-10T13:00:00-05:00", timezone: "America/New_York",
+    award: { max: 255000, currency: "USD", fixed: true },
+    summary: "Three years of mentored cancer research on cell therapy or radiotherapy, including one year on site at AstraZeneca. The grant supports the fellow's salary and benefits.",
+    eligibility: "US-based postdoctoral or clinical research fellows with work authorization. Normally within three years of their doctorate or residency on July 1, 2027. See AACR membership and mentor requirements.",
+    postdoc: true,
+  },
+  {
     id: "aacr-male-breast-cancer", type: "GRANT", country: null, region: "International",
     title: "AACR–Male Breast Cancer Global Alliance Innovation and Discovery Grant", funder: "American Association for Cancer Research and Male Breast Cancer Global Alliance",
     url: "https://www.aacr.org/grants/aacr-male-breast-global-alliance-innovation-and-discovery-grant-for-male-breast-cancer-research/",
@@ -272,7 +295,7 @@ function toRecord(call: Call): OpportunityIngestionRecord {
   const { id, title, funder, type, country, region, url, deadline, timezone, summary, award } = call;
   const degree = type === "PHD_SCHOLARSHIP" || type === "MASTERS_SCHOLARSHIP";
   const career: OpportunityIngestionRecord["eligibleCareerStages"] =
-    degree ? ["student"] : type === "FELLOWSHIP" ? ["postdoc"] : [];
+    degree ? ["student"] : type === "FELLOWSHIP" || call.postdoc ? ["postdoc"] : [];
   return {
     sourceRecordId: id,
     sourceUrl: url,
@@ -290,6 +313,8 @@ function toRecord(call: Call): OpportunityIngestionRecord {
     metadata: {
       status: deadline ? "open" : "check-source",
       fundingRegion: region,
+      ...(call.eligibility ? { eligibilitySummary: call.eligibility } : {}),
+      ...(award?.fixed ? { awardMin: award.max } : {}),
       ...(degree ? { degreeFunding: true } : {}),
       ...(award ? { awardMax: award.max, awardCurrency: award.currency } : {}),
     },
@@ -307,7 +332,7 @@ export const verifiedCancerFundingSource: OpportunitySourceConnector = {
   intervalMinutes: 720,
   staleGraceHours: 72,
   isEnabled: () => true,
-  async collect({ fetch, now, log }) {
+  async collect({ fetch, now, log, markPartial }) {
     const eligible = calls.filter(({ deadline, timezone, reviewUntil }) => {
       const today = new Intl.DateTimeFormat("en-CA", { timeZone: timezone ?? "UTC" }).format(now);
       if (reviewUntil && reviewUntil < today) return false;
@@ -329,6 +354,7 @@ export const verifiedCancerFundingSource: OpportunitySourceConnector = {
     if (eligible.length && confirmed.length < eligible.length / 3) {
       throw new Error("Too few official cancer and training pages could be verified");
     }
+    if (confirmed.length !== eligible.length) markPartial?.();
     log(`Verified cancer and training funding: ${confirmed.length} of ${eligible.length} application pages confirmed`);
     return confirmed;
   },

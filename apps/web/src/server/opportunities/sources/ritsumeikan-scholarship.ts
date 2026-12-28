@@ -51,6 +51,7 @@ export const ritsumeikanScholarshipSource: OpportunitySourceConnector = {
   homepage,
   description: "Ritsumeikan’s own Life Sciences intake for MEXT university nominations, with a verified university application window.",
   completeSnapshot: true,
+  allowEmptySnapshot: true,
   intervalMinutes: 360,
   isEnabled: () => true,
   async collect({ fetch, now }) {

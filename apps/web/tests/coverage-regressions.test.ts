@@ -10,7 +10,29 @@ import { UNIVERSITY_AWARDS } from "../src/server/opportunities/sources/universit
 import { toProgrammeRecords } from "../src/server/opportunities/sources/programme-registry";
 import { findInstitutionMark } from "../src/lib/institution-mark";
 
+import { verifiedCancerFundingSource } from "../src/server/opportunities/sources/verified-cancer-funding";
+
 const now = new Date("2026-12-28T12:00:00Z");
+test("AACR lists the required first step, US training conditions and fixed award totals", async () => {
+  let partial = false;
+  const rows = await verifiedCancerFundingSource.collect({
+    now, env: process.env, log: () => {}, markPartial: () => { partial = true; },
+    fetch: async url => new Response(String(url).endsWith("robots.txt") ? "" :
+      "February 3, 2027 February 10, 2027 January 12, 2027 Januar 2027 5 February 2027 " +
+      "The first proposal may be submitted at any time. Proposals may be submitted at any time. Rolling submissions."),
+  });
+  const first = rows.find(row => row.sourceRecordId === "aacr-rising-innovator-2027");
+  const training = rows.find(row => row.sourceRecordId === "aacr-astrazeneca-start-2027");
+  assert.equal(first?.deadline, "2027-02-03T13:00:00-05:00");
+  assert.equal(first?.metadata?.awardMin, 700000);
+  assert.equal(first?.metadata?.awardMax, 700000);
+  assert.equal(training?.metadata?.awardMax, 255000);
+  assert.equal(training?.countryCode, "US");
+  assert.deepEqual(training?.eligibleCareerStages, ["postdoc"]);
+  // The fixture omits the EMBO deadline. Preserve other listings without treating this as a full scan.
+  assert.equal(partial, true);
+  assert.ok(!rows.some(row => row.sourceRecordId === "embo-postdoctoral"));
+});
 const before = { startedAt: "2026-12-28T10:00:00Z", status: "ok" as const };
 const board = { completeSnapshot: true };
 test("absence requires reliable successive inventories and at least three days", () => {
