@@ -176,6 +176,7 @@ export const euFundingTendersSource: OpportunitySourceConnector = {
     const pageNumbers = Array.from({ length: Math.max(pageCount - 1, 0) }, (_, index) => index + 2);
     const following = await mapWithConcurrency(pageNumbers, 3, readPage);
     const results = [firstPage, ...following].flatMap((page) => page.results);
+    if (results.length !== firstPage.total || following.some(page => page.total !== firstPage.total)) context.markPartial?.();
     const health = results.filter((result) => isHealthTopic(result.metadata));
     const awardBudget = AbortSignal.timeout(22_000);
     const awards = await refreshEuAwardData(health, (input, init) => context.fetch(input, {

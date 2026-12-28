@@ -11,6 +11,9 @@ const campuses = [
   { slug: "ucsf", name: "University of California, San Francisco", origin: "https://aprecruit.ucsf.edu", website: "https://www.ucsf.edu", city: "San Francisco" },
   { slug: "uc-davis", name: "University of California, Davis", origin: "https://recruit.ucdavis.edu", website: "https://www.ucdavis.edu", city: "Davis" },
   { slug: "uc-irvine", name: "University of California, Irvine", origin: "https://recruit.ap.uci.edu", website: "https://uci.edu", city: "Irvine" },
+  { slug: "uc-riverside", name: "University of California, Riverside", origin: "https://aprecruit.ucr.edu", website: "https://www.ucr.edu", city: "Riverside" },
+  { slug: "uc-merced", name: "University of California, Merced", origin: "https://aprecruit.ucmerced.edu", website: "https://www.ucmerced.edu", city: "Merced" },
+  { slug: "uc-santa-cruz", name: "University of California, Santa Cruz", origin: "https://recruit.ucsc.edu", website: "https://www.ucsc.edu", city: "Santa Cruz" },
   { slug: "uc-santa-barbara", name: "University of California, Santa Barbara", origin: "https://recruit.ap.ucsb.edu", website: "https://www.ucsb.edu", city: "Santa Barbara" },
 ];
 

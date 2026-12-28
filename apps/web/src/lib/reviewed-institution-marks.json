@@ -218,5 +218,105 @@
     "name": "Wolf Foundation",
     "src": "/images/institutions/reviewed/a2ad89df4eb8f60ca2fa9cbf.webp",
     "source": "https://commons.wikimedia.org/wiki/File:Wolf_Foundation_Logo.svg"
+  },
+  "robertboschkrankenhaus": {
+    "name": "Robert Bosch Krankenhaus",
+    "src": "/images/institutions/reviewed/rbk.svg",
+    "source": "https://www.rbk.de/_assets/b6eb12892b1ddbc3e2e1cf814443895e/Icons/Logo_rbk.svg"
+  },
+  "universityofdelaware": {
+    "name": "University of Delaware",
+    "src": "/images/institutions/reviewed/udel.png",
+    "source": "https://www.udel.edu/content/dam/udelImages/digital-brand-assets/favicons/apple-touch-icon.png"
+  },
+  "universityofstrathclyde": {
+    "name": "University of Strathclyde",
+    "src": "/images/institutions/reviewed/strath.png",
+    "source": "https://www.strath.ac.uk/media/1newwebsite/favicon/xapple-touch-icon.png,q20180627.pagespeed.ic.6DdtSMVOG0.png"
+  },
+  "nationalinstituteforinternationaleducationkorea": {
+    "name": "National Institute for International Education (Korea)",
+    "src": "/images/institutions/reviewed/gks.ico",
+    "source": "https://www.studyinkorea.go.kr/public/v3/images/common/favicon.ico"
+  },
+  "researchgrantscouncilofhongkong": {
+    "name": "Research Grants Council of Hong Kong",
+    "src": "/images/institutions/reviewed/ugc.ico",
+    "source": "https://cerg1.ugc.edu.hk/hkpfs/graphics/ugc_logo.ico"
+  },
+  "hôpitauxuniversitairesdegenève": {
+    "name": "Hôpitaux universitaires de Genève",
+    "src": "/images/institutions/reviewed/hug.png",
+    "source": "https://www.hug.ch/sites/interhug/files/favicons/apple-touch-icon-114x114.png"
+  },
+  "westernsydneyuniversity": {
+    "name": "Western Sydney University",
+    "src": "/images/institutions/reviewed/wsu.ico",
+    "source": "https://www.westernsydney.edu.au/etc.clientlibs/wsu-core-v2/clientlibs/clientlib-site/resources/images/icons/favicon.ico"
+  },
+  "universityofcaliforniariverside": {
+    "name": "University of California, Riverside",
+    "src": "/images/institutions/reviewed/ucr.ico",
+    "source": "https://www.ucr.edu/profiles/custom/ucr_umbrella_profile/themes/custom/ucr_umbrella_theme/favicon.ico"
+  },
+  "universityofcaliforniamerced": {
+    "name": "University of California, Merced",
+    "src": "/images/institutions/reviewed/ucm.ico",
+    "source": "https://www.ucmerced.edu/themes/custom/ucm_base/favicon.ico"
+  },
+  "universityofcaliforniasantacruz": {
+    "name": "University of California, Santa Cruz",
+    "src": "/images/institutions/reviewed/ucsc.png",
+    "source": "https://www.ucsc.edu/wp-content/uploads/2023/09/UCSC-Logo-White-reversed-copy-150x150.png"
+  },
+  "universityofglasgow": {
+    "name": "University of Glasgow",
+    "src": "/images/institutions/reviewed/glasgow.png",
+    "source": "https://www.gla.ac.uk/3t4/img/hd_hi.png"
+  },
+  "virginiacommonwealthuniversity": {
+    "name": "Virginia Commonwealth University",
+    "src": "/images/institutions/reviewed/vcu.svg",
+    "source": "https://commons.wikimedia.org/wiki/Special:FilePath/VCU_typeface.svg"
+  },
+  "universityofbradford": {
+    "name": "University of Bradford",
+    "src": "/images/institutions/reviewed/bradford.svg",
+    "source": "https://www.bradford.ac.uk/__data/assets/file/0023/64319/logo_black.svg"
+  },
+  "betsicadwaladruniversityhealthboard": {
+    "name": "Betsi Cadwaladr University Health Board",
+    "src": "/images/institutions/reviewed/bcuhb.png",
+    "source": "https://bcuhb.nhs.wales/sites/BCUhb/images/apple-touch-icon.png"
+  },
+  "southwarwickshireuniversitynhsfoundationtrust": {
+    "name": "South Warwickshire University NHS Foundation Trust",
+    "src": "/images/institutions/reviewed/swft.svg",
+    "source": "https://www.swft.nhs.uk/application/themes/custom/elements/favicon/favicon.svg"
+  },
+  "oxleasnhsfoundationtrust": {
+    "name": "Oxleas NHS Foundation Trust",
+    "src": "/images/institutions/reviewed/oxleas.png",
+    "source": "https://oxleas.nhs.uk/base-install/images/main-logo/og-logo.png"
+  },
+  "hampshireandisleofwighthealthcarenhsfoundationtrust": {
+    "name": "Hampshire and Isle of Wight Healthcare NHS Foundation Trust",
+    "src": "/images/institutions/reviewed/hiow.png",
+    "source": "https://hiowhealthcare.nhs.uk/application/files/4916/2495/7802/iphone-thumbnail.png"
+  },
+  "northumbriahealthcarenhsfoundationtrust": {
+    "name": "Northumbria Healthcare NHS Foundation Trust",
+    "src": "/images/institutions/reviewed/northumbria.svg",
+    "source": "https://www.northumbria.nhs.uk/application/themes/custom/elements/favicon/favicon.svg"
+  },
+  "eastofenglandcommunityhealthandcarenhstrust": {
+    "name": "East of England Community Health and Care NHS Trust",
+    "src": "/images/institutions/reviewed/eoe.png",
+    "source": "https://eastofenglandcommunityhealthandcare.nhs.uk/apple-touch-icon.png"
+  },
+  "theclatterbridgecancercentrenhsft": {
+    "name": "The Clatterbridge Cancer Centre NHSFT",
+    "src": "/images/institutions/reviewed/nhs.png",
+    "source": "https://www.nhs.uk/static/nhsuk/img/favicons/apple-touch-icon-180x180.15a5044def06.png"
   }
 }

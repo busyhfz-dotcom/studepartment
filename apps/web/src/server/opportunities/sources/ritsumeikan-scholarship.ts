@@ -22,6 +22,7 @@ export function ritsumeikanScholarships(html: string, now: Date): OpportunityIng
   if (!school) throw new Error("Ritsumeikan's Life Sciences guidelines were not found");
   const text = htmlToText(school[1]);
   const year = Number(text.match(/September\s+(20\d{2})\s+Enrollment/i)?.[1]);
+  if (year === intake.year && /Application Period:\s*closed\b/i.test(text)) return [];
   if (year !== intake.year || !text.includes(intake.publishedPeriod)) {
     throw new Error("Ritsumeikan published a different intake or application period that needs verification");
   }

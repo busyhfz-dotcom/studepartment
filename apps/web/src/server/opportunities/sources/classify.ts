@@ -32,12 +32,17 @@ const MEDICAL_FALSE_FRIENDS = /\b(health insurance|occupational health and safet
 
 export function isMedicalText(...parts: Array<string | null | undefined>): boolean {
   const text = parts.filter(Boolean).join(" ").replace(MEDICAL_FALSE_FRIENDS, " ");
-  return MEDICAL_PATTERN.test(text) || hasHumanDisease(text);
+  return MEDICAL_PATTERN.test(text) || SPECIALTY_RULES.some(([, pattern]) => pattern.test(text)) || hasHumanDisease(text);
 }
 
 /** Classifies a research position from its title. Returns null for roles we do not list. */
 export function classifyPositionTitle(title: string): PositionType | null {
-  const value = title.toLowerCase();
+  const value = title.toLowerCase().replace(/\bpost doctoral\b/g, "postdoctoral");
+  if (/\b(?:postdoctoral affairs|postdoctoral services|forensic accounting|digital forensics|market research|sales representative)\b/.test(value)) return null;
+  if (SPECIALTY_RULES.some(([, pattern]) => pattern.test(value)) &&
+    /\b(?:scientists?|researchers?|professor|lecturer|research engineers?|biomedical engineers?|biochemists?|biotechnologists?|proteomics (?:lc-ms )?specialists?|forensic (?:pathologists?|toxicologists?))\b/.test(value)
+    && !/\b(?:manager|director|sales|commercial|post-?doc\w*|ph\.?d|doctoral|fellow\w*)\b/.test(value)) return "RESEARCH_ASSISTANTSHIP";
+  if (/\b(?:assistant(?:e| ou assistante)?|infirmi(?:er|ère|er ou infirmière)) (?:diplômée .*? )?de recherche\b|recherche clinique\b.*\boncologie/i.test(value)) return "RESEARCH_ASSISTANTSHIP";
   if (/\bpostdoktor\b/.test(value)) return "POSTDOC";
   if (/\b(?:tenure[- ]track|(?:assistant|associate|full) professor|professorship|group leader|head of research group|clinical researcher)\b/i.test(value)) return "RESEARCH_ASSISTANTSHIP";
   if (/\bdoktorand\b/.test(value)) return "PHD";
@@ -79,14 +84,37 @@ export function careerStagesForPosition(type: PositionType, text: string): strin
   return [];
 }
 
+const SPECIALTY_RULES: Array<[string, RegExp]> = [
+  ["forensic-medicine", /\b(?:forensic (?:medicin\w*|patholog\w*|toxicolog\w*|genetics?|genomics?|dna|odontolog\w*|anthropolog\w*|biolog\w*|psychiatr\w*|nurs\w*|serolog\w*|science[s]?)|medico[- ]?legal|legal medicine|law medicine|forensic mental health|post[- ]mortem (?:examination|toxicology)|autops(?:y|ies)|rechtsmedizin\w*|gerichtsmedizin\w*|médecine légale|medicina legal\w*)\b/i],
+  ["biotechnology", /\b(?:biotech(?:nolog\w*)?|bioprocess\w*|biomanufactur\w*|biopharma\w*|synthetic biology|(?:protein|antibody|cell|enzyme) engineering|gene (?:therap\w*|editing)|cell therap\w*|biocatal\w*|biotechnologie\w*)\b/i],
+  ["biochemistry", /\b(?:biochem\w*|biochimi\w*|proteom\w*|metabolomi\w*|lipidomi\w*|enzym\w*|protein (?:chemistry|structure|folding|purification|engineering|biophysic\w*)|chemical biology|structural biology|molecular metabolism|mass spectrometry.based proteomics)\b/i],
+  ["biomedical-engineering", /\b(?:biomedic(?:al|inische) (?:engineer\w*|technik)|medical engineer\w*|biomedizintechnik|medizintechnik|medical devices?|biomaterial\w*|tissue engineer\w*|bio[- ]?engineer\w*|biosensor\w*|bioelectronics?|neural engineer\w*|biomechanic\w*|neuroprosthe\w*|prostheti\w*|surgical robot\w*|medical robotics|wearable (?:medical|health)|organ[- ]on[- ](?:a[- ])?chip|génie biomédical)\b/i],
+  ["toxicology", /\b(?:toxicolog\w*|toxicokinetic\w*|toxicogenomi\w*|poisoning)\b/i],
+  ["pathology", /\b(?:pathobiolog\w*|patholog(?:y|ies|ist\w*)|histopatholog\w*|cytopatholog\w*|ha?ematopatholog\w*)\b/i],
+  ["virology", /\b(?:virolog\w*|virus(?:es)?|viral|hiv|hepatitis [abc]|sars-cov-2)\b/i],
+  ["stem-cells", /\b(?:stem cells?|ipscs?|regenerative medicine|organoids?)\b/i],
+  ["biophysics", /\b(?:biophysic\w*|single[- ]molecule|cryo[- ]?em)\b/i],
+  ["respiratory-medicine", /\b(?:pulmon\w*|respiratory|asthma|copd|lung disease\w*)\b/i],
+  ["renal-medicine", /\b(?:renal|kidney|nephrolog\w*|dialysis)\b/i],
+  ["haematology", /\b(?:ha?ematolog\w*|leuka?emia|lymphoma|sickle cell|blood disorders?)\b/i],
+  ["gastroenterology", /\b(?:gastroenterolog\w*|hepatolog\w*|inflammatory bowel|crohn\w*|liver disease\w*)\b/i],
+  ["biostatistics", /\b(?:biostatistic\w*|medical statistics|statistical genetics)\b/i],
+  ["surgery", /\b(?:surg(?:ical|ery|eon\w*)|ana?esthesiolog\w*)\b/i],
+  ["dermatology", /\b(?:dermatolog\w*|skin disease\w*|psoriasis|eczema)\b/i],
+  ["ophthalmology", /\b(?:ophthalmolog\w*|glaucoma|retinal|vision science\w*)\b/i],
+  ["dentistry", /\b(?:dentistry|dental|oral health|periodont\w*|orthodont\w*)\b/i],
+  ["musculoskeletal", /\b(?:musculoskeletal|ortho(?:pae|pe)dic\w*|arthritis|osteoporosis|rheumatolog\w*)\b/i],
+  ["translational-research", /\b(?:translational (?:medicine|research|science)|bench[- ]to[- ]bedside)\b/i],
+];
+
 const TOPIC_RULES: Array<[string, RegExp]> = [
   ["endocrinology-diabetes", /\b(?:diabet\w*|endocrin\w*|insulin|metabolic syndrome|thyroid\w*)\b/i],
   ["parasitology", /\b(parasitol\w*|parasiti\w*|medical entomology|malaria|leishmani\w*|helminth\w*)\b/i],
   ["microbiology", /\b(microbi\w*|bacteri\w*|mycolog\w*)\b/i],
-  ["biochemistry", /\b(biochem\w*|proteom\w*|enzymolog\w*)\b/i],
   ["molecular-cell-biology", /\b(molecular biolog\w*|molecular bioscien\w*|cell biolog\w*|structural biolog\w*)\b/i],
   ["allied-health", /\b(allied health|audiolog\w*|dietitian\w*|dietet\w*|occupational therap\w*|speech and language therap\w*|physiotherap\w*|medical laboratory)\b/i],
-  ["oncology", /\b(cancer|oncolog\w*|tumou?r\w*|leuka?emi\w*|lymphoma|carcinoma|melanoma|glioma|sarcoma|myeloma)\b/i],
+  ["computational-oncology", /\b(?:computational oncology|cancer informatics|computational cancer biology)\b/i],
+  ["oncology", /\b(cancer|oncolog\w*|metasta(?:sis|ses|tic)|tumou?r\w*|leuka?emi\w*|lymphoma|carcinoma|melanoma|glioma|sarcoma|myeloma)\b/i],
   ["cancer-immunotherapy", /\b(immunotherap\w*|car[- ]?t\b|checkpoint inhibit\w*|cancer vaccine\w*)\b/i],
   ["immunology", /\b(immun\w*|autoimmun\w*|inflammat\w*|t[- ]cells?|b[- ]cells?|antibod\w*)\b/i],
   ["genomics", /\b(genom\w*|genetic\w*|sequencing|crispr|gene editing|epigenet\w*|transcriptom\w*)\b/i],
@@ -100,7 +128,6 @@ const TOPIC_RULES: Array<[string, RegExp]> = [
   ["infectious-diseases", /\b(infect\w*|vaccin\w*|virus\w*|viral|bacteri\w*|antimicrobial\w*|pathogen\w*|hiv|tuberculosis|malaria|sepsis|covid\w*)\b/i],
   ["pharmacology", /\b(pharmacolog\w*|drug (discovery|development)|pharmaceut\w*|therapeutic\w*|toxicolog\w*)\b/i],
   ["bioinformatics", /\b(bioinformatic\w*|computational biolog\w*|systems biolog\w*)\b/i],
-  ["biomedical-engineering", /\b(biomedical engineering|medical device\w*|biomaterial\w*|tissue engineering|bioengineering)\b/i],
   ["health-informatics", /\b(health informatics|digital health|electronic health record\w*|clinical informatics|health data)\b/i],
   ["mental-health", /\b(mental health|psychiatr\w*|depress\w*|anxiety|schizophren\w*|substance use|addiction)\b/i],
   ["pediatrics", /\b(pediatric\w*|paediatric\w*|child health|children'?s health|neonat\w*|adolescent\w*)\b/i],
@@ -108,7 +135,7 @@ const TOPIC_RULES: Array<[string, RegExp]> = [
   ["rehabilitation", /\b(rehabilitat\w*|physiotherap\w*|physical therap\w*|occupational therap\w*)\b/i],
   ["health-services-research", /\b(health services|health system\w*|health ?care delivery|quality of care|health policy)\b/i],
   ["clinical-trials", /\b(clinical trial\w*|randomi[sz]ed controlled)\b/i],
-  ["translational-research", /\b(translational|bench[- ]to[- ]bedside)\b/i],
+  ...SPECIALTY_RULES,
   ["biomarkers", /\b(biomarker\w*)\b/i],
 ];
 
@@ -131,7 +158,7 @@ const METHOD_RULES: Array<[string, RegExp]> = [
 ];
 
 export function topicSlugsFor(text: string): string[] {
-  return TOPIC_RULES.filter(([, pattern]) => pattern.test(text)).map(([slug]) => slug).slice(0, 6);
+  return TOPIC_RULES.filter(([, pattern]) => pattern.test(text)).map(([slug]) => slug);
 }
 
 export function methodSlugsFor(text: string): string[] {

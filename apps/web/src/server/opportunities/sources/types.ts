@@ -6,6 +6,7 @@ export type SourceContext = {
   fetch: FetchLike;
   now: Date;
   env: NodeJS.ProcessEnv;
+  markPartial?: () => void;
   log: (message: string) => void;
 };
 
@@ -41,7 +42,7 @@ export type OpportunitySourceConnector = {
   /**
    * For complete snapshots: hours a listing must be missing from the source
    * before it is taken down. Absorbs APIs whose result pages vary between
-   * calls. Defaults to 6.
+   * calls. Minimum 72 hours and two complete observations.
    */
   staleGraceHours?: number;
   isEnabled(env: NodeJS.ProcessEnv): boolean;

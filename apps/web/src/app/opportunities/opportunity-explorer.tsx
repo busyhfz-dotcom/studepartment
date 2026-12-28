@@ -15,11 +15,10 @@ import type {
 import type { OpportunityCareerStage } from "@/lib/api-contracts";
 import { readOpportunityPage, readOpportunitySort } from "@/lib/opportunity-pagination";
 import { FeedbackControls } from "@/components/feedback/feedback-controls";
-import { researchTopics } from "@studepartment/db/taxonomy";
 import styles from "./page.module.css";
 import { CountrySelect } from "@/components/forms/country-select";
 import { OpportunityLocationPicker } from "@/components/forms/opportunity-location-picker";
-import { OpportunityFilterSelect } from "@/components/forms/opportunity-filter-select";
+import { OpportunityFilterSelect, SubjectOptions } from "@/components/forms/opportunity-filter-select";
 import { LocationFeature } from "@/components/opportunities/location-feature";
 import { Institution } from "@/components/opportunities/brand-mark";
 import { rememberOpportunityCountry, useOpportunityCountry } from "@/lib/opportunity-location";
@@ -52,7 +51,7 @@ const careerStageOptions: Array<{ value: "" | OpportunityCareerStage; label: str
   { value: "faculty", label: "Faculty / professor (R3–R4)" },
 ];
 
-const topicOptions = [{ value: "", label: "All research topics" }, ...researchTopics.map(([value, label]) => ({ value, label }))];
+
 
 const filterKeys = ["q", "type", "topic", "country", "deadlineWithinDays", "career", "funder", "sourceRecordId", "eligibilityCountry", "audience", "role"] as const;
 type FilterKey = (typeof filterKeys)[number] | "sort";
@@ -223,7 +222,7 @@ export function OpportunityExplorer() {
             <label>
               <span>Research topic</span>
               <OpportunityFilterSelect icon="subject" name="topic" onChange={(event) => changeFilter("topic", event.target.value)} value={filters.topic}>
-                {topicOptions.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}
+                <option value="">All research topics</option><SubjectOptions includeMethods={false} />
               </OpportunityFilterSelect>
             </label>
             <div className={styles.locationField}>

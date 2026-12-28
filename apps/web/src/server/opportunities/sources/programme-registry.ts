@@ -124,7 +124,7 @@ export const programmeRegistrySource: OpportunitySourceConnector = {
   kind: "scholarships",
   homepage: "https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en",
   description: "Long-running scholarships, funded PhD programmes and MD-PhD training at governments, foundations and leading universities in Asia, Europe and North America. Each one is listed only while its provider's own page is online and still names it.",
-  completeSnapshot: true,
+  completeSnapshot: false, // Each programme has an independent page.
   // One request per programme page every three hours: a negligible load on each provider.
   intervalMinutes: 180,
   // One slow or briefly unavailable site must not take its programme down.
@@ -132,12 +132,13 @@ export const programmeRegistrySource: OpportunitySourceConnector = {
   isEnabled: () => true,
   async collect(context) {
     const robotsCache = new Map<string, Promise<string | null>>();
-    const scoped = PROGRAMMES.filter((programme) => opportunityScanIncludes(programme.country));
+    const scoped = PROGRAMMES.filter((p) => opportunityScanIncludes(p.country) && (!p.deadline || Date.parse(p.deadline) >= context.now.getTime()));
     const published = await mapWithConcurrency(scoped, 6, (programme) => programmePagePublished(context.fetch, programme, robotsCache));
     const confirmed = scoped.filter((_, index) => published[index]);
     context.log(`Programme pages: ${confirmed.length} of ${scoped.length} confirmed at their provider`);
     // Almost nothing reachable means our own network failed, not that every programme closed.
     if (confirmed.length < scoped.length / 5) throw new Error("Too few programme pages were reachable to trust this run");
+    if (confirmed.length !== scoped.length) context.markPartial?.();
     return confirmed.flatMap(toProgrammeRecords);
   },
 };

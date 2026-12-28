@@ -1,5 +1,23 @@
 // Canonical choices shared by profile forms, discovery and the seed.
 export const researchTopics = [
+  ["forensic-medicine", "Forensic medicine & pathology"],
+  ["biotechnology", "Biotechnology"],
+  ["toxicology", "Toxicology"],
+  ["pathology", "Pathology"],
+  ["virology", "Virology"],
+  ["stem-cells", "Stem cells & regenerative medicine"],
+  ["biophysics", "Biophysics"],
+  ["respiratory-medicine", "Respiratory medicine"],
+  ["renal-medicine", "Nephrology"],
+  ["haematology", "Haematology"],
+  ["gastroenterology", "Gastroenterology & hepatology"],
+  ["biostatistics", "Biostatistics"],
+  ["surgery", "Surgery"],
+  ["dermatology", "Dermatology"],
+  ["ophthalmology", "Ophthalmology"],
+  ["dentistry", "Dentistry & oral health"],
+  ["musculoskeletal", "Musculoskeletal medicine"],
+  ["translational-research", "Translational research"],
   ["endocrinology-diabetes", "Endocrinology and diabetes"],
   [
     "oncology",

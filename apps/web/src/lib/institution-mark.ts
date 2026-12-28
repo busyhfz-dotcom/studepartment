@@ -20,6 +20,8 @@ const markDomains = [...new Set([
 export const normalizeInstitutionName = (name: string) => name.replace(/\s+·\s+[A-Z]{2}$/, "").normalize("NFKC").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 const verifiedNames = new Map(Object.entries(verifiedSlots).map(([domain, record]) => [normalizeInstitutionName(record.name), domain]));
 const institutionAliases: readonly [RegExp, string][] = [
+  [/^Imperial College London$/i, "imperial.ac.uk"],
+  [/^University Hospital Southampton NHS Trust$/i, "uhs.nhs.uk"],
   [/Netherlands Cancer Institute|Antoni van Leeuwenhoek/i, "nki.nl"],
   [/Agency for Science, Technology and Research|\bA\*STAR\b/i, "a-star.edu.sg"],
   [/Swiss Cancer Research Foundation|Swiss Cancer League/i, "cancerresearch.ch"],

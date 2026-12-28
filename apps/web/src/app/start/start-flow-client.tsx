@@ -13,12 +13,12 @@ import { entryKind, entryDeadlineLabel as deadlineLabel, entryLabels as kindLabe
 import { MicroscopyBackdrop } from "@/components/design/microscopy-backdrop";
 import { HorizontalScrollbar } from "@/components/design/horizontal-scrollbar";
 import { OpportunityLocationPicker } from "@/components/forms/opportunity-location-picker";
-import { OpportunityFilterSelect } from "@/components/forms/opportunity-filter-select";
+import { OpportunityFilterSelect, SubjectOptions } from "@/components/forms/opportunity-filter-select";
 import { LocationFeature } from "@/components/opportunities/location-feature";
 import { Institution } from "@/components/opportunities/brand-mark";
 import { OpportunityPager } from "@/components/forms/opportunity-pager";
 import { ListingActions } from '@/components/opportunities/listing-actions';
-import { opportunitySubjects, positionRoleLabel, positionRoles } from "@/lib/opportunity-filters";
+import { positionRoleLabel, positionRoles } from "@/lib/opportunity-filters";
 import { AwardBasis, Competition, DueDate, formatAward, ListingEligibility } from "@/components/opportunities/listing-facts";
 import { OpportunitySignals } from "@/components/opportunities/opportunity-signals";
 import { GrantTable } from '@/components/opportunities/grant-table';
@@ -290,7 +290,7 @@ function StartJourney({ ticker, initialBrowse }: StartOptions) {
               onChange={(value) => setFilter("country", value)} />
             <OpportunityFilterSelect icon="subject" aria-label="Subject" value={subject} onChange={event => setFilter("subject", event.target.value)}>
               <option value="">Any subject</option>
-              {opportunitySubjects.map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+              <SubjectOptions />
             </OpportunityFilterSelect>
             {isPosition ? <OpportunityFilterSelect icon="role" aria-label="Position role" value={role} onChange={event => setFilter("role", event.target.value)}>
               <option value="">Any role</option>

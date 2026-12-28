@@ -17,18 +17,71 @@ export function opportunityRegion(value: string | null) {
   return value && Object.hasOwn(opportunityRegions, value) ? value as keyof typeof opportunityRegions : undefined;
 }
 
-export const opportunitySubjects = [
-  ["oncology", "Cancer & oncology"], ["cardiovascular-medicine", "Cardiovascular medicine"],
-  ["neuroscience", "Neuroscience"], ["endocrinology-diabetes", "Endocrinology & diabetes"],
-  ["immunology", "Immunology"], ["infectious-diseases", "Infectious diseases"],
-  ["microbiology", "Microbiology"], ["parasitology", "Parasitology"], ["biochemistry", "Biochemistry"],
-  ["molecular-cell-biology", "Molecular & cell biology"], ["genomics", "Genomics"],
-  ["public-health", "Public health"], ["rare-diseases", "Rare diseases"],
-  ["medical-imaging", "Medical imaging"], ["machine-learning", "AI & machine learning"],
-  ["bioinformatics", "Bioinformatics"], ["health-informatics", "Health informatics"],
-  ["biomedical-engineering", "Biomedical engineering"], ["pediatrics", "Pediatrics"],
-  ["mental-health", "Mental health"], ["allied-health", "Allied health"], ["pharmacology", "Pharmacology"],
+export const subjectGroups = [
+  { label: "Biological sciences", subjects: [
+    ["biochemistry", "Biochemistry"],
+    ["biophysics", "Biophysics"],
+    ["biotechnology", "Biotechnology"],
+    ["genomics", "Genomics"],
+    ["immunology", "Immunology"],
+    ["microbiology", "Microbiology and bacteriology"],
+    ["molecular-cell-biology", "Molecular and cell biology"],
+    ["neuroscience", "Neuroscience"],
+    ["parasitology", "Parasitology"],
+    ["stem-cells", "Stem cells & regenerative medicine"],
+    ["virology", "Virology"],
+  ] },
+  { label: "Health sciences", subjects: [
+    ["oncology", "Cancer & oncology"],
+    ["cancer-immunotherapy", "Cancer immunotherapy"],
+    ["cardiovascular-medicine", "Cardiovascular medicine"],
+    ["clinical-trials", "Clinical trials"],
+    ["dentistry", "Dentistry & oral health"],
+    ["dermatology", "Dermatology"],
+    ["endocrinology-diabetes", "Endocrinology and diabetes"],
+    ["forensic-medicine", "Forensic medicine & pathology"],
+    ["gastroenterology", "Gastroenterology & hepatology"],
+    ["haematology", "Haematology"],
+    ["infectious-diseases", "Infectious diseases"],
+    ["mental-health", "Mental health"],
+    ["musculoskeletal", "Musculoskeletal medicine"],
+    ["renal-medicine", "Nephrology"],
+    ["ophthalmology", "Ophthalmology"],
+    ["pathology", "Pathology"],
+    ["pediatrics", "Pediatrics"],
+    ["pharmacology", "Pharmacology"],
+    ["rare-diseases", "Rare diseases"],
+    ["reproductive-health", "Reproductive health"],
+    ["respiratory-medicine", "Respiratory medicine"],
+    ["surgery", "Surgery"],
+    ["toxicology", "Toxicology"],
+    ["translational-research", "Translational research"],
+  ] },
+  { label: "Biomedical engineering & technology", subjects: [
+    ["biomarkers", "Biomarkers"],
+    ["biomedical-engineering", "Biomedical engineering"],
+    ["medical-imaging", "Medical imaging"],
+  ] },
+  { label: "Computational sciences", subjects: [
+    ["machine-learning", "AI & machine learning"],
+    ["bioinformatics", "Bioinformatics"],
+    ["biostatistics", "Biostatistics"],
+    ["computational-oncology", "Computational oncology"],
+    ["health-informatics", "Health informatics"],
+  ] },
+  { label: "Population health & care", subjects: [
+    ["allied-health", "Allied health"],
+    ["epidemiology", "Epidemiology"],
+    ["health-services-research", "Health services research"],
+    ["nursing", "Nursing"],
+    ["public-health", "Public health"],
+    ["rehabilitation", "Rehabilitation"],
+  ] },
 ] as const;
+
+export const opportunitySubjects: ReadonlyArray<readonly [string, string]> = subjectGroups.flatMap(
+  ({ subjects }): ReadonlyArray<readonly [string, string]> => subjects,
+);
 
 export const positionRoles = {
   "tenure-track": { label: "Tenure-track", terms: ["tenure-track", "tenure track"] },

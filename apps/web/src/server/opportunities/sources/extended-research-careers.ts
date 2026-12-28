@@ -12,17 +12,18 @@ const capeTown = "https://neuroscience.uct.ac.za/opportunities";
 const today = (now: Date) => now.toISOString().slice(0, 10);
 
 export function baselResearchRecords(html: string, now: Date): OpportunityIngestionRecord[] {
-  const cards = [...html.matchAll(/<div class="job job-\d+ ui grid">([\s\S]*?)(?=<div class="job job-\d+ ui grid"|<\/main>|<footer)/gi)];
+  const cards = [...html.matchAll(/<div class="job job-\d+(?: ui grid)?">([\s\S]*?)(?=<div class="job job-\d+(?: ui grid)?"|<\/main>|<footer)/gi)];
   if (!cards.length || !/Stellenmarkt der Universität Basel/i.test(html)) throw new Error("The University of Basel's careers list was not recognized");
   return cards.flatMap(([, card]) => {
     const link = card.match(/<a class="job-title" href="(https:\/\/jobs\.unibas\.ch\/offene-stellen\/[a-z0-9-]+\/([a-f0-9-]{36}))"[^>]*>([\s\S]*?)<\/a>/i);
     const published = card.match(/class="job-date">\s*(\d{2})\.(\d{2})\.(20\d{2})\s*</i);
-    if (!link || !published) return [];
-    const publishedAt = [published[3], published[2], published[1]].join("-");
-    const age = now.getTime() - Date.parse(publishedAt);
+    if (!link) return [];
+    const title = htmlToText(link[3].match(/class="job-title-text">([\s\S]*?)<\/span>/i)?.[1] ?? link[3]);
+    const publishedAt = published ? [published[3], published[2], published[1]].join("-") : null;
+    const age = publishedAt ? now.getTime() - Date.parse(publishedAt) : 0;
     if (age > 75 * 86_400_000 || age < -86_400_000) return [];
     const record = toPositionRecord({
-      sourceRecordId: link[2], sourceUrl: link[1], applicationUrl: link[1], title: htmlToText(link[3]),
+      sourceRecordId: link[2], sourceUrl: link[1], applicationUrl: link[1], title,
       organization: { name: "University of Basel", type: "UNIVERSITY", website: "https://www.unibas.ch/", countryCode: "CH" },
       countryCode: "CH", city: "Basel", publishedAt,
     });
@@ -58,7 +59,17 @@ export const extendedResearchSources: OpportunitySourceConnector[] = [
     completeSnapshot: true, staleGraceHours: 24, intervalMinutes: 360, isEnabled: () => true,
     async collect({ fetch, now }) {
       const read = await openPublisher(fetch, basel);
-      return baselResearchRecords(await read(basel), now);
+      let html = await read(basel);
+      const rows = new Map<string, OpportunityIngestionRecord>();
+      for (let offset = 0; offset < 200; offset += 10) {
+        if (offset > 0) {
+          html = await read(basel, { method: "POST", headers: { "content-type": "application/x-www-form-urlencoded" }, body: "offset=" + offset });
+          if (!html.includes('sendPagination(' + offset + ');return false;" id="button-page" class="ui primary button page active"')) throw new Error("Basel pagination changed");
+        }
+        for (const row of baselResearchRecords(html, now)) rows.set(row.sourceRecordId, row);
+        if (!html.includes("sendPagination(" + (offset + 10) + ")")) return [...rows.values()];
+      }
+      throw new Error("Basel pagination limit reached");
     },
   },
   {

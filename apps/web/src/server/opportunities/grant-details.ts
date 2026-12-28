@@ -10,7 +10,7 @@ export function publishedAmount(value:unknown):string|undefined{
   const text=String(value).trim();
   if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(\.\d{1,2})?$/.test(text))return undefined;
   const numeric = text.replaceAll(",", "");
-  if(Number(numeric)<=0||Number(numeric)>1e15)return undefined;
+  if(Number(numeric)<0||Number(numeric)>1e15)return undefined;
   return numeric;
 }
 export function grantDetails(input:Input):NonNullable<OpportunityResult['grant']>{
@@ -27,7 +27,9 @@ export function grantDetails(input:Input):NonNullable<OpportunityResult['grant']
   // substitute programme-wide budgets for an individual award.
   const legacy=us?input.description?.match(/Award ceiling: US\$([\d,]+)(?:\.\s|\.$)/)?.[1].replaceAll(',',''):undefined;
   const floor=publishedAmount(data.awardMin) || publishedAmount(published?.awardMin) || publishedAmount(verified?.awardMin);
-  const ceiling=publishedAmount(data.awardMax) || publishedAmount(legacy) || publishedAmount(published?.awardMax) || publishedAmount(verified?.awardMax);
+  // Preserve an explicit zero floor. A zero ceiling is not a usable funding limit.
+  const ceiling=[data.awardMax, legacy, published?.awardMax, verified?.awardMax]
+    .map(publishedAmount).find(value => value !== undefined && Number(value) > 0);
   const officialSource = data.awardSource || published?.awardSource || input.sourceUrl;
   const note = data.awardNote || published?.awardNote || verified?.awardNote;
   return {

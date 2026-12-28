@@ -5,7 +5,7 @@ import { cleanDescription, decodeEntities } from "./text";
 import type { OpportunitySourceConnector, SourceContext } from "./types";
 
 const API = "https://api.grants.gov/v1/api";
-const relatedSearchTerms = ["biomedical", "public health", "clinical research", "health sciences", "nursing", "neuroscience"];
+const relatedSearchTerms = ["biomedical", "public health", "clinical research", "health sciences", "nursing", "neuroscience", "forensic medicine", "forensic pathology", "forensic toxicology", "biotechnology", "biomedical engineering", "biochemistry"];
 
 type SearchHit = {
   id: string;
@@ -147,7 +147,12 @@ async function search(context: SourceContext, filter: Record<string, string>) {
     if (!response.data || !Array.isArray(response.data.oppHits)) throw new Error("Unrecognized Grants.gov search response");
     const page = response.data.oppHits;
     hits.push(...page);
-    if (page.length < 250 || hits.length >= (response.data?.hitCount ?? 0)) break;
+    const total = response.data.hitCount;
+    if (total != null && hits.length >= total) break;
+    if (page.length < 250 || start === 2750) {
+      if ((total != null && hits.length < total) || page.length === 250) context.markPartial?.();
+      break;
+    }
   }
   return hits;
 }
@@ -165,9 +170,9 @@ export const grantsGovSource: OpportunitySourceConnector = {
     const [health, nih, science, forecasts, crossCategory] = await Promise.all([
       search(context, { fundingCategories: "HL" }),
       search(context, { agencies: "HHS-NIH11" }),
-      search(context, { fundingCategories: "ST" }).catch(() => []),
-      search(context, { fundingCategories: "HL", oppStatuses: "forecasted" }).catch(() => []),
-      mapWithConcurrency(relatedSearchTerms, 2, (keyword) => search(context, { keyword }).catch(() => [])),
+      search(context, { fundingCategories: "ST" }).catch(() => { context.markPartial?.(); return []; }),
+      search(context, { fundingCategories: "HL", oppStatuses: "forecasted" }).catch(() => { context.markPartial?.(); return []; }),
+      mapWithConcurrency(relatedSearchTerms, 2, (keyword) => search(context, { keyword }).catch(() => { context.markPartial?.(); return []; })),
     ]);
     const today = new Intl.DateTimeFormat("en-CA", { timeZone: "America/New_York" }).format(context.now);
     const posted = [...health, ...nih].filter((hit) => hit.agencyCode.startsWith("HHS") || isMedicalText(hit.title));
@@ -195,7 +200,10 @@ export const grantsGovSource: OpportunitySourceConnector = {
       const cached = cache.get(hit.id);
       const isForecast = hit.oppStatus === "forecasted";
       const toRecord = (detail: CachedDetail | undefined) => {
-        if (!isForecast) return toGrantsGovRecord(hit, detail?.synopsis);
+        if (!isForecast) {
+          const record = toGrantsGovRecord(hit, detail?.synopsis);
+          return record && !detail?.synopsis ? { ...record, summaryOnly: true } : record;
+        }
         const opening = estimatedDate(detail?.forecast?.estSynopsisPostingDateStr);
         const deadline = estimatedDate(detail?.forecast?.estApplicationResponseDateStr);
         return opening && deadline && opening >= today && deadline >= opening
@@ -211,10 +219,12 @@ export const grantsGovSource: OpportunitySourceConnector = {
           headers: { "content-type": "application/json" },
           body: JSON.stringify({ opportunityId: Number(hit.id) }),
         });
+        if (isForecast ? !detail.data?.forecast : !detail.data?.synopsis) throw new Error("Missing grant detail");
         data = { synopsis: detail.data?.synopsis, forecast: detail.data?.forecast, closeDate: hit.closeDate, fetchedAt: context.now.getTime() };
         cache.set(hit.id, data);
         fetched += 1;
       } catch {
+        context.markPartial?.();
         // Keep the last good description; a new notice still shows, just with a short one.
       }
       return toRecord(data);

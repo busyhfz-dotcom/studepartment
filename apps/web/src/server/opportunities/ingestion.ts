@@ -1,3 +1,4 @@
+import { topicSlugsFor } from "./sources/classify";
 import { createHash } from "node:crypto";
 import { getDb, type Prisma } from "@studepartment/db";
 import { findInstitutionMark, normalizeInstitutionName, publicInstitutionLogo } from "@/lib/institution-mark";
@@ -10,6 +11,8 @@ export type OpportunityIngestionSource = {
 };
 
 export type OpportunityIngestionRecord = {
+  /** A search hit whose details could not be refreshed must not replace a full listing. */
+  summaryOnly?: boolean;
   sourceRecordId: string;
   sourceUrl: string;
   applicationUrl?: string | null;
@@ -113,7 +116,7 @@ function fingerprint(record: OpportunityIngestionRecord) {
 }
 
 /** Listing links are rendered as anchors, so only plain web addresses are stored. */
-function webUrl(value: string | null | undefined, removeTracking = false) {
+function webUrl(value: string | null | undefined, removeTracking = true) {
   if (typeof value !== "string") return null;
   try {
     const url = new URL(value.trim());
@@ -143,9 +146,11 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
   for (const received of batch.records) {
     // A feed is outside our control: drop a record whose source link is not a web address
     // (for example javascript: or data:) rather than publishing it as a clickable link.
-    const sourceUrl = webUrl(received.sourceUrl, true);
+    const sourceUrl = webUrl(received.sourceUrl);
     if (!sourceUrl) continue;
-    const record = { ...received, sourceUrl, applicationUrl: webUrl(received.applicationUrl) };
+    const record = { ...received, sourceUrl, applicationUrl: webUrl(received.applicationUrl, false),
+      topicSlugs: Array.from(new Set([...(received.topicSlugs ?? []), ...topicSlugsFor(received.title)])),
+    };
     const recordId = record.sourceRecordId.trim();
     seenRecordIds.add(recordId);
     const key = sourceKey(batch.source, recordId);
@@ -187,6 +192,16 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
         : deadline.deadline && deadline.deadline.getTime() < observedAt.getTime()
           ? "EXPIRED"
           : "ACTIVE";
+      if (existing && record.summaryOnly) {
+        await tx.opportunity.update({
+          where: { id: existing.id },
+          data: { lastSeenAt: observedAt, status: derivedStatus,
+            ...(preserveDeadline ? {} : { deadline: deadline.deadline, deadlineRaw: deadline.raw,
+              deadlinePrecision: deadline.precision, deadlineTimezone: deadline.timezone }) },
+        });
+        unchanged += 1;
+        return;
+      }
       const latest = existing?.provenance[0];
       if (existing && existing.status === derivedStatus && latest?.contentFingerprint === contentFingerprint) {
         // Keep observations and funding status fresh without rebuilding identical topics,
@@ -218,7 +233,7 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
           where: { ...activeOpportunityWhere(observedAt), type: record.type, sourceKey: { not: key }, AND: [{ OR: alternatives }] },
           select: { sourceUrl: true, title: true },
         });
-        if (candidates.some((item) => webUrl(item.sourceUrl, true) === sourceUrl
+        if (candidates.some((item) => webUrl(item.sourceUrl) === sourceUrl
           && normalizeText(item.title) === normalizeText(record.title))) {
           duplicatesSkipped += 1;
           return;

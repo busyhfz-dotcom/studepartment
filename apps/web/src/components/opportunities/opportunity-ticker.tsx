@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import type { PublicOpportunityTicker } from "@/server/opportunities/public-ticker";
 import { OpportunityLocationPicker } from "@/components/forms/opportunity-location-picker";
-import { OpportunityFilterSelect } from "@/components/forms/opportunity-filter-select";
-import { deadlineClosingSoon, opportunitySubjects } from "@/lib/opportunity-filters";
+import { OpportunityFilterSelect, SubjectOptions } from "@/components/forms/opportunity-filter-select";
+import { deadlineClosingSoon } from "@/lib/opportunity-filters";
 import type { PositionArtwork } from "@/lib/opportunity-illustration";
 import { ControlIcon } from "@/components/design/control-icon";
 import { HorizontalScrollbar } from "@/components/design/horizontal-scrollbar";
@@ -244,7 +244,7 @@ export function OpportunityTicker({ ticker: initialTicker }: { ticker: PublicOpp
           <div className={styles.personalize}>
             <OpportunityLocationPicker key={personalize ? "visible" : "hidden"} label="Latest opportunities location" value={location} onChange={value=>setFeedFilter("location",value)} />
             <OpportunityFilterSelect icon="subject" aria-label="Latest opportunities subject" value={activeSubject} onChange={event=>setFeedFilter("subject",event.target.value)}>
-              <option value="">All subjects</option>{opportunitySubjects.map(([id,label])=><option key={id} value={id}>{label}</option>)}
+              <option value="">All subjects</option><SubjectOptions />
             </OpportunityFilterSelect>
           </div>
         </div>

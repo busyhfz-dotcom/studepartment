@@ -13,12 +13,12 @@ const FAILURE_RETRY_MINUTES = 30;
 /** Ticks are not exact; a source counts as due slightly early rather than a whole tick late. */
 const DUE_SLACK_MS = 2 * 60_000;
 /** A listing missing from a complete snapshot stays up this long before it is taken down. */
-const DEFAULT_STALE_GRACE_HOURS = 6;
+const DEFAULT_STALE_GRACE_HOURS = 72;
 const SOURCE_LEASE_MS = 15 * 60_000;
 export type SourceRunResult = {
   id: string;
   name: string;
-  status: "ok" | "skipped" | "disabled" | "failed";
+  status: "ok" | "partial" | "skipped" | "disabled" | "failed";
   startedAt: string;
   durationMs: number;
   received?: number;
@@ -89,7 +89,24 @@ function dedupe(records: OpportunityIngestionRecord[]) {
       unique.set(record.sourceRecordId.trim(), record);
     }
   }
-  return [...unique.values()].slice(0, MAX_RECORDS_PER_SOURCE);
+  if (unique.size > MAX_RECORDS_PER_SOURCE) throw new Error("Source exceeded collection budget; split the feed before ingestion");
+  return [...unique.values()];
+}
+
+// A failed, truncated or implausibly small inventory only confirms rows it contains.
+// Require two consecutive complete inventories and a minimum absence window for undated jobs.
+export function snapshotPolicy(connector: Pick<OpportunitySourceConnector, "completeSnapshot" | "allowEmptySnapshot" | "staleGraceHours">,
+  previous: PreviousRun | undefined, now: Date, count: number, baseline: number, partial: boolean) {
+  const suspect = partial || (connector.completeSnapshot && (
+    (count === 0 && !connector.allowEmptySnapshot) || (baseline >= 5 && count * 2 < baseline)
+  ));
+  const grace = Math.max(DEFAULT_STALE_GRACE_HOURS, connector.staleGraceHours ?? 0);
+  const cutoff = now.getTime() - grace * 3_600_000;
+  return {
+    suspect,
+    completeSnapshot: connector.completeSnapshot && !suspect && previous?.status === "ok",
+    staleBefore: new Date(Math.min(cutoff, previous ? Date.parse(previous.startedAt) : cutoff)),
+  };
 }
 
 export async function runSource(
@@ -103,11 +120,11 @@ export async function runSource(
   if (!connector.isEnabled(process.env)) return { ...base, status: "disabled", durationMs: 0 };
   const db = getDb();
   const previous = await db.opportunitySourceRun.findUnique({ where: { sourceId: connector.id } });
-  const lastRun: PreviousRun | undefined = previous?.startedAt && (previous.status === "ok" || previous.status === "failed")
+  const lastRun: PreviousRun | undefined = previous?.startedAt && (previous.status === "ok" || previous.status === "partial" || previous.status === "failed")
     ? { startedAt: previous.startedAt.toISOString(), status: previous.status }
     : undefined;
   const skipped = () => ({ ...base, status: "skipped" as const, durationMs: Date.now() - started });
-  if (!force && !(await isSourceDue(connector, now, lastRun))) return skipped();
+  if (!force && previous?.status !== "pending" && !(await isSourceDue(connector, now, lastRun))) return skipped();
 
   // An atomic lease prevents another instance from fetching the same source.
   // Compare the last completed run as well so a stale due check cannot claim it.
@@ -124,17 +141,22 @@ export async function runSource(
 
   let run: SourceRunResult;
   try {
-    const collected = await connector.collect({ fetch: fetchImpl, now, env: process.env, log });
-    const records = dedupe(collected.filter(record => opportunityScanIncludes(record.countryCode ?? record.organization.countryCode)));
-    // A collector must explicitly distinguish verified empty results from outages.
-    const completeSnapshot = connector.completeSnapshot && (records.length > 0 || connector.allowEmptySnapshot === true);
-    const staleBefore = new Date(now.getTime() - (connector.staleGraceHours ?? DEFAULT_STALE_GRACE_HOURS) * 3_600_000);
+    let partial = false;
+    const collected = await connector.collect({ fetch: fetchImpl, now, env: process.env, log, markPartial: () => { partial = true; } });
+    const allowed = collected.filter(record => opportunityScanIncludes(record.countryCode ?? record.organization.countryCode));
+    const records = dedupe(allowed);
+    const baseline = connector.completeSnapshot ? await db.opportunity.count({
+      where: { sourceType: connector.source.type, sourceName: connector.source.name, ...activeOpportunityWhere(now) },
+    }) : 0;
+    const { completeSnapshot, staleBefore, suspect } = snapshotPolicy(connector, lastRun, now, records.length, baseline,
+      partial || records.length !== allowed.length);
+    if (suspect) log(connector.id + ": incomplete inventory, retaining previous records");
     const result = await ingestOpportunityBatch({ source: connector.source, completeSnapshot, staleBefore, records });
     log(`${connector.source.name}: ${result.created} new, ${result.updated} updated, ${result.unchanged} unchanged, ${result.duplicatesSkipped} duplicates skipped, ${result.markedStale} no longer listed`);
     if (result.missingInstitutionMarks.length) {
       log(`${connector.source.name}: review logos for ${JSON.stringify(result.missingInstitutionMarks)}`);
     }
-    run = { ...base, status: "ok", durationMs: Date.now() - started, ...result };
+    run = { ...base, status: suspect ? "partial" : "ok", durationMs: Date.now() - started, ...result };
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     log(`${connector.source.name} failed: ${message}`);
@@ -165,9 +187,21 @@ export async function runOpportunitySync(
     });
     await ensureTaxonomy();
     const results: SourceRunResult[] = [];
-    for (const connector of opportunitySources) {
+    // Retry the least recently visited publishers first after a restart.
+    const runs = await getDb().opportunitySourceRun.findMany({ select: { sourceId: true, startedAt: true } });
+    const times = new Map(runs.map(row => [row.sourceId, row.startedAt?.getTime() ?? 0]));
+    const oldestFirst = [...opportunitySources].sort((a,b) => (times.get(a.id) ?? 0) - (times.get(b.id) ?? 0));
+    for (const connector of oldestFirst) {
       if (only?.length && !only.includes(connector.id)) continue;
-      results.push(await runSource(connector, { force, fetchImpl, log }));
+      const start = Date.now();
+      try {
+        results.push(await runSource(connector, { force, fetchImpl, log }));
+      } catch {
+        // A failed lease or final status write must not skip the remaining publishers.
+        results.push({ id: connector.id, name: connector.source.name, status: "failed",
+          startedAt: new Date(start).toISOString(), durationMs: Date.now() - start,
+          error: "Could not read or persist source run state" });
+      }
     }
     return { ran: true, results };
   } finally {
@@ -189,7 +223,7 @@ export type PublicSourceStatus = {
   intervalMinutes: number;
   /** When the source was last checked, successfully or not. */
   lastSyncedAt: string | null;
-  lastStatus: "ok" | "failed" | null;
+  lastStatus: "ok" | "partial" | "failed" | null;
 };
 
 /** What each source currently contributes, for the public sources page. */
@@ -230,7 +264,7 @@ export async function getOpportunitySourceStatus(now = new Date()): Promise<Publ
       newToday: freshBy.get(connector.source.name) ?? 0,
       intervalMinutes: connector.intervalMinutes,
       lastSyncedAt: lastSyncedAt?.toISOString() ?? null,
-      lastStatus: run?.status === "failed" ? "failed" : run?.status === "ok" || seen ? "ok" : null,
+      lastStatus: run?.status === "partial" ? "partial" : run?.status === "failed" ? "failed" : run?.status === "ok" || seen ? "ok" : null,
     };
   });
 }

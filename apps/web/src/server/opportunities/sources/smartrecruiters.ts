@@ -30,13 +30,17 @@ type Posting = {
 type Page = { totalFound: number; content: Posting[] };
 
 const boards: Board[] = [
+  { id: "hug", company: "HUG", name: "Hôpitaux universitaires de Genève", homepage: "https://www.hug.ch/", country: "CH", organizationType: "HOSPITAL" },
+  { id: "wsu", company: "WesternSydneyUniversity", name: "Western Sydney University", homepage: "https://www.westernsydney.edu.au/", country: "AU", organizationType: "UNIVERSITY" },
+  { id: "harvard", company: "HarvardUniversity", name: "Harvard University", homepage: "https://www.harvard.edu/", country: "US", organizationType: "UNIVERSITY" },
+  { id: "bosch", company: "RobertBoschKrankenhausGmbH", name: "Robert Bosch Krankenhaus", homepage: "https://www.rbk.de/", country: "DE", organizationType: "HOSPITAL" },
   { id: "uhn", company: "UniversityHealthNetwork", name: "University Health Network", homepage: "https://www.uhn.ca/corporate/Careers", country: "CA", organizationType: "HOSPITAL" },
   { id: "griffith", company: "GriffithUniversity", name: "Griffith University", homepage: "https://www.griffith.edu.au/jobs-at-griffith", country: "AU", organizationType: "UNIVERSITY" },
   { id: "auckland", company: "TheUniversityOfAuckland", name: "University of Auckland", homepage: "https://www.auckland.ac.nz/en/about-us/jobs-at-auckland.html", country: "NZ", organizationType: "UNIVERSITY" },
 ];
 const PAGE_SIZE = 100;
-const MAX_POSTINGS = 300;
-const MAX_DETAIL_REQUESTS = 36;
+const MAX_POSTINGS = 800;
+const MAX_DETAIL_REQUESTS = 70;
 
 async function getJson<T>(context: SourceContext, url: string) {
   const response = await requestWithRetry(context.fetch, url, { redirect: "error" }, { timeoutMs: 12_000, retries: 0 });
@@ -47,7 +51,7 @@ export function smartRecruitersRecord(posting: Posting, board: Board, now: Date)
   if (posting.active === false || !posting.postingUrl || !posting.name) return null;
   const link = new URL(posting.postingUrl);
   if (link.protocol !== "https:" || link.hostname !== "jobs.smartrecruiters.com"
-    || !link.pathname.startsWith(`/${board.company}/${posting.id}`)) return null;
+    || !link.pathname.toLowerCase().startsWith(`/${board.company.toLowerCase()}/${posting.id}`)) return null;
   const sections = posting.jobAd?.sections;
   const summary = htmlToText(sections?.jobDescription?.text);
   const additional = htmlToText(sections?.additionalInformation?.text);
@@ -69,7 +73,7 @@ export function smartRecruitersRecord(posting: Posting, board: Board, now: Date)
     deadline,
     subjects: posting.department?.label ? [posting.department.label] : [],
     biomedicalPublisher: board.organizationType === "HOSPITAL",
-    requireResearchTitle: true,
+    requireResearchTitle: board.id !== "hug",
   });
   if (!record) return null;
   if (/\b(?:ph\.?\s?d|doctoral) scholarship/i.test(posting.name)) record.type = "PHD_SCHOLARSHIP";

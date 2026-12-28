@@ -44,6 +44,7 @@ export const INSTITUTION_FEEDS: InstitutionFeed[] = [
   { id: "surrey", name: "University of Surrey", feedUrl: "https://jobs.surrey.ac.uk/rss/rss.aspx", homepage: "https://jobs.surrey.ac.uk", website: "https://www.surrey.ac.uk", countryCode: "GB", city: "Guildford", type: "UNIVERSITY", focused: true },
   { id: "umea-medical", name: "Umeå University", feedUrl: "https://umu.varbi.com/en/what:rssfeed", homepage: "https://umu.varbi.com/en/", website: "https://www.umu.se", countryCode: "SE", city: "Umeå", type: "UNIVERSITY", focused: true },
   { id: "stockholm-health", name: "Stockholm University", feedUrl: "https://su.varbi.com/en/what:rssfeed", homepage: "https://su.varbi.com/en/", website: "https://www.su.se", countryCode: "SE", city: "Stockholm", type: "UNIVERSITY", focused: true },
+  { id: "lshtm", name: "London School of Hygiene & Tropical Medicine", feedUrl: "https://jobs.lshtm.ac.uk/rss/rss.aspx", homepage: "https://jobs.lshtm.ac.uk/", website: "https://www.lshtm.ac.uk", countryCode: "GB", city: "London", type: "UNIVERSITY", focused: true },
   { id: "aston-health", name: "Aston University", feedUrl: "https://jobs.aston.ac.uk/rss/rss.aspx", homepage: "https://jobs.aston.ac.uk/", website: "https://www.aston.ac.uk", countryCode: "GB", city: "Birmingham", type: "UNIVERSITY", focused: true },
   { id: "kth-biomedical", name: "KTH Royal Institute of Technology", feedUrl: "https://kth.varbi.com/en/what:rssfeed", homepage: "https://kth.varbi.com/en/", website: "https://www.kth.se", countryCode: "SE", city: "Stockholm", type: "UNIVERSITY", focused: true },
   { id: "region-stockholm-research", name: "Region Stockholm", feedUrl: "https://regionstockholm.varbi.com/en/what:rssfeed", homepage: "https://regionstockholm.varbi.com/en/", website: "https://www.regionstockholm.se", countryCode: "SE", city: "Stockholm", type: "HOSPITAL", focused: true },
@@ -92,11 +93,13 @@ export const institutionFeedSources: OpportunitySourceConnector[] = INSTITUTION_
   kind: "positions",
   homepage: feed.homepage,
   description: `Biomedical PhD, postdoc and research posts from ${feed.name}'s official vacancy feed.`,
-  completeSnapshot: true,
+  completeSnapshot: false, // RSS often contains only the latest postings.
   intervalMinutes: feed.focused ? 360 : 60,
   isEnabled: () => true,
   async collect(context) {
-    const items = parseFeed(await requestText(context.fetch, feed.feedUrl));
+    const xml = await requestText(context.fetch, feed.feedUrl);
+    if (!/<(?:rss|feed)\b/i.test(xml)) throw new Error("Unrecognized vacancy feed");
+    const items = parseFeed(xml);
     const records = items
       .map((item) => toInstitutionFeedRecord(item, feed, context.now))
       .filter((record): record is OpportunityIngestionRecord => Boolean(record));

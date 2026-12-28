@@ -10,7 +10,8 @@ import type { OpportunitySourceConnector } from "./types";
 const SEARCH_URL = "https://www.jobs.nhs.uk/api/v1/search_xml";
 const QUERIES = ["clinical research fellow", "research fellow", "research assistant", "research associate", "phd", "postdoctoral", "doctoral",
   "research nurse", "clinical research practitioner", "research coordinator", "clinical trials coordinator",
-  "clinical research associate", "research scientist", "research technician", "biostatistician"];
+  "clinical research associate", "research scientist", "research technician", "biostatistician",
+  "forensic medicine", "forensic pathology", "biotechnology", "biomedical engineering", "biochemistry"];
 const MAX_PAGES_PER_QUERY = 12;
 
 type Vacancy = {
@@ -76,6 +77,7 @@ export const nhsJobsSource: OpportunitySourceConnector = {
         const xml = await requestText(context.fetch, `${SEARCH_URL}?keyword=${encodeURIComponent(query)}&page=${page}`);
         const { vacancies: pageItems, totalPages } = parseNhsJobs(xml);
         for (const vacancy of pageItems) vacancies.set(vacancy.id, vacancy);
+        if (page < totalPages && (!pageItems.length || page === MAX_PAGES_PER_QUERY)) context.markPartial?.();
         if (!pageItems.length || page >= totalPages) break;
       }
     }
