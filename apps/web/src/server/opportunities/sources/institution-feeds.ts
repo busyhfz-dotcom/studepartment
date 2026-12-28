@@ -49,6 +49,7 @@ export const INSTITUTION_FEEDS: InstitutionFeed[] = [
   { id: "aston-health", name: "Aston University", feedUrl: "https://jobs.aston.ac.uk/rss/rss.aspx", homepage: "https://jobs.aston.ac.uk/", website: "https://www.aston.ac.uk", countryCode: "GB", city: "Birmingham", type: "UNIVERSITY", focused: true },
   { id: "kth-biomedical", name: "KTH Royal Institute of Technology", feedUrl: "https://kth.varbi.com/en/what:rssfeed", homepage: "https://kth.varbi.com/en/", website: "https://www.kth.se", countryCode: "SE", city: "Stockholm", type: "UNIVERSITY", focused: true },
   { id: "region-stockholm-research", name: "Region Stockholm", feedUrl: "https://regionstockholm.varbi.com/en/what:rssfeed", homepage: "https://regionstockholm.varbi.com/en/", website: "https://www.regionstockholm.se", countryCode: "SE", city: "Stockholm", type: "HOSPITAL", focused: true },
+  { id: "vgregion", name: "Region Västra Götaland", feedUrl: "https://vgregion.varbi.com/en/what:rssfeed", homepage: "https://vgregion.varbi.com/en/", website: "https://www.vgregion.se", countryCode: "SE", city: null, type: "HOSPITAL", focused: true },
 ];
 
 /** "Research Fellow (Fixed Term) (MED2602326)" → "Research Fellow (Fixed Term)". */

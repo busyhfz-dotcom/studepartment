@@ -1,4 +1,5 @@
 import type { OpportunityIngestionRecord } from "../ingestion";
+import { featuredCountries } from "@/lib/opportunity-filters";
 import { countryCodeFromText } from "./classify";
 import { requestJson } from "./http";
 import { deadlineFromText, toPositionRecord } from "./positions";
@@ -16,7 +17,7 @@ type GreenhouseJob = {
   departments?: Array<{ name: string }>;
 };
 
-type Board = { token: string; name: string; website: string; countryCode: string | null; employerType?: "COMPANY" };
+type Board = { token: string; name: string; website: string; countryCode: string | null; employerType?: "COMPANY"; featuredOnly?: boolean };
 
 /**
  * Biomedical research institutes and research organizations that publish their careers page through
@@ -46,11 +47,22 @@ export const GREENHOUSE_BOARDS: Board[] = [
   { token: "citytherapeutics", name: "City Therapeutics", website: "https://citytherapeutics.com", countryCode: "US", employerType: "COMPANY" },
   { token: "superluminalrx", name: "Superluminal Medicines", website: "https://www.superluminalrx.com", countryCode: "US", employerType: "COMPANY" },
   { token: "serif", name: "Serif Biomedicines", website: "https://serif.bio", countryCode: "US", employerType: "COMPANY" },
+  { token: "adamsclinical", name: "Adams Clinical", website: "https://www.adamsclinical.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "isomorphiclabs", name: "Isomorphic Labs", website: "https://www.isomorphiclabs.com", countryCode: "GB", employerType: "COMPANY", featuredOnly: true },
+  { token: "billiontoone", name: "BillionToOne", website: "https://www.billiontoone.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "terranabio", name: "Terrana Biosciences", website: "https://www.terranabio.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "twistbioscience", name: "Twist Bioscience", website: "https://www.twistbioscience.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "xairatherapeutics", name: "Xaira Therapeutics", website: "https://www.xaira.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
 ];
 
 export function toGreenhouseRecord(job: GreenhouseJob, board: Board, now = new Date()): OpportunityIngestionRecord | null {
   const location = job.location?.name ?? null;
-  if (/(?:talent community|general application|expression of interest)/i.test(job.title)) return null;
+  if (/(?:talent community|general application|expression of interest|future opportunities|talent pool)/i.test(job.title)) return null;
+  const place = location ?? "";
+  const inferred = board.token === "isomorphiclabs" && /\bcambridge\b.*(?:MA\b|Massachusetts)/i.test(place) ? "US"
+    : board.token === "isomorphiclabs" && /\blondon\b/i.test(place) ? "GB"
+    : countryCodeFromText(location) ?? board.countryCode;
+  if (board.featuredOnly && !featuredCountries.some(code => code === inferred)) return null;
   const record = toPositionRecord({
     sourceRecordId: String(job.id),
     sourceUrl: job.absolute_url,
@@ -59,7 +71,7 @@ export function toGreenhouseRecord(job: GreenhouseJob, board: Board, now = new D
     descriptionHtml: job.content ?? null,
     organization: { name: board.name, type: board.employerType ?? "RESEARCH_INSTITUTE", countryCode: board.countryCode, website: board.website },
     city: location?.split(",")[0]?.trim() || null,
-    countryCode: countryCodeFromText(location) ?? board.countryCode,
+    countryCode: inferred,
     location,
     deadline: job.content ? deadlineFromText(htmlToText(job.content), now) : null,
     publishedAt: job.first_published ?? job.updated_at ?? null,
@@ -77,7 +89,7 @@ export const greenhouseSources: OpportunitySourceConnector[] = GREENHOUSE_BOARDS
   homepage: `https://job-boards.greenhouse.io/${board.token}`,
   description: `Research positions from ${board.name}'s official careers board.`,
   completeSnapshot: true,
-  intervalMinutes: 180,
+  intervalMinutes: board.featuredOnly ? 480 : 180,
   isEnabled: () => true,
   async collect(context) {
     const response = await requestJson<{ jobs?: GreenhouseJob[] }>(

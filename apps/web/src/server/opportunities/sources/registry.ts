@@ -51,6 +51,7 @@ import { verifiedWorkbookCallsSource } from "./verified-workbook-calls";
 import { verifiedPublisherRoundsSource } from "./verified-publisher-rounds";
 import { wellcomeSource } from "./wellcome";
 import { workdayResearchSources } from "./workday-research-careers";
+import { academicBoardSources } from "./academic-boards";
 import { westlakeResearchCareersSource } from "./westlake-research-careers";
 
 /** Every publisher Provenant reads automatically, in display order. */
@@ -107,6 +108,7 @@ export const opportunitySources: OpportunitySourceConnector[] = [
   maxPlanckSource,
   nhsJobsSource,
   nhsScotlandResearchSource,
+  ...academicBoardSources,
   ...institutionFeedSources,
   usaJobsSource,
   ...californiaResearchCareerSources,

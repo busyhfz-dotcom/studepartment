@@ -45,6 +45,7 @@ export function classifyPositionTitle(title: string): PositionType | null {
   if (/\b(?:assistant(?:e| ou assistante)?|infirmi(?:er|ère|er ou infirmière)) (?:diplômée .*? )?de recherche\b|recherche clinique\b.*\boncologie/i.test(value)) return "RESEARCH_ASSISTANTSHIP";
   if (/\bpostdoktor\b/.test(value)) return "POSTDOC";
   if (/\b(?:tenure[- ]track|(?:assistant|associate|full) professor|professorship|group leader|head of research group|clinical researcher)\b/i.test(value)) return "RESEARCH_ASSISTANTSHIP";
+  if (/\b(?:research technicians?|group leaders|research software engineers?)\b/.test(value)) return "RESEARCH_ASSISTANTSHIP";
   if (/\bdoktorand\b/.test(value)) return "PHD";
   if (/\b(?:forskningsassistent|forskningssjuksköterska)\b/u.test(value)) return "RESEARCH_ASSISTANTSHIP";
   if (/\b(consultant|matron|nurse practitioner|physician assistant|secretary|accountant)\b/.test(value)) return null;

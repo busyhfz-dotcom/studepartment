@@ -343,5 +343,55 @@
     "name": "Generate Biomedicines",
     "src": "/images/institutions/reviewed/generate.webp",
     "source": "https://generatebiomedicines.com/wp-content/uploads/2026/05/generate-white.svg"
+  },
+  "regionvästragötaland": {
+    "name": "Region Västra Götaland",
+    "src": "/images/institutions/reviewed/vgregion.webp",
+    "source": "https://www.vgregion.se/images/favicons/favicon-180.png"
+  },
+  "adamsclinical": {
+    "name": "Adams Clinical",
+    "src": "/images/institutions/reviewed/adamsclinical.webp",
+    "source": "https://images.squarespace-cdn.com/content/v1/684c783fe4aa632916db4c47/55ff7169-c2cc-4336-9bf6-9d9c2066858f/favicon.ico?format=100w"
+  },
+  "billiontoone": {
+    "name": "BillionToOne",
+    "src": "/images/institutions/reviewed/billiontoone.webp",
+    "source": "https://cdn.prod.website-files.com/6880c9300eb95bb084b75b2e/68876ae113bcbe5f9b9e437a_Favi.png"
+  },
+  "terranabiosciences": {
+    "name": "Terrana Biosciences",
+    "src": "/images/institutions/reviewed/terranabio.webp",
+    "source": "https://cdn.prod.website-files.com/64d503760bab8e34de7c4937/686bd56b7ed61a425683d528_favicon.png"
+  },
+  "twistbioscience": {
+    "name": "Twist Bioscience",
+    "src": "/images/institutions/reviewed/twistbioscience.webp",
+    "source": "https://www.twistbioscience.com/content/dam/twistbioscience/themes/custom/twist_barrio/favicon.png"
+  },
+  "xairatherapeutics": {
+    "name": "Xaira Therapeutics",
+    "src": "/images/institutions/reviewed/xairatherapeutics.webp",
+    "source": "https://cdn.prod.website-files.com/6a79b735e0b81ae1e04e6490/6a902bf3a07b20375761f9ff_Xaira_Favicon.png"
+  },
+  "nordforsk": {
+    "name": "NordForsk",
+    "src": "/images/institutions/reviewed/nord.webp",
+    "source": "https://www.nordforsk.org/themes/custom/nordforsk/assets/favicon-96x96.png"
+  },
+  "vib": {
+    "name": "VIB",
+    "src": "/images/institutions/reviewed/vib.webp",
+    "source": "https://jobs.vib.be/PortalJob/GetPortalLogo"
+  },
+  "ulsannationalinstituteofscienceandtechnology": {
+    "name": "Ulsan National Institute of Science and Technology",
+    "src": "/images/institutions/reviewed/unist.webp",
+    "source": "https://admg-intl.unist.ac.kr/_res/unist/admg-eng/img/common/logo.png"
+  },
+  "universityofcoloradoanschutzmedicalcampus": {
+    "name": "University of Colorado Anschutz Medical Campus",
+    "src": "/images/institutions/reviewed/anschutz.webp",
+    "source": "https://medschool.cuanschutz.edu/CU_favicon_96x96.png"
   }
 }
