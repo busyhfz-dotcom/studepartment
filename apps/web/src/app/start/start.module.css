@@ -708,11 +708,11 @@
 .page .routeTile.active { color:#222856; background:linear-gradient(135deg,#e9dcff,#bdceff); border-color:#eee6ff; }
 @media(max-width:900px) {
   .filterRow:has([data-opportunity-filter="role"]), .filterRow:not(:has([data-opportunity-filter="role"])) { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  .filterRow:not(:has([data-opportunity-filter="role"])) .searchbox { grid-column:1 / -1; }
+  .filterRow:not(:has([data-opportunity-filter="role"])) .keywordField { grid-column:1 / -1; }
 }
 @media(max-width:480px) {
   .filterRow:has([data-opportunity-filter="role"]), .filterRow:not(:has([data-opportunity-filter="role"])) { grid-template-columns:1fr 1fr; }
-  .filterRow .searchbox { grid-column:1 / -1; }
+  .filterRow .keywordField { grid-column:1 / -1; }
 }
 
 .page .filterRow > div {
@@ -844,7 +844,7 @@
     gap: 7px;
   }
   .filterRow[data-three-filters="true"] { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .filterRow .searchbox { grid-column: 1 / -1; }
+  .filterRow .keywordField { grid-column: 1 / -1; }
   .page .filterRow > div > button, .page .filterRow [data-opportunity-filter] select {
     min-block-size: 44px;
     font-size: clamp(10px, 2.9vw, 13px);

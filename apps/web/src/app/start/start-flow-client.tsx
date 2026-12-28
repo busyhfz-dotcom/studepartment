@@ -52,6 +52,8 @@ function typeLabel(type: OpportunityResult["type"]): string {
   }
 }
 
+import { KeywordSearch } from "@/components/forms/keyword-search";
+
 type StartOptions = { ticker?: ReactNode; initialBrowse?: { query: string; data: OpportunityIntelligenceResponse } };
 export function StartLoading({ browse = false }: { browse?: boolean }) {
   return <div className={styles.page}>{browse && <MicroscopyBackdrop />}<TopBar /><main className={styles.wrap}><p role="status">Loading your page…</p></main></div>;
@@ -277,15 +279,10 @@ function StartJourney({ ticker, initialBrowse }: StartOptions) {
           {kind==='md-phd-scholarship' && <aside className={styles.sourceGuidance}><strong>Support for the physician-scientist route.</strong><p>NIH F30 fellowships support students already enrolled in eligible dual-degree programmes. Check citizenship or residency, enrolment and sponsor requirements. T32 awards fund institutions; trainee places are offered by the participating programmes.</p><a href="https://www.cancer.gov/grants-training/training/funding/f30" target="_blank" rel="noopener noreferrer">Understand the F30 route</a><a href="https://grants.nih.gov/funding/activity-codes/T32" target="_blank" rel="noopener noreferrer">Explore institutional training through T32</a></aside>}
 
           <div className={styles.filterRow} data-three-filters={isPosition || isGrant}>
-            <input
-              className={styles.searchbox}
-              aria-label="Search opportunities"
-              placeholder="Search a topic, role or institution"
-              value={query}
-              onChange={(event) => {
-                setFilter("q", event.target.value);
-              }}
-            />
+            <KeywordSearch className={styles.keywordField} inputClass={styles.searchbox}
+              scope={entrySearchParams(kind, "", country, 1, subject, role, grantAudience).toString()}
+              label="Search opportunities" placeholder="Search a topic, role or institution"
+              value={query} onChange={text => setFilter("q", text)} />
             <OpportunityLocationPicker value={country}
               onChange={(value) => setFilter("country", value)} />
             <OpportunityFilterSelect icon="subject" aria-label="Subject" value={subject} onChange={event => setFilter("subject", event.target.value)}>

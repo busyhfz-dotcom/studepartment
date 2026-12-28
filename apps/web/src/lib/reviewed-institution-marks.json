@@ -323,5 +323,25 @@
     "name": "The Clatterbridge Cancer Centre NHSFT",
     "src": "/images/institutions/reviewed/nhs.png",
     "source": "https://www.nhs.uk/static/nhsuk/img/favicons/apple-touch-icon-180x180.15a5044def06.png"
+  },
+  "universityofbergen": {
+    "name": "University of Bergen",
+    "src": "/images/institutions/reviewed/bergen.webp",
+    "source": "https://www.uib.no/themes/custom/uib/public/image/logo-uib-dark-short.svg"
+  },
+  "timeshighereducation": {
+    "name": "Times Higher Education",
+    "src": "/images/institutions/reviewed/timeshe.webp",
+    "source": "https://www.timeshighereducation.com/favicon.ico"
+  },
+  "arcadiascience": {
+    "name": "Arcadia Science",
+    "src": "/images/institutions/reviewed/arcadia.webp",
+    "source": "https://www.arcadiascience.com/icon.svg?icon.37oxgla5v3aco.svg"
+  },
+  "generatebiomedicines": {
+    "name": "Generate Biomedicines",
+    "src": "/images/institutions/reviewed/generate.webp",
+    "source": "https://generatebiomedicines.com/wp-content/uploads/2026/05/generate-white.svg"
   }
 }

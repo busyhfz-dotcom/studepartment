@@ -8,6 +8,8 @@ import styles from "../../scanner/scanner.module.css";
 import conference from "./data/conferences.json";
 import graduate from "./data/graduate.json";
 import ai from "./data/ai.json";
+import { KeywordSearch } from "@/components/forms/keyword-search";
+import { buildKeywordIndex } from "@/lib/title-keywords";
 import cancer from "./data/cancer.json";
 import seed from "./data/seed.json";
 
@@ -37,10 +39,14 @@ export default async function OpportunityDirectory({ searchParams }: { searchPar
   const country = countryName(code);
   const placeNames = country ? (countryAliases[code] ?? [country]).map(name => name.toLowerCase()) : [];
   const terms = q.toLocaleLowerCase().split(/\s+/).filter(Boolean);
-  const results = items.filter(item => {
+  const scoped = items.filter(item => {
     if ((category && !item.kinds.includes(category)) || (group && !item.sources.includes(group))) return false;
     const places = item.places.flatMap(place => place.toLowerCase().split(/\s*[/,;·()]\s*/));
     if (country && !places.some(place => placeNames.includes(place))) return false;
+    return true;
+  });
+  const keywords = buildKeywordIndex(scoped.flatMap(item => [item.title, ...item.alternateTitles]));
+  const results = scoped.filter(item => {
     const searchable = [item.title, item.provider, ...item.places, ...item.subjects, ...item.alternateTitles, ...item.facts.map(([, value]) => value)].join(" ").toLocaleLowerCase();
     return terms.every(term => searchable.includes(term));
   });
@@ -64,7 +70,7 @@ export default async function OpportunityDirectory({ searchParams }: { searchPar
       </header>
       <form action="/opportunities/directory" method="get" className={styles.directoryFilters}>
         {country ? <input type="hidden" name="country" value={code} /> : null}
-        <label>Search<input name="q" defaultValue={q} placeholder="Subject, institution or country" /></label>
+        <label>Search<KeywordSearch key={q} value={q} maxLength={100} label="Search directory" index={keywords} placeholder="Subject, institution or country" /></label>
         <label>Category<select name="category" defaultValue={category}><option value="">All categories</option>{categories.map(kind=><option key={kind}>{kind}</option>)}</select></label>
         <label>Collection<select name="group" defaultValue={group}>
           <option value="">All collections</option>{collections.map(([id, label]) => <option key={id} value={id}>{label}</option>)}

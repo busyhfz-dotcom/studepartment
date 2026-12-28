@@ -1,0 +1,21 @@
+.field { display:block; min-width:0; position:relative; }
+.field:focus-within { z-index:40; }
+.field input { box-sizing:border-box; width:100%; min-width:0; }
+.field .menu {
+  position:absolute; z-index:50; display:block; inset-inline:0; top:calc(100% + 6px);
+  max-height:min(292px,42dvh); overflow-y:auto; overscroll-behavior:contain;
+  padding:5px; background:#17284b; color:#f2f5ff; border:1px solid #536a9d;
+  border-radius:12px; box-shadow:0 12px 32px #07102844; text-align:start;
+}
+.field .menu .option {
+  display:flex; align-items:center; gap:11px; min-height:44px; padding:6px 12px;
+  cursor:pointer; font-weight:500; font-family:inherit; font-size:14px; line-height:1.36;
+  color:#edf1ff; border-radius:8px; overflow-wrap:anywhere; letter-spacing:normal; text-transform:none;
+}
+.option svg { flex:none; color:#adbffd; }
+.field .option:hover,.field .option[aria-selected="true"] { background:#344978; }
+@media(prefers-reduced-motion:no-preference) {
+  .menu { animation:reveal .13s ease-out; }
+  .option { transition:background .12s; }
+}
+@keyframes reveal { from { opacity:0; transform:translateY(-3px); } }

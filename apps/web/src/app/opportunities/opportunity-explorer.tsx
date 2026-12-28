@@ -1,4 +1,5 @@
 "use client";
+import { KeywordSearch } from "@/components/forms/keyword-search";
 import { Competition, DueDate, ListingEligibility } from "@/components/opportunities/listing-facts";
 import { OpportunitySignals } from "@/components/opportunities/opportunity-signals";
 import { positionRoles } from "@/lib/opportunity-filters";
@@ -157,15 +158,20 @@ export function OpportunityExplorer() {
 
   function runSearch(event: FormEvent) {
     event.preventDefault();
+    submitQuery(filters.q);
+  }
+
+  function submitQuery(text: string) {
     const params = new URLSearchParams(searchKey);
     for (const key of filterKeys) {
-      const value = filters[key].trim();
+      const value = (key === "q" ? text : filters[key]).trim();
       if (value) params.set(key, value);
       else params.delete(key);
     }
     params.set("sort", filters.sort);
     params.set("page", "1");
     rememberOpportunityCountry(filters.country);
+    setDraft(undefined);
     if (params.toString() === searchKey) setAttempt((previous) => previous + 1);
     else window.history.pushState(null, "", "/opportunities?" + params);
   }
@@ -190,16 +196,10 @@ export function OpportunityExplorer() {
         <form className={styles.searchForm} action="/opportunities" method="get" onSubmit={runSearch}>
           <input type="hidden" name="page" value="1" />
           <div className={styles.intentRow}>
-            <label className={styles.intentField}>
-              <span className={styles.srOnly}>Opportunity search intent</span>
-              <input
-                name="q"
-                maxLength={240}
-                onChange={(event) => changeFilter("q", event.target.value)}
-                placeholder="e.g. translational oncology postdoc in Europe"
-                value={filters.q}
-              />
-            </label>
+            <KeywordSearch className={styles.intentField} label="Opportunity search intent"
+              scope={new URLSearchParams(filterKeys.filter(key => key !== "q" && filters[key]).map(key => [key, filters[key]])).toString()}
+              value={filters.q} onChange={text => changeFilter("q", text)} onSelect={submitQuery}
+              placeholder="e.g. translational oncology postdoc in Europe" />
             <button className={styles.searchButton} disabled={loading} type="submit">
               {loading ? "Analyzing…" : "Find opportunities"}
             </button>

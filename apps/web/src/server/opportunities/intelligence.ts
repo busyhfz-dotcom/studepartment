@@ -1,3 +1,4 @@
+import { buildKeywordIndex, type KeywordIndex } from "@/lib/title-keywords";
 import { opportunityRegions, positionRoles } from "@/lib/opportunity-filters";
 import { publicInstitutionLogo } from "@/lib/institution-mark";
 import { publishedFacts } from "./published-facts";
@@ -248,20 +249,7 @@ export async function discoverOpportunities(query: OpportunityQuery): Promise<Op
   return loadOpportunities(query, currentUser);
 }
 
-async function loadOpportunities(query: OpportunityQuery, currentUser: CurrentUser | null): Promise<OpportunityIntelligenceResponse> {
-  const db = getDb();
-  const profileLookup = currentUser ? currentProfileContext(currentUser.id) : Promise.resolve(null);
-  const hiddenLookup = currentUser && query.page !== undefined && !query.id
-    ? suppressedFeedbackIds(currentUser.id, "opportunity")
-    : Promise.resolve([]);
-
-  const [profile, hidden, interestTopicSlugs] = await Promise.all([
-    profileLookup,
-    hiddenLookup,
-    currentUser ? searchInterestTopics(currentUser.id, query) : Promise.resolve([]),
-  ]);
-
-  const now = new Date();
+function opportunityFilters(query: OpportunityQuery, hidden: string[], now: Date) {
   const where: Prisma.OpportunityWhereInput = {
     ...visibleOpportunityWhere(now, query.includeStale),
     ...(query.id ? { id: query.id } : {}),
@@ -309,9 +297,58 @@ async function loadOpportunities(query: OpportunityQuery, currentUser: CurrentUs
   if (query.role) extraFilters.push({ OR: positionRoles[query.role].terms.map(term => ({title:{contains:term,mode:"insensitive"}})) });
   if (extraFilters.length) where.AND = [...(Array.isArray(where.AND) ? where.AND : []), ...extraFilters];
 
+  return where;
+}
+
+// Build once per filter selection, separate from paginated results and search history.
+const publicKeywords = createPublicOpportunityCache<KeywordIndex>(12);
+export async function opportunityKeywords(query: OpportunityQuery): Promise<KeywordIndex> {
+  const { text: _text, id: _id, ...rest } = query;
+  const scope = { ...rest, text: "", includeStale: false, page: 1 };
+  if (!process.env.DATABASE_URL) return buildKeywordIndex(fixtureResponse(scope).results.map(row => row.title));
+  const user = await getCurrentUser();
+  const hidden = user ? await suppressedFeedbackIds(user.id, "opportunity") : [];
+  const load = async () => {
+    const rows = await getDb().opportunity.findMany({
+      where: opportunityFilters(scope, hidden, new Date()), select: { title: true },
+    });
+    return buildKeywordIndex(rows.map(row => row.title));
+  };
+  return hidden.length ? load() : publicKeywords(JSON.stringify(scope), load);
+}
+
+async function loadOpportunities(query: OpportunityQuery, currentUser: CurrentUser | null): Promise<OpportunityIntelligenceResponse> {
+  const db = getDb();
+  const profileLookup = currentUser ? currentProfileContext(currentUser.id) : Promise.resolve(null);
+  const hiddenLookup = currentUser && query.page !== undefined && !query.id
+    ? suppressedFeedbackIds(currentUser.id, "opportunity")
+    : Promise.resolve([]);
+
+  const [profile, hidden, interestTopicSlugs] = await Promise.all([
+    profileLookup,
+    hiddenLookup,
+    currentUser ? searchInterestTopics(currentUser.id, query) : Promise.resolve([]),
+  ]);
+
+  const now = new Date();
+  const where = opportunityFilters(query, hidden, now);
+
   // Every search term must appear somewhere in the listing, so a search over
   // thousands of listings returns the matching ones rather than the latest few.
-  const textFilters = searchTerms(query.text).map((term) => ({
+  const terms = searchTerms(query.text);
+  // PostgreSQL word boundaries prevent AI from matching "training" and "airway".
+  const textFilters = await Promise.all(terms.map(async (term): Promise<Prisma.OpportunityWhereInput> => {
+    if (term === "ai" || term === "md") {
+      const phrase = term === "ai" ? "artificial intelligence" : "doctor of medicine";
+      const pattern = "\\m" + term + "\\M";
+      const ids = await db.$queryRaw<{ id: string }[]>`SELECT id FROM "Opportunity" WHERE title ~* ${pattern}`;
+      return { OR: [
+        { id: { in: ids.map(row => row.id) } },
+        { title: { contains: phrase, mode: "insensitive" } },
+        { topics: { some: { topic: { name: { contains: phrase, mode: "insensitive" } } } } },
+      ] };
+    }
+    return {
     OR: [
       { title: { contains: term, mode: "insensitive" as const } },
       { description: { contains: term, mode: "insensitive" as const } },
@@ -319,6 +356,7 @@ async function loadOpportunities(query: OpportunityQuery, currentUser: CurrentUs
       { organization: { name: { contains: term, mode: "insensitive" as const } } },
       { topics: { some: { topic: { name: { contains: term, mode: "insensitive" as const } } } } },
     ],
+    };
   }));
   if (textFilters.length) {
     where.AND = [...(Array.isArray(where.AND) ? where.AND : where.AND ? [where.AND] : []), ...textFilters];
