@@ -1,4 +1,5 @@
 import type { OpportunityIngestionRecord } from "../ingestion";
+import { cambridgeSource } from "./cambridge";
 import { isMedicalText } from "./classify";
 import { requestText } from "./http";
 import { deadlineFromText, toPositionRecord } from "./positions";
@@ -33,7 +34,7 @@ export const INSTITUTION_FEEDS: InstitutionFeed[] = [
     city: "Nottingham",
     type: "UNIVERSITY",
   },
-  { id: "cambridge", name: "University of Cambridge", feedUrl: "https://www.jobs.cam.ac.uk/job/?format=rss", homepage: "https://www.jobs.cam.ac.uk", website: "https://www.cam.ac.uk", countryCode: "GB", city: "Cambridge", type: "UNIVERSITY" },
+  { id: "cambridge", name: "University of Cambridge", feedUrl: cambridgeSource.homepage, homepage: cambridgeSource.homepage, website: "https://www.cam.ac.uk", countryCode: "GB", city: "Cambridge", type: "UNIVERSITY" },
   { id: "leeds", name: "University of Leeds", feedUrl: "https://jobs.leeds.ac.uk/rss/rss.aspx", homepage: "https://jobs.leeds.ac.uk", website: "https://www.leeds.ac.uk", countryCode: "GB", city: "Leeds", type: "UNIVERSITY" },
   { id: "karolinska", name: "Karolinska Institutet", feedUrl: "https://ki.varbi.com/en/what:rssfeed", homepage: "https://ki.varbi.com/en/", website: "https://ki.se", countryCode: "SE", city: "Stockholm", type: "UNIVERSITY" },
   { id: "lund", name: "Lund University", feedUrl: "https://lu.varbi.com/en/what:rssfeed", homepage: "https://lu.varbi.com/en/", website: "https://www.lunduniversity.lu.se", countryCode: "SE", city: "Lund", type: "UNIVERSITY" },
@@ -87,7 +88,7 @@ export function toInstitutionFeedRecord(item: FeedItem, feed: InstitutionFeed, n
   return record && feed.focused ? { ...record, description: null } : record;
 }
 
-export const institutionFeedSources: OpportunitySourceConnector[] = INSTITUTION_FEEDS.map((feed) => ({
+export const institutionFeedSources: OpportunitySourceConnector[] = INSTITUTION_FEEDS.map((feed) => feed.id === "cambridge" ? cambridgeSource : ({
   id: `feed-${feed.id}`,
   source: { type: "INSTITUTIONAL_CAREERS", name: `${feed.name} jobs`, verified: true },
   kind: "positions",

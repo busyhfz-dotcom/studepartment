@@ -13,6 +13,7 @@ export type OpportunityIngestionSource = {
 export type OpportunityIngestionRecord = {
   /** A search hit whose details could not be refreshed must not replace a full listing. */
   summaryOnly?: boolean;
+  preserveDescription?: boolean;
   sourceRecordId: string;
   sourceUrl: string;
   applicationUrl?: string | null;
@@ -154,7 +155,6 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
     const recordId = record.sourceRecordId.trim();
     seenRecordIds.add(recordId);
     const key = sourceKey(batch.source, recordId);
-    const contentFingerprint = fingerprint(record);
     const reportedDeadline = normalizeDeadline(record.deadline);
     const publishedAt = parseDate(record.publishedAt);
     const normalizedOrganizationName = normalizeText(record.organization.name);
@@ -168,6 +168,7 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
           id: true,
           status: true,
           deadline: true,
+          description: Boolean(record.preserveDescription),
           deadlineRaw: true,
           deadlinePrecision: true,
           deadlineTimezone: true,
@@ -178,6 +179,10 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
           },
         },
       });
+      if (record.preserveDescription && existing?.description) {
+        record.description = existing.description;
+        record.topicSlugs = Array.from(new Set([...record.topicSlugs, ...topicSlugsFor(existing.description)]));
+      }
       // A partial feed response can omit the deadline while still listing the
       // opportunity. Keep the previous date until the source replaces it.
       const preserveDeadline = reportedDeadline.precision === "UNKNOWN" && existing?.deadline;
@@ -202,6 +207,7 @@ export async function ingestOpportunityBatch(batch: OpportunityIngestionBatch) {
         unchanged += 1;
         return;
       }
+      const contentFingerprint = fingerprint(record);
       const latest = existing?.provenance[0];
       if (existing && existing.status === derivedStatus && latest?.contentFingerprint === contentFingerprint) {
         // Keep observations and funding status fresh without rebuilding identical topics,

@@ -21,6 +21,7 @@ export const normalizeInstitutionName = (name: string) => name.replace(/\s+·\s+
 const verifiedNames = new Map(Object.entries(verifiedSlots).map(([domain, record]) => [normalizeInstitutionName(record.name), domain]));
 const institutionAliases: readonly [RegExp, string][] = [
   [/^Imperial College London$/i, "imperial.ac.uk"],
+  [/^Johns Hopkins University School of Medicine$/i, "hopkinsmedicine.org"],
   [/^University Hospital Southampton NHS Trust$/i, "uhs.nhs.uk"],
   [/Netherlands Cancer Institute|Antoni van Leeuwenhoek/i, "nki.nl"],
   [/Agency for Science, Technology and Research|\bA\*STAR\b/i, "a-star.edu.sg"],

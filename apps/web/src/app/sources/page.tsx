@@ -43,6 +43,7 @@ function frequencyLabel(minutes: number) {
 
 function syncedLabel(source: PublicSourceStatus) {
   if (!source.lastSyncedAt) return "First check pending";
+  if (source.lastStatus === "pending") return "Refresh queued · earlier listings retained";
   const minutes = Math.max(0, Math.round((Date.now() - new Date(source.lastSyncedAt).getTime()) / 60_000));
   const ago = minutes < 2 ? "just now" : minutes < 90 ? `${minutes} min ago` : minutes < 48 * 60 ? `${Math.round(minutes / 60)} h ago` : `${Math.round(minutes / 1440)} days ago`;
   if (source.lastStatus === "partial") return `Partial check ${ago} · earlier listings retained`;

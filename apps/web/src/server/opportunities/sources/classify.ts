@@ -38,7 +38,7 @@ export function isMedicalText(...parts: Array<string | null | undefined>): boole
 /** Classifies a research position from its title. Returns null for roles we do not list. */
 export function classifyPositionTitle(title: string): PositionType | null {
   const value = title.toLowerCase().replace(/\bpost doctoral\b/g, "postdoctoral");
-  if (/\b(?:postdoctoral affairs|postdoctoral services|forensic accounting|digital forensics|market research|sales representative)\b/.test(value)) return null;
+  if (/\b(?:phd administrator|postdoctoral affairs|postdoctoral services|forensic accounting|digital forensics|market research|sales representative)\b/.test(value)) return null;
   if (SPECIALTY_RULES.some(([, pattern]) => pattern.test(value)) &&
     /\b(?:scientists?|researchers?|professor|lecturer|research engineers?|biomedical engineers?|biochemists?|biotechnologists?|proteomics (?:lc-ms )?specialists?|forensic (?:pathologists?|toxicologists?))\b/.test(value)
     && !/\b(?:manager|director|sales|commercial|post-?doc\w*|ph\.?d|doctoral|fellow\w*)\b/.test(value)) return "RESEARCH_ASSISTANTSHIP";
@@ -158,7 +158,9 @@ const METHOD_RULES: Array<[string, RegExp]> = [
 ];
 
 export function topicSlugsFor(text: string): string[] {
-  return TOPIC_RULES.filter(([, pattern]) => pattern.test(text)).map(([slug]) => slug);
+  // A department's general teaching catalogue is not the subject of its vacancy.
+  const relevant = text.replace(/\b(?:graduate|undergraduate) courses in [^.!?\n]{1,200} for medical students\b/gi, " ");
+  return TOPIC_RULES.filter(([, pattern]) => pattern.test(relevant)).map(([slug]) => slug);
 }
 
 export function methodSlugsFor(text: string): string[] {

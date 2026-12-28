@@ -209,6 +209,16 @@ export async function runOpportunitySync(
   }
 }
 
+/** Only catalogue revisions explicitly queued by a data migration. Regular scans keep their own schedule. */
+export async function refreshQueuedCatalogues() {
+  const queued = await getDb().opportunitySourceRun.findMany({
+    where: { status: "pending" }, select: { sourceId: true },
+  });
+  const only = queued.map(row => row.sourceId);
+  if (!only.length) return;
+  await runOpportunitySync({ only });
+}
+
 export type PublicSourceStatus = {
   id: string;
   name: string;
@@ -223,7 +233,7 @@ export type PublicSourceStatus = {
   intervalMinutes: number;
   /** When the source was last checked, successfully or not. */
   lastSyncedAt: string | null;
-  lastStatus: "ok" | "partial" | "failed" | null;
+  lastStatus: "ok" | "partial" | "pending" | "failed" | null;
 };
 
 /** What each source currently contributes, for the public sources page. */
@@ -264,7 +274,7 @@ export async function getOpportunitySourceStatus(now = new Date()): Promise<Publ
       newToday: freshBy.get(connector.source.name) ?? 0,
       intervalMinutes: connector.intervalMinutes,
       lastSyncedAt: lastSyncedAt?.toISOString() ?? null,
-      lastStatus: run?.status === "partial" ? "partial" : run?.status === "failed" ? "failed" : run?.status === "ok" || seen ? "ok" : null,
+      lastStatus: run?.status === "pending" ? "pending" : run?.status === "partial" ? "partial" : run?.status === "failed" ? "failed" : run?.status === "ok" || seen ? "ok" : null,
     };
   });
 }

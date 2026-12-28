@@ -40,6 +40,7 @@ test("subject groups expose each persisted topic once and retain multi-disciplin
     ["Biomedical engineering", "biomedical-engineering"], ["Proteomics", "biochemistry"]]) {
     assert.ok(topicSlugsFor(label).includes(slug), label);
   }
+  assert.ok(!topicSlugsFor("Cancer proteomics. We teach graduate courses in pathology, oncology, and forensic medicine for medical students.").includes("forensic-medicine"));
   const combined = topicSlugsFor("Protein engineering and tissue engineering");
   assert.ok(combined.includes("biochemistry") && combined.includes("biotechnology") && combined.includes("biomedical-engineering"));
   assert.equal(classifyPositionTitle("Director of Postdoctoral Affairs"), null);
@@ -60,7 +61,8 @@ test("award keys are distinct by degree, with a mark for each newly verified pro
   const rows = UNIVERSITY_AWARDS.flatMap(toProgrammeRecords);
   assert.equal(new Set(rows.map(r => r.sourceRecordId)).size, rows.length);
   for (const r of rows) {
-    if (r.sourceRecordId.startsWith("imperial-public-health-masters:")) break;
+    // Older, currently inaccessible page without a verified institutional asset.
+    if (r.sourceRecordId === "einstein-gottesman-md-tuition:MD_SCHOLARSHIP") continue;
     assert.ok(findInstitutionMark(r.organization.name, r.organization.website), r.organization.name);
     if (r.sourceRecordId.startsWith("mdphd-")) assert.equal(r.type,"PHD_SCHOLARSHIP");
   }

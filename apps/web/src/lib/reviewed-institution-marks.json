@@ -314,6 +314,11 @@
     "src": "/images/institutions/reviewed/eoe.png",
     "source": "https://eastofenglandcommunityhealthandcare.nhs.uk/apple-touch-icon.png"
   },
+  "universityoftechnologysydney": {
+    "name": "University of Technology Sydney",
+    "src": "/images/institutions/reviewed/uts.ico",
+    "source": "https://www.uts.edu.au/favicon.ico"
+  },
   "theclatterbridgecancercentrenhsft": {
     "name": "The Clatterbridge Cancer Centre NHSFT",
     "src": "/images/institutions/reviewed/nhs.png",

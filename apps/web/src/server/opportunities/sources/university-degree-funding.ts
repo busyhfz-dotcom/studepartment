@@ -16,6 +16,12 @@ function universityAward(
 }
 
 export const UNIVERSITY_AWARDS: Programme[] = [
+  universityAward("uts-science-merit-2027", "UTS Science Postgraduate Academic Merit Scholarship", "University of Technology Sydney", "AU",
+    "https://www.uts.edu.au/for-students/admissions-entry/scholarships/scholarships-search/uts-science-postgraduate-academic-merit-scholarship", "Application Close 26/08/2027", masters,
+    "A 25% tuition reduction for eligible domestic students starting full-time coursework on campus. Programmes include medical biotechnology and forensic science. Check residence and prior grade requirements.", "2027-08-26"),
+  universityAward("strath-international-masters-2027", "Faculty of Science International Masters Scholarship", "University of Strathclyde", "GB",
+    "https://www.strath.ac.uk/studywithus/scholarships/facultyofscienceinternationalmastersscholarship/", "Deadline: 29 July 2027", masters,
+    "A £6,500 fee reduction for qualifying self-funded international students outside the EU. Eligible subjects include forensic science, biochemistry, immunology and microbiology. No separate scholarship application is required. Only one university scholarship may be held per year.", "2027-07-29"),
   universityAward("vcu-ms-forensic-assistantships", "Forensic Science MS Teaching Assistantships", "Virginia Commonwealth University", "US",
     "https://forensicscience.vcu.edu/academics/graduate/financial-support/", "automatically considered for teaching assistantships", masters,
     "Master’s students in forensic science are considered for paid teaching assistantships in forensic science or biology. A stipend requires teaching duties and is not guaranteed."),
@@ -107,8 +113,8 @@ export const UNIVERSITY_AWARDS: Programme[] = [
     "https://www.imperial.ac.uk/medicine/study/postgraduate/fees-and-funding/masters/",
     "6 January 2027", masters, "Bursaries for selected taught master’s programmes in Imperial’s Department of Surgery and Cancer, open to home and overseas applicants.", "2027-01-06"),
   universityAward("cuhk-mph-admission-2027", "CUHK Master of Public Health Admission Scholarship", "The Chinese University of Hong Kong", "HK",
-    "https://www.mph.cuhk.edu.hk/scholarship-financial-aid",
-    "Admission Scholarship 2027-28", masters, "An admission scholarship for newly admitted full-time Master of Public Health students for the 2027–28 intake."),
+    "https://www.mph.cuhk.edu.hk/admissions-fees-and-scholarships/scholarships-full-time-students/",
+    "Admission Scholarship 2027-28", masters, "Two half-tuition awards for newly admitted full-time Master of Public Health students in 2027–28. Check the programme’s eligibility requirements and application form.", "2027-04-30"),
   universityAward("nus-wu-yu-lin-mph", "Wu Yu Lin Master of Public Health Scholarship", "National University of Singapore", "SG",
     "https://sph.nus.edu.sg/education/mph/scholarship-financial-aid/",
     "Wu Yu Lin Master of Public Health Scholarship", masters, "A named award for candidates entering the Master of Public Health at the Saw Swee Hock School of Public Health."),
