@@ -38,6 +38,8 @@ export function isMedicalText(...parts: Array<string | null | undefined>): boole
 /** Classifies a research position from its title. Returns null for roles we do not list. */
 export function classifyPositionTitle(title: string): PositionType | null {
   const value = title.toLowerCase().replace(/\bpost doctoral\b/g, "postdoctoral");
+  if (/^(?:senior )?(?:bioinformatic technician|ai scientist)$|\b(?:arts-onderzoeker|junior onderzoeker|researchanalist)\b|^researcher .*immunodiagnos/.test(value)) return "RESEARCH_ASSISTANTSHIP";
+  if (/^promovendus\b/.test(value)) return "PHD";
   if (/\b(?:phd administrator|postdoctoral affairs|postdoctoral services|forensic accounting|digital forensics|market research|sales representative)\b/.test(value)) return null;
   if (SPECIALTY_RULES.some(([, pattern]) => pattern.test(value)) &&
     /\b(?:scientists?|researchers?|professor|lecturer|research engineers?|biomedical engineers?|biochemists?|biotechnologists?|proteomics (?:lc-ms )?specialists?|forensic (?:pathologists?|toxicologists?))\b/.test(value)

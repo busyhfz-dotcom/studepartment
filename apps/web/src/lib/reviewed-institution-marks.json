@@ -393,5 +393,25 @@
     "name": "University of Colorado Anschutz Medical Campus",
     "src": "/images/institutions/reviewed/anschutz.webp",
     "source": "https://medschool.cuanschutz.edu/CU_favicon_96x96.png"
+  },
+  "universidadedesorocabauniso": {
+    "name": "Universidade de Sorocaba (Uniso)",
+    "src": "/images/institutions/reviewed/uniso.webp",
+    "source": "https://uniso.br/wp-content/uploads/2023/05/cropped-favicon-192x192.png"
+  },
+  "faculdadedeengenhariadealimentosuniversidadeestadualdecampinasfeaunicamp": {
+    "name": "Faculdade de Engenharia de Alimentos, Universidade Estadual de Campinas (FEA-Unicamp)",
+    "src": "/images/institutions/reviewed/unicamp.webp",
+    "source": "https://www.unicamp.br/wp-content/uploads/sites/33/2024/03/cropped-logo_unicamp_512-192x192.png"
+  },
+  "universitédetechnologiedecompiègne": {
+    "name": "Université de Technologie de Compiègne",
+    "src": "/images/institutions/reviewed/utc.webp",
+    "source": "https://www.utc.fr/wp-content/uploads/sites/28/2024/05/favicon.png"
+  },
+  "institutminestélécom": {
+    "name": "Institut Mines-Télécom",
+    "src": "/images/institutions/reviewed/imt.webp",
+    "source": "https://www.imt.fr/wp-content/uploads/2024/01/cropped-logo-imt-square-300x300.webp"
   }
 }
