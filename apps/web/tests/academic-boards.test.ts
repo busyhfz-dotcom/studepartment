@@ -2,6 +2,17 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { academicCards, academicBoardSources } from "../src/server/opportunities/sources/academic-boards";
 import { toGreenhouseRecord } from "../src/server/opportunities/sources/greenhouse";
+import { findInstitutionMark } from "../src/lib/institution-mark";
+test("the parent board excludes subsidiary reposts and ambiguous cities",()=>{
+  const board = { token:"flagshippioneeringinc", name:"Flagship Pioneering portfolio", website:"https://www.flagshippioneering.com", countryCode:"US", employerType:"COMPANY" as const, featuredOnly:true };
+  const job = {id:123,title:"Research Associate in Cell Biology",location:{name:"Cambridge, MA USA"},content:"Cancer research",absolute_url:"https://boards.greenhouse.io/flagshippioneeringinc/jobs/123"};
+  assert.equal(toGreenhouseRecord(job,board)?.countryCode,"US");
+  assert.equal(toGreenhouseRecord({...job,location:{name:"Cambridge"}},board),null);
+  for(const name of ["Serif Biomedicines","Terrana Biosciences","Generate Biomedicines"]) {
+    assert.equal(toGreenhouseRecord({...job,content:name+" seeks a cancer scientist"},board),null);
+  }
+  assert.ok(findInstitutionMark("Helmholtz Association of German Research Centres"));
+});
 
 test("one posting on phone and desktop is a single job, and an empty portal fails closed", () => {
   const title = "Doctoral Researcher in Cancer Genomics";

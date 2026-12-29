@@ -413,5 +413,10 @@
     "name": "Institut Mines-Télécom",
     "src": "/images/institutions/reviewed/imt.webp",
     "source": "https://www.imt.fr/wp-content/uploads/2024/01/cropped-logo-imt-square-300x300.webp"
+  },
+  "flagshippioneeringportfolio": {
+    "name": "Flagship Pioneering portfolio",
+    "src": "/images/institutions/reviewed/flagship.webp",
+    "source": "https://www.flagshippioneering.com/static/dist/img/favicon/apple-touch-icon.png"
   }
 }

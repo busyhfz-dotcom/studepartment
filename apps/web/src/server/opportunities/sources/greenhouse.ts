@@ -53,12 +53,23 @@ export const GREENHOUSE_BOARDS: Board[] = [
   { token: "terranabio", name: "Terrana Biosciences", website: "https://www.terranabio.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
   { token: "twistbioscience", name: "Twist Bioscience", website: "https://www.twistbioscience.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
   { token: "xairatherapeutics", name: "Xaira Therapeutics", website: "https://www.xaira.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "flagshippioneeringinc", name: "Flagship Pioneering portfolio", website: "https://www.flagshippioneering.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
 ];
 
 export function toGreenhouseRecord(job: GreenhouseJob, board: Board, now = new Date()): OpportunityIngestionRecord | null {
   const location = job.location?.name ?? null;
   if (/(?:talent community|general application|expression of interest|future opportunities|talent pool)/i.test(job.title)) return null;
   const place = location ?? "";
+  if (board.token === "flagshippioneeringinc") {
+    // This portfolio board also carries copies with different IDs. Prefer the
+    // dedicated employer boards, even if they temporarily return no results.
+    if (!/\bCambridge,\s*(?:MA|Massachusetts)\b/i.test(place) || !job.content) return null;
+    const text = htmlToText(job.content);
+    if (/\b(?:Serif Biomedicines|Terrana Biosciences|Tessera Therapeutics|Relay Therapeutics|Beam Therapeutics)\b/i.test(job.title + " " + text)) return null;
+    // Generate is also mentioned in company history on unrelated listings.
+    if (/\bGenerate Biomedicines\b/i.test(job.title + " " + text.slice(0,140))) return null;
+    if (!/^https:\/\/(?:job-)?boards\.greenhouse\.io\/flagshippioneeringinc\/jobs\/\d+(?:\?|$)/.test(job.absolute_url)) return null;
+  }
   const inferred = board.token === "isomorphiclabs" && /\bcambridge\b.*(?:MA\b|Massachusetts)/i.test(place) ? "US"
     : board.token === "isomorphiclabs" && /\blondon\b/i.test(place) ? "GB"
     : countryCodeFromText(location) ?? board.countryCode;
