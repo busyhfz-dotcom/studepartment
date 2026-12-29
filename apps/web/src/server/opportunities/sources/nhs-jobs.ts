@@ -8,11 +8,10 @@ import type { OpportunitySourceConnector } from "./types";
 // API") for re-display of its adverts. Its keyword search is broad, so each
 // result is still filtered by title to research posts.
 const SEARCH_URL = "https://www.jobs.nhs.uk/api/v1/search_xml";
-const QUERIES = ["clinical research fellow", "research fellow", "research assistant", "research associate", "phd", "postdoctoral", "doctoral",
-  "research nurse", "clinical research practitioner", "research coordinator", "clinical trials coordinator",
-  "clinical research associate", "research scientist", "research technician", "biostatistician",
-  "forensic medicine", "forensic pathology", "biotechnology", "biomedical engineering", "biochemistry"];
-const MAX_PAGES_PER_QUERY = 12;
+// NHSBSA Self-Serve v1.07 allows 100 adverts per page. Traverse the national
+// feed once instead of issuing overlapping, truncated keyword searches.
+const PAGE_SIZE = 100;
+const MAX_PAGES = 240; // same upper request budget as 20 searches x 12 pages
 
 type Vacancy = {
   id: string;
@@ -66,25 +65,41 @@ export const nhsJobsSource: OpportunitySourceConnector = {
   source: { type: "INSTITUTIONAL_CAREERS", name: "NHS Jobs", verified: true },
   kind: "positions",
   homepage: "https://www.jobs.nhs.uk",
-  description: "Clinical research fellowships, research assistant and associate posts, and PhD posts across NHS trusts in England and Wales.",
+  description: "Research vacancies selected from the full public NHS Jobs feed across participating employers in England and Wales.",
   completeSnapshot: false,
-  intervalMinutes: 60,
+  intervalMinutes: 180,
   isEnabled: () => true,
   async collect(context) {
-    const vacancies = new Map<string, Vacancy>();
-    for (const query of QUERIES) {
-      for (let page = 1; page <= MAX_PAGES_PER_QUERY; page += 1) {
-        const xml = await requestText(context.fetch, `${SEARCH_URL}?keyword=${encodeURIComponent(query)}&page=${page}`);
-        const { vacancies: pageItems, totalPages } = parseNhsJobs(xml);
-        for (const vacancy of pageItems) vacancies.set(vacancy.id, vacancy);
-        if (page < totalPages && (!pageItems.length || page === MAX_PAGES_PER_QUERY)) context.markPartial?.();
-        if (!pageItems.length || page >= totalPages) break;
+    const seen = new Set<string>();
+    const records: OpportunityIngestionRecord[] = [];
+    let pages = 0, expected = 0;
+    for (let page = 1; page <= MAX_PAGES; page++) {
+      const url = `${SEARCH_URL}?limit=${PAGE_SIZE}&sort=publicationDateDesc&page=${page}`;
+      const xml = await requestText(context.fetch, url);
+      if (!xml.includes("</nhsJobs>") || !/<totalPages>\d+<\/totalPages>/.test(xml)) {
+        throw new Error("Unrecognized NHS Jobs feed");
       }
+      const { vacancies, totalPages } = parseNhsJobs(xml);
+      const total = Number(xml.match(/<totalResults>(\d+)<\/totalResults>/)?.[1] ?? 0);
+      expected = Math.max(expected, total);
+      if (page === 1 && !vacancies.length) throw new Error("Empty NHS Jobs national feed");
+      const before = seen.size;
+      for (const vacancy of vacancies) {
+        if (!vacancy.id || seen.has(vacancy.id)) continue;
+        seen.add(vacancy.id);
+        const record = toNhsRecord(vacancy);
+        if (record) records.push(record);
+      }
+      pages++;
+      if (seen.size === before || (page < totalPages && vacancies.length < PAGE_SIZE)) {
+        context.markPartial?.();
+        if (seen.size === before) break;
+      }
+      if (page >= totalPages) break;
+      if (page === MAX_PAGES) context.markPartial?.();
     }
-    const records = [...vacancies.values()]
-      .map(toNhsRecord)
-      .filter((record): record is OpportunityIngestionRecord => Boolean(record));
-    context.log(`NHS Jobs: ${records.length} research posts of ${vacancies.size} matching adverts`);
+    if (expected > seen.size) context.markPartial?.();
+    context.log(`NHS Jobs: ${records.length} research posts from ${seen.size}/${expected} adverts across ${pages} pages`);
     return records;
   },
 };

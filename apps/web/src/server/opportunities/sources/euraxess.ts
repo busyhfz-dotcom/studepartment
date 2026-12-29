@@ -60,8 +60,33 @@ export const euraxessSource: OpportunitySourceConnector = {
   completeSnapshot: false,
   intervalMinutes: 60,
   isEnabled: () => true,
-  async collect({ fetch, now }) {
+  async collect({ fetch, now, markPartial, log }) {
     const page = await openPublisher(fetch, homepage);
-    return euraxessRecords(await page(homepage), now);
+    const first = await page(homepage);
+    const rows = new Map(euraxessRecords(first, now).map(row => [row.sourceRecordId, row]));
+    const links = Array.from(first.matchAll(/href=["']\?page=(\d+)["']/gi), match => Number(match[1]));
+    const last = Math.max(0, ...links);
+    if (!last) return [...rows.values()];
+    // Always check recent postings, then rotate through older pages. Stay on
+    // the same public search and respect the publisher's robots rules.
+    const batch = 6;
+    const start = 3 + (Math.floor(now.getTime() / 3600000) % Math.max(1, Math.ceil((last - 2) / batch))) * batch;
+    const pages = [1, 2, ...Array.from({ length: batch }, (_, i) => start + i)].filter(n => n <= last);
+    let read = 1;
+    for (const n of pages) {
+      try {
+        const html = await page(homepage + "?page=" + n);
+        const parsed = euraxessRecords(html, now);
+        for (const row of parsed) rows.set(row.sourceRecordId, row);
+        read++;
+      } catch {
+        // Never bypass denied access or discard the first page on an error.
+        log(`EURAXESS: stopped at unavailable or unrecognized page ${n}`);
+        break;
+      }
+    }
+    if (read < last + 1) markPartial?.();
+    log(`EURAXESS: read ${read}/${last + 1} pages this run, ${rows.size} eligible adverts`);
+    return [...rows.values()];
   },
 };
