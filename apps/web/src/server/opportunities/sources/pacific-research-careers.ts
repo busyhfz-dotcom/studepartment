@@ -81,6 +81,45 @@ export function academiaSinicaRecords(html: string, now: Date): OpportunityInges
   });
 }
 
+const sinica = "https://www.sinica.edu.tw";
+const centralBoard = sinica + "/en/recruitment/53";
+const sinicaUnits = /^(?:Institute of (?:Biomedical Sciences|Biological Chemistry|Cellular and Organismic Biology)|Genomics Research Center|Biomedical Translation Research Center)$/i;
+
+export function centralSinicaRecords(html:string, now:Date): OpportunityIngestionRecord[] {
+  const cards = html.split(/<div class="recruiting">/i).slice(1);
+  if (!cards.length) throw new Error("Missing central recruitment cards");
+  const today = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Taipei"}).format(now);
+  return cards.flatMap(card=>{
+    const job=card.match(/href=['"](\/en\/recruitment_content\/53\/(\d+))['"][^>]*>([\s\S]*?)<\/a>/i);
+    const unit=htmlToText(card.match(/<div class="h4">([^<]+)/i)?.[1]).replace(/^.*?-/,"").trim()
+      .replace(/^Divisional Research Center-/,"");
+    const deadline=card.match(/Apply by[：:]\s*(20\d\d-\d\d-\d\d)/i)?.[1];
+    if (!job || !deadline || deadline<today) return [];
+    let title=htmlToText(job[3]);
+    // The molecular biology institute already has a separate feed with different IDs.
+    if (!sinicaUnits.test(unit) && !(unit==="Institute of Physics" && /bioengineering|biophysics/i.test(title))) return [];
+    if (/研究助理/.test(title) && !/research assistant/i.test(title)) {
+      title = /博士後/.test(title) ? "Research Assistant and Postdoctoral Researcher" :
+        /人體生物資料庫/.test(title) ? "Research Assistant, Taiwan Biobank" : "Research Assistant";
+    }
+    if (!/research assistant|research technician|bioinformatician|post[- ]?doc|research associate|research fellow|research scientist|group leader/i.test(title)) return [];
+    const description=htmlToText(card.match(/<div class="h5">([\s\S]*?)<\/div>/)?.[1]);
+    const subjects=[unit,description.slice(0,600)];
+    if (/病理/.test(description)) subjects.push("Pathology");
+    if (/癌症/.test(description)) subjects.push("Cancer research");
+    if (/傳染病/.test(description)) subjects.push("Infectious diseases");
+    if (unit==="Institute of Biological Chemistry") subjects.push("Biochemistry");
+    if (unit==="Institute of Cellular and Organismic Biology") subjects.push("Cell biology");
+    const sourceUrl=sinica+job[1];
+    const record=toPositionRecord({
+      sourceRecordId:job[2], sourceUrl, applicationUrl:sourceUrl, deadline, countryCode:"TW",
+      title:title+" — "+unit, subjects, biomedicalPublisher:true,
+      organization:{ name:"Academia Sinica, "+unit, type:"RESEARCH_INSTITUTE", countryCode:"TW", website:sinica },
+    });
+    return record ? [{...record,deadlineTimezone:"Asia/Taipei"}] : [];
+  });
+}
+
 export const pacificResearchCareerSources: OpportunitySourceConnector[] = [
   {
     id: "riken-medical-research",
@@ -113,6 +152,40 @@ export const pacificResearchCareerSources: OpportunitySourceConnector[] = [
     async collect({ fetch, now }) {
       const read = await openPublisher(fetch, imb);
       return academiaSinicaRecords(await read(imb), now);
+    },
+  },
+  {
+    id:"academia-sinica-central",
+    source:{type:"INSTITUTIONAL_CAREERS", name:"Academia Sinica central biomedical recruitment",verified:true},
+    kind:"positions", homepage:centralBoard,
+    description:"Biomedical sciences, genomics, biophysics and biological chemistry jobs from the central Taiwan board.",
+    completeSnapshot:false, intervalMinutes:480, isEnabled:()=>true,
+    async collect({fetch,now,markPartial}) {
+      const read=await openPublisher(async (url,init)=>{
+        if (url!==sinica+"/robots.txt") return fetch(url,init);
+        const response=await fetch(url,{...init,redirect:"manual"});
+        // The publisher redirects a missing robots file to its local 404 page.
+        // Follow only that exact destination. openPublisher verifies its HTTP status.
+        if(response.status===302 && new URL(response.headers.get("location")||"/",sinica).href===sinica+"/errors/404"){
+          const missing=await fetch(sinica+"/errors/404",init);
+          if(missing.status!==404) throw new Error("Unexpected robots response");
+          return missing;
+        }
+        return response;
+      },centralBoard);
+      const rows = new Map<string,OpportunityIngestionRecord>();
+      for (let page=1; page<=6; page++) {
+        try {
+          const html=await read(page===1?centralBoard:centralBoard+"?pagenumber="+page+"&Datas_Query.orderType=1&Datas_Query.orderKey=desc&pagesize=12");
+          for(const row of centralSinicaRecords(html,now)) rows.set(row.sourceRecordId,row);
+          if(!html.includes("/en/recruitment/53?pagenumber="+(page+1)+"&")) break;
+          if(page===6) markPartial?.();
+        } catch(error) {
+          if(page===1) throw error;
+          markPartial?.();
+        }
+      }
+      return [...rows.values()];
     },
   },
 ];

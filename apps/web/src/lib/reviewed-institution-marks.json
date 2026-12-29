@@ -418,5 +418,35 @@
     "name": "Flagship Pioneering portfolio",
     "src": "/images/institutions/reviewed/flagship.webp",
     "source": "https://www.flagshippioneering.com/static/dist/img/favicon/apple-touch-icon.png"
+  },
+  "academiasinicabiomedicaltranslationresearchcenter": {
+    "name": "Academia Sinica, Biomedical Translation Research Center",
+    "src": "/images/institutions/reviewed/sinica.webp",
+    "source": "https://www.sinica.edu.tw/apple-touch-icon.png"
+  },
+  "academiasinicainstituteofcellularandorganismicbiology": {
+    "name": "Academia Sinica, Institute of Cellular and Organismic Biology",
+    "src": "/images/institutions/reviewed/sinica.webp",
+    "source": "https://www.sinica.edu.tw/apple-touch-icon.png"
+  },
+  "academiasinicainstituteofphysics": {
+    "name": "Academia Sinica, Institute of Physics",
+    "src": "/images/institutions/reviewed/sinica.webp",
+    "source": "https://www.sinica.edu.tw/apple-touch-icon.png"
+  },
+  "academiasinicainstituteofbiologicalchemistry": {
+    "name": "Academia Sinica, Institute of Biological Chemistry",
+    "src": "/images/institutions/reviewed/sinica.webp",
+    "source": "https://www.sinica.edu.tw/apple-touch-icon.png"
+  },
+  "academiasinicainstituteofbiomedicalsciences": {
+    "name": "Academia Sinica, Institute of Biomedical Sciences",
+    "src": "/images/institutions/reviewed/sinica.webp",
+    "source": "https://www.sinica.edu.tw/apple-touch-icon.png"
+  },
+  "academiasinicagenomicsresearchcenter": {
+    "name": "Academia Sinica, Genomics Research Center",
+    "src": "/images/institutions/reviewed/sinica.webp",
+    "source": "https://www.sinica.edu.tw/apple-touch-icon.png"
   }
 }
