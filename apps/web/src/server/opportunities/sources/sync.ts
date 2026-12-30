@@ -5,6 +5,7 @@ import { opportunityScanIncludes } from "@/lib/opportunity-filters";
 import { ingestOpportunityBatch, type OpportunityIngestionRecord } from "../ingestion";
 import { activeOpportunityWhere } from "../countries";
 import { opportunitySources } from "./registry";
+import { invalidatePublicOpportunityCaches } from "../public-cache";
 import type { FetchLike, OpportunitySourceConnector } from "./types";
 
 const MAX_RECORDS_PER_SOURCE = 3000;
@@ -152,6 +153,7 @@ export async function runSource(
       partial || records.length !== allowed.length);
     if (suspect) log(connector.id + ": incomplete inventory, retaining previous records");
     const result = await ingestOpportunityBatch({ source: connector.source, completeSnapshot, staleBefore, records });
+    if (result.created || result.updated || result.markedStale) invalidatePublicOpportunityCaches();
     log(`${connector.source.name}: ${result.created} new, ${result.updated} updated, ${result.unchanged} unchanged, ${result.duplicatesSkipped} duplicates skipped, ${result.markedStale} no longer listed`);
     if (result.missingInstitutionMarks.length) {
       log(`${connector.source.name}: review logos for ${JSON.stringify(result.missingInstitutionMarks)}`);

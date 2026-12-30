@@ -57,6 +57,20 @@ export function stripReference(title: string): string {
   return title.replace(/\s*\((?=[A-Z0-9-]*\d)[A-Z]{2,6}[\dA-Z-]{3,}\)\s*$/, "").trim();
 }
 
+// Nottingham alternates between /rss/ and //rss/ for the same vacancy.
+// Retain the single-slash URL as the stable key, including the reference.
+function nottinghamVacancy(link: string) {
+  try {
+    const url = new URL(link);
+    const ref = url.searchParams.get("ref");
+    if (url.origin === "https://jobs.nottingham.ac.uk" && /^\/+rss\/click\.aspx$/i.test(url.pathname)
+      && ref && /^[a-z0-9_-]+$/i.test(ref) && url.searchParams.getAll("ref").length === 1) {
+      return url.origin + "/rss/click.aspx?ref=" + ref;
+    }
+  } catch { /* Leave validation of unrelated links to the normal importer. */ }
+  return null;
+}
+
 export function toInstitutionFeedRecord(item: FeedItem, feed: InstitutionFeed, now: Date): OpportunityIngestionRecord | null {
   const text = htmlToText(item.description || item.content);
   // Vacancy references from medical schools start with MED at the UK
@@ -68,10 +82,11 @@ export function toInstitutionFeedRecord(item: FeedItem, feed: InstitutionFeed, n
   if (feed.focused && /\b(?:delivery manager|marine ecosystem|quantum-inspired computing|teaching technician)\b/i.test(item.title)) return null;
   if (feed.focused && !fromMedicalSchool && !swedishHealth && !isMedicalText(item.title, item.categories?.join(" "), text.slice(0, 220))) return null;
   const localDeadline = text.match(/Sista ansökningsdag\s*:?\s*(20\d{2}-\d{2}-\d{2})/iu)?.[1];
+  const canonical = feed.id === "nottingham" ? nottinghamVacancy(item.link) : null;
   const record = toPositionRecord({
-    sourceRecordId: item.guid || item.link,
-    sourceUrl: item.link,
-    applicationUrl: item.link,
+    sourceRecordId: canonical ?? (item.guid || item.link),
+    sourceUrl: canonical ?? item.link,
+    applicationUrl: canonical ?? item.link,
     title: stripReference(item.title),
     descriptionHtml: item.description || item.content,
     organization: { name: feed.name, type: feed.type, countryCode: feed.countryCode, website: feed.website },
