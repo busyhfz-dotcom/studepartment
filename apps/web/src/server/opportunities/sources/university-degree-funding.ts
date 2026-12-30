@@ -16,6 +16,18 @@ function universityAward(
 }
 
 export const UNIVERSITY_AWARDS: Programme[] = [
+  universityAward("michigan-md-grants", "UMMS MD Need-Based Grants", "University of Michigan Medical School", "US",
+    "https://medschool.umich.edu/programs-admissions/md-program/tuition-financial-aid/how-apply/md-program-scholarships-grants", "need-based grant funds", medicine,
+    "Eligibility is assessed on the FAFSA and the medical school financial aid application. Check the current aid calendar."),
+  universityAward("toronto-temerty-md", "Temerty Faculty of Medicine MD Merit Scholarships", "University of Toronto", "CA",
+    "https://applymd.utoronto.ca/scholarships", "merit-based scholarships", medicine,
+    "Scholarships for MD students in good standing. Individual awards consider academic progress, service or financial need. Check the current award cycle."),
+  universityAward("mdphd-tamu", "Texas A&M MD-PhD Scholarship and Graduate Assistantship", "Texas A&M University", "US",
+    "https://medicine.tamu.edu/degrees/md-phd.html", "a yearly stipend", doctorate,
+    "Combined MD-PhD training includes tuition and fees plus a stipend. The annual application schedule runs from June to November. Verify the next intake before applying."),
+  universityAward("mdphd-icahn", "Icahn MD-PhD Medical Scientist Training Program Fellowship", "Icahn School of Medicine at Mount Sinai", "US",
+    "https://icahn.mssm.edu/education/admissions/md-phd/faq", "a fellowship package", doctorate,
+    "Students admitted to the MD-PhD programme receive a fellowship package. Check current admissions dates and funding terms."),
   universityAward("mcgill-md-bursaries", "Faculty of Medicine Need-Based Bursaries (MDCM)", "McGill University", "CA",
     "https://www.mcgill.ca/medadmissions/prospective/financial-aid", "bursaries are awarded on the basis of financial need", medicine,
     "Bursaries for medical students with financial need. Newly admitted students should check the entrance and in-course aid routes with McGill Student Aid."),

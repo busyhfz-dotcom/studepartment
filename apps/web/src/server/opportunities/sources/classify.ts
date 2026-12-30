@@ -41,6 +41,8 @@ export function classifyPositionTitle(title: string): PositionType | null {
   if (/^(?:senior )?(?:bioinformatic technician|ai scientist)$|\b(?:arts-onderzoeker|junior onderzoeker|researchanalist)\b|^researcher .*immunodiagnos/.test(value)) return "RESEARCH_ASSISTANTSHIP";
   if (/^promovendus\b/.test(value)) return "PHD";
   if (/\b(?:phd administrator|postdoctoral affairs|postdoctoral services|forensic accounting|digital forensics|market research|sales representative)\b/.test(value)) return null;
+  if (/^(?:(?:principal|senior|sr\.?|associate|computational|biological|data|staff) )*scientist\b/.test(value)
+    && /\b(?:biological scientist|medical imaging|immunoassays?|protein sciences?|aav vector|car[- ]t|genome sciences?|pharmacology|assay development|cdna display|rna process sciences?)\b/.test(value)) return "RESEARCH_ASSISTANTSHIP";
   if (SPECIALTY_RULES.some(([, pattern]) => pattern.test(value)) &&
     /\b(?:scientists?|researchers?|professor|lecturer|research engineers?|biomedical engineers?|biochemists?|biotechnologists?|proteomics (?:lc-ms )?specialists?|forensic (?:pathologists?|toxicologists?))\b/.test(value)
     && !/\b(?:manager|director|sales|commercial|post-?doc\w*|ph\.?d|doctoral|fellow\w*)\b/.test(value)) return "RESEARCH_ASSISTANTSHIP";

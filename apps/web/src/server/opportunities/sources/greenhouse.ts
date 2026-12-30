@@ -24,6 +24,25 @@ type Board = { token: string; name: string; website: string; countryCode: string
  * Greenhouse's public Job Board API (designed for third-party display).
  */
 export const GREENHOUSE_BOARDS: Board[] = [
+  { token: "alnylampharmaceuticals", name: "Alnylam Pharmaceuticals", website: "https://www.alnylam.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "axle", name: "Axle", website: "https://www.axleinfo.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "careaccess", name: "Care Access", website: "https://careaccess.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "dendreon", name: "Dendreon Pharmaceuticals", website: "https://www.dendreon.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "dispatchbio", name: "Dispatch Bio", website: "https://www.dispatchbio.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "expedition", name: "Expedition Medicines", website: "https://www.expeditionmedicines.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "headlandsresearch", name: "Headlands Research", website: "https://headlandsresearch.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "integralmolecular", name: "Integral Molecular", website: "https://www.integralmolecular.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "kyowakirinusa90", name: "Kyowa Kirin North America", website: "https://www.kyowakirin.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "legendcareers", name: "Legend Biotech US", website: "https://legendbiotech.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "manifoldbio", name: "Manifold Bio", website: "https://www.manifold.bio", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "noctrixhealth", name: "Noctrix Health", website: "https://noctrixhealth.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "noetik", name: "Noetik", website: "https://www.noetik.ai", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "nurix", name: "Nurix Therapeutics", website: "https://www.nurixtx.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "polyphron", name: "Polyphron, Inc", website: "https://polyphron.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "sendabiosciences", name: "Sail Biomedicines", website: "https://www.sail.bio", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "septerna", name: "Septerna", website: "https://www.septerna.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "stylusmedicine", name: "Stylus Medicine", website: "https://www.stylusmedicine.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
+  { token: "strandtherapeutics", name: "Strand Therapeutics", website: "https://www.strandtx.com", countryCode: "US", employerType: "COMPANY", featuredOnly: true },
   { token: "arcinstitute", name: "Arc Institute", website: "https://arcinstitute.org", countryCode: "US" },
   { token: "biohub", name: "Chan Zuckerberg Biohub", website: "https://www.czbiohub.org", countryCode: "US" },
   { token: "altoslabs", name: "Altos Labs", website: "https://www.altoslabs.com", countryCode: "US" },
@@ -58,6 +77,7 @@ export const GREENHOUSE_BOARDS: Board[] = [
 
 export function toGreenhouseRecord(job: GreenhouseJob, board: Board, now = new Date()): OpportunityIngestionRecord | null {
   const location = job.location?.name ?? null;
+  if (/\bclinical trials? (?:budget|disclosure)\b/i.test(job.title)) return null;
   if (/(?:talent community|general application|expression of interest|future opportunities|talent pool)/i.test(job.title)) return null;
   const place = location ?? "";
   if (board.token === "flagshippioneeringinc") {
@@ -65,12 +85,15 @@ export function toGreenhouseRecord(job: GreenhouseJob, board: Board, now = new D
     // dedicated employer boards, even if they temporarily return no results.
     if (!/\bCambridge,\s*(?:MA|Massachusetts)\b/i.test(place) || !job.content) return null;
     const text = htmlToText(job.content);
-    if (/\b(?:Serif Biomedicines|Terrana Biosciences|Tessera Therapeutics|Relay Therapeutics|Beam Therapeutics)\b/i.test(job.title + " " + text)) return null;
+    if (/\b(?:Serif Biomedicines|Terrana Biosciences|Tessera Therapeutics|Relay Therapeutics|Beam Therapeutics|Expedition Medicines|Sail Biomedicines)\b/i.test(job.title + " " + text)) return null;
     // Generate is also mentioned in company history on unrelated listings.
     if (/\bGenerate Biomedicines\b/i.test(job.title + " " + text.slice(0,140))) return null;
     if (!/^https:\/\/(?:job-)?boards\.greenhouse\.io\/flagshippioneeringinc\/jobs\/\d+(?:\?|$)/.test(job.absolute_url)) return null;
   }
-  const inferred = board.token === "isomorphiclabs" && /\bcambridge\b.*(?:MA\b|Massachusetts)/i.test(place) ? "US"
+  if (board.token === "headlandsresearch" && /opportunities.*multiple locations/i.test(job.title)) return null;
+  const inferred = /\bBritish Columbia\b/i.test(place) && !place.includes(";") ? "CA"
+    : /\bMaidenhead\b/i.test(place) ? "GB"
+    : board.token === "isomorphiclabs" && /\bcambridge\b.*(?:MA\b|Massachusetts)/i.test(place) ? "US"
     : board.token === "isomorphiclabs" && /\blondon\b/i.test(place) ? "GB"
     : countryCodeFromText(location) ?? board.countryCode;
   if (board.featuredOnly && !featuredCountries.some(code => code === inferred)) return null;

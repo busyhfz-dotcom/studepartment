@@ -14,6 +14,7 @@ import { euraxessSource } from "./euraxess";
 import { fapespFellowshipsSource } from "./fapesp-fellowships";
 import { grantsGovSource } from "./grants-gov";
 import { greenhouseSources } from "./greenhouse";
+import { internationalRoundSources } from "./international-rounds";
 import { hkuResearchCareersSource } from "./hong-kong-research-careers";
 import { hospitalResearchSources } from "./hospital-research-careers";
 import { ibsGenomicIntegritySource } from "./ibs-genomic-integrity";
@@ -114,5 +115,6 @@ export const opportunitySources: OpportunitySourceConnector[] = [
   ...institutionFeedSources,
   usaJobsSource,
   ...californiaResearchCareerSources,
+  ...internationalRoundSources,
   ...greenhouseSources,
 ];

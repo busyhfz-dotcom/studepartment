@@ -448,5 +448,130 @@
     "name": "Academia Sinica, Genomics Research Center",
     "src": "/images/institutions/reviewed/sinica.webp",
     "source": "https://www.sinica.edu.tw/apple-touch-icon.png"
+  },
+  "aalborguniversity": {
+    "name": "Aalborg University",
+    "src": "/images/institutions/reviewed/3ee1931596fe6a8f1bf72ac7.webp",
+    "source": "https://www.vacancies.aau.dk/apple-touch-icon.png"
+  },
+  "aarhusuniversity": {
+    "name": "Aarhus University",
+    "src": "/images/institutions/reviewed/332aacad790968fc627b8053.webp",
+    "source": "https://cdn.au.dk/favicon.ico"
+  },
+  "actionmedicalresearch": {
+    "name": "Action Medical Research",
+    "src": "/images/institutions/reviewed/2292dcf32f5aacd93bca9922.webp",
+    "source": "https://action.org.uk/sites/default/files/favicon.ico"
+  },
+  "alnylampharmaceuticals": {
+    "name": "Alnylam Pharmaceuticals",
+    "src": "/images/institutions/reviewed/ed556f22227d1645ae7f18aa.webp",
+    "source": "https://www.alnylam.com/sites/default/files/favicon_0.png"
+  },
+  "axle": {
+    "name": "Axle",
+    "src": "/images/institutions/reviewed/260443adbb238e3a158a0af2.webp",
+    "source": "https://axleinfo.com/wp-content/uploads/2024/03/LksIetak.jpeg"
+  },
+  "dispatchbio": {
+    "name": "Dispatch Bio",
+    "src": "/images/institutions/reviewed/00916b02a7090e57ea3f0c60.webp",
+    "source": "https://dispatchbio.com/images/favicon.ico"
+  },
+  "expeditionmedicines": {
+    "name": "Expedition Medicines",
+    "src": "/images/institutions/reviewed/28067ee00357b5c7add237d2.webp",
+    "source": "https://expeditionmedicines.com/dist/apple-touch-icon.png"
+  },
+  "fondazioneregionaleperlaricercabiomedica": {
+    "name": "Fondazione Regionale per la Ricerca Biomedica",
+    "src": "/images/institutions/reviewed/46472452fed68a7f3b7b310a.webp",
+    "source": "https://frrb.it/wp-content/uploads/2025/06/cropped-favicon-192x192.png"
+  },
+  "forte": {
+    "name": "Forte",
+    "src": "/images/institutions/reviewed/f6fc6cdfe4154cc8e0944390.webp",
+    "source": "https://forte.se/images/18.25f60abc193953f3ddc4f15/1734440357017/forte-logo-45x45.jpg"
+  },
+  "headlandsresearch": {
+    "name": "Headlands Research",
+    "src": "/images/institutions/reviewed/f9dfcaaa738714d514fddb5c.webp",
+    "source": "https://headlandsresearch.com/wp-content/uploads/favicon-1-150x150.png"
+  },
+  "integralmolecular": {
+    "name": "Integral Molecular",
+    "src": "/images/institutions/reviewed/3bd23cf07560154c889e7654.webp",
+    "source": "https://www.integralmolecular.com/wp-content/uploads/2023/03/cropped-Integral_Logo_no_background-32x32.png"
+  },
+  "japanagencyformedicalresearchanddevelopment": {
+    "name": "Japan Agency for Medical Research and Development",
+    "src": "/images/institutions/reviewed/835c530a7701b56addcf6798.webp",
+    "source": "https://www.amed.go.jp/favicon.ico"
+  },
+  "kyowakirinnorthamerica": {
+    "name": "Kyowa Kirin North America",
+    "src": "/images/institutions/reviewed/cb138c817bc05cd8c5e84b80.webp",
+    "source": "https://www.kyowakirin.com/share/images/apple_touch_icon.png"
+  },
+  "legendbiotechus": {
+    "name": "Legend Biotech US",
+    "src": "/images/institutions/reviewed/52fb59f197b5759417466e73.webp",
+    "source": "https://legendbiotech.com/wp-content/uploads/2024/04/cropped-legend_favicon1-192x192.png"
+  },
+  "minervafoundation": {
+    "name": "Minerva Foundation",
+    "src": "/images/institutions/reviewed/f8b6f80d478b6d0dba15538a.webp",
+    "source": "https://minervastiftelsen.fi/wp-content/uploads/2026/06/favicon_minervastiftelsen-150x150.png"
+  },
+  "noctrixhealth": {
+    "name": "Noctrix Health",
+    "src": "/images/institutions/reviewed/79b9567c39bf992703426eaa.webp",
+    "source": "https://noctrixhealth.com/wp-content/uploads/2021/05/cropped-SiteIcon-192x192.jpg"
+  },
+  "sailbiomedicines": {
+    "name": "Sail Biomedicines",
+    "src": "/images/institutions/reviewed/be9ca988496ae6e73b68b12a.webp",
+    "source": "https://www.sail.bio/wp-content/uploads/2025/01/cropped-favicon-192x192.png"
+  },
+  "septerna": {
+    "name": "Septerna",
+    "src": "/images/institutions/reviewed/5c4b219dcdd72d6676b13929.webp",
+    "source": "https://www.septerna.com/wp-content/uploads/cropped-septerna-favicon-1-192x192.png"
+  },
+  "stylusmedicine": {
+    "name": "Stylus Medicine",
+    "src": "/images/institutions/reviewed/3116ee6a04050418472e9338.webp",
+    "source": "https://framerusercontent.com/images/b1VP9TDqVKrNSu00quMbf5FVMc.png"
+  },
+  "taipeimedicaluniversity": {
+    "name": "Taipei Medical University",
+    "src": "/images/institutions/reviewed/f5a3617feec55fcb78baf8de.webp",
+    "source": "https://cphn.tmu.edu.tw/wp-content/uploads/2025/03/cphn-favicon.png"
+  },
+  "texasamuniversity": {
+    "name": "Texas A&M University",
+    "src": "/images/institutions/reviewed/f168c8fbddfb136c6d091456.webp",
+    "source": "https://medicine.tamu.edu/favicon.ico"
+  },
+  "thehongkongpolytechnicuniversity": {
+    "name": "The Hong Kong Polytechnic University",
+    "src": "/images/institutions/reviewed/a392b174f36228f41a8f8ab8.webp",
+    "source": "https://www.polyu.edu.hk/_img/favicon.ico"
+  },
+  "universityofmichiganmedicalschool": {
+    "name": "University of Michigan Medical School",
+    "src": "/images/institutions/reviewed/827639fc323b9a4beea6c539.webp",
+    "source": "https://www.lib.umich.edu/_astro/icon.xttWnIwQ.png"
+  },
+  "vrijeuniversiteitamsterdam": {
+    "name": "Vrije Universiteit Amsterdam",
+    "src": "/images/institutions/reviewed/9dfa3aa5025d8a08b865d276.webp",
+    "source": "https://vu.nl/favicon.ico"
+  },
+  "zonmw": {
+    "name": "ZonMw",
+    "src": "/images/institutions/reviewed/b55f7e604f408a222a87d330.webp",
+    "source": "https://www.zonmw.nl/themes/custom/zonmw/assets/images/apple-touch-icon.png"
   }
 }
