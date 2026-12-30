@@ -4,6 +4,7 @@ import type { OpportunitySourceConnector } from "./types";
 
 type Notice = Pick<OpportunityIngestionRecord, "sourceRecordId" | "sourceUrl" | "type" | "title"> & {
   provider: string;
+  providerType?: OpportunityIngestionRecord["organization"]["type"];
   countryCode: string;
   deadline: string;
   description: string;
@@ -431,6 +432,154 @@ const notices: readonly Notice[] = [
     "deadline": "2027-01-31",
     "description": "Medical sciences funding for international applicants with a master's degree or equivalent, generally under 40. Check Type B graduate programme requirements and language criteria.",
     "opens": "2026-11-30"
+  },
+  {
+    "sourceRecordId": "nihr-2026-529",
+    "sourceUrl": "https://www.dementiaresearcher.nihr.ac.uk/funding/nihr-health-and-social-care-delivery-research-hsdr-researcher-led-2027/",
+    "title": "Health and Social Care Delivery Research – researcher-led call 2026/529",
+    "type": "GRANT",
+    "provider": "National Institute for Health and Care Research",
+    "countryCode": "GB",
+    "deadline": "2027-01-20T13:00:00Z",
+    "description": "Submit an outline for a defined project on the delivery of health or social care. The call excludes ongoing work and broad programmes. Full applications are by invitation.",
+    "opens": "2026-10-13",
+    "website": "https://www.nihr.ac.uk"
+  },
+  {
+    "sourceRecordId": "nihr-2026-544",
+    "sourceUrl": "https://www.dementiaresearcher.nihr.ac.uk/funding/nihr-phr-rural-disadvantaged-communities/",
+    "title": "Public Health Research – disadvantaged rural communities, 2026/544",
+    "type": "GRANT",
+    "provider": "National Institute for Health and Care Research",
+    "countryCode": "GB",
+    "deadline": "2027-04-20T13:00:00+01:00",
+    "description": "Outline proposals on interventions to improve public health in disadvantaged rural communities. Only shortlisted teams proceed to the full application stage.",
+    "opens": "2026-11-17",
+    "website": "https://www.nihr.ac.uk"
+  },
+  {
+    "sourceRecordId": "pepr-cellid-2027",
+    "sourceUrl": "https://www.pepr-cell-id.fr/fr/appel-a-doctorants-2027/",
+    "title": "Cell-ID International MD-PhD and PhD Call – cell identity and cancer prevention",
+    "type": "PHD_SCHOLARSHIP",
+    "provider": "PEPR Cell-ID",
+    "countryCode": "FR",
+    "deadline": "2027-02-10T18:00:00+01:00",
+    "description": "Apply in English to up to three paired laboratories. Candidates must hold, or expect to complete, a relevant master's degree or equivalent. Check the programme's doctoral employment terms.",
+    "providerType": "RESEARCH_INSTITUTE"
+  },
+  {
+    "sourceRecordId": "fnrs-sd-2027",
+    "sourceUrl": "https://www.frs-fnrs.be/en/fundings/clinical-master-specialist-applicant-phd-2027-sd-specialiste-doctorante",
+    "title": "Clinical Master Specialist Applicant – part-time PhD fellowship (SD)",
+    "type": "PHD_SCHOLARSHIP",
+    "provider": "F.R.S.-FNRS",
+    "countryCode": "BE",
+    "deadline": "2027-02-16T14:00:00+01:00",
+    "description": "For medical specialists pursuing a doctorate alongside part-time hospital practice. Check Belgian specialist recognition requirements and arrange supervision at an eligible French Community university.",
+    "opens": "2026-12-08",
+    "providerType": "FOUNDATION"
+  },
+  {
+    "sourceRecordId": "utoronto-malkin-2027",
+    "sourceUrl": "https://ims.utoronto.ca/sites/default/files/inline-files/2027-28%20Dr%20Dina%20Gordon%20Malkin%20QEII-GSST%20Award%20Announcement_1.pdf",
+    "title": "Dr. Dina Gordon Malkin QEII-GSST Award – MSc or PhD in haematology and oncology",
+    "type": "MASTERS_SCHOLARSHIP",
+    "provider": "University of Toronto",
+    "countryCode": "CA",
+    "deadline": "2027-02-12T23:59:00-05:00",
+    "description": "One shared award for full-time thesis students researching both blood disorders and cancer with a Temerty Faculty of Medicine supervisor. Canadian citizens, permanent residents and protected persons may apply. Clinician and surgical scientist trainees are excluded. CAD 5,000 per term for two or three terms.",
+    "awardMin": 10000,
+    "awardMax": 15000,
+    "awardCurrency": "CAD"
+  },
+  {
+    "sourceRecordId": "taiwanicdf-nycu-msc-2027",
+    "sourceUrl": "https://ws.moe.edu.tw/Download.ashx?icon=..pdf&n=UHJvZ3JhbXMgQXZhaWxhYmxlIGZvciBBcHBsaWNhdGlvbiBpbiAyMDI3LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDQvcmVsZmlsZS85MTI1LzEwODE1MS8zMDBhNzM2MS0yNWQ0LTQ3YjEtOTQ4NS04ZDBkZGYyNmU4YjEucGRm",
+    "title": "TaiwanICDF Scholarship – International Health MSc",
+    "type": "MASTERS_SCHOLARSHIP",
+    "provider": "National Yang Ming Chiao Tung University",
+    "countryCode": "TW",
+    "deadline": "2027-03-15",
+    "description": "The 2027 programme directory lists a 15 March university deadline in Taiwan. Check TaiwanICDF nationality requirements and complete the university and scholarship applications for International Health MSc.",
+    "website": "https://www.nycu.edu.tw"
+  },
+  {
+    "sourceRecordId": "taiwanicdf-nycu-phd-2027",
+    "sourceUrl": "https://ws.moe.edu.tw/Download.ashx?icon=..pdf&n=UHJvZ3JhbXMgQXZhaWxhYmxlIGZvciBBcHBsaWNhdGlvbiBpbiAyMDI3LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDQvcmVsZmlsZS85MTI1LzEwODE1MS8zMDBhNzM2MS0yNWQ0LTQ3YjEtOTQ4NS04ZDBkZGYyNmU4YjEucGRm",
+    "title": "TaiwanICDF Scholarship – International Health PhD",
+    "type": "PHD_SCHOLARSHIP",
+    "provider": "National Yang Ming Chiao Tung University",
+    "countryCode": "TW",
+    "deadline": "2027-03-15",
+    "description": "The 2027 programme directory lists a 15 March university deadline in Taiwan. Check TaiwanICDF nationality requirements and complete the university and scholarship applications for International Health PhD.",
+    "website": "https://www.nycu.edu.tw"
+  },
+  {
+    "sourceRecordId": "taiwanicdf-tmu-hca-2027",
+    "sourceUrl": "https://ws.moe.edu.tw/Download.ashx?icon=..pdf&n=UHJvZ3JhbXMgQXZhaWxhYmxlIGZvciBBcHBsaWNhdGlvbiBpbiAyMDI3LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDQvcmVsZmlsZS85MTI1LzEwODE1MS8zMDBhNzM2MS0yNWQ0LTQ3YjEtOTQ4NS04ZDBkZGYyNmU4YjEucGRm",
+    "title": "TaiwanICDF Scholarship – International Master's in Health Care Administration",
+    "type": "MASTERS_SCHOLARSHIP",
+    "provider": "Taipei Medical University",
+    "countryCode": "TW",
+    "deadline": "2027-03-15",
+    "description": "The 2027 programme directory lists a 15 March university deadline in Taiwan. Check TaiwanICDF nationality requirements and complete the university and scholarship applications for International Master's in Health Care Administration.",
+    "website": "https://www.tmu.edu.tw"
+  },
+  {
+    "sourceRecordId": "taiwanicdf-tmu-pharmacy-2027",
+    "sourceUrl": "https://ws.moe.edu.tw/Download.ashx?icon=..pdf&n=UHJvZ3JhbXMgQXZhaWxhYmxlIGZvciBBcHBsaWNhdGlvbiBpbiAyMDI3LnBkZg%3D%3D&u=LzAwMS9VcGxvYWQvNDQvcmVsZmlsZS85MTI1LzEwODE1MS8zMDBhNzM2MS0yNWQ0LTQ3YjEtOTQ4NS04ZDBkZGYyNmU4YjEucGRm",
+    "title": "TaiwanICDF Scholarship – Master's in Pharmacy",
+    "type": "MASTERS_SCHOLARSHIP",
+    "provider": "Taipei Medical University",
+    "countryCode": "TW",
+    "deadline": "2027-03-15",
+    "description": "The 2027 programme directory lists a 15 March university deadline in Taiwan. Check TaiwanICDF nationality requirements and complete the university and scholarship applications for Master's in Pharmacy.",
+    "website": "https://www.tmu.edu.tw"
+  },
+  {
+    "sourceRecordId": "sjtu-cgs-msc-2027",
+    "sourceUrl": "https://en.sjtu.edu.cn/storage/global/web/en/page/2026/11/f2830988fdb38ed66ce9516bdded3814.pdf",
+    "title": "Chinese Government Scholarship – master's track at SJTU",
+    "type": "MASTERS_SCHOLARSHIP",
+    "provider": "Shanghai Jiao Tong University",
+    "countryCode": "CN",
+    "deadline": "2027-02-15",
+    "description": "Final deadline for the Chinese Government Scholarship through the university. Choose one application channel. International applicants in medicine, biomedical engineering, pharmacy and biotechnology should check supervision requirements with their school.",
+    "opens": "2026-11-05"
+  },
+  {
+    "sourceRecordId": "sjtu-shanghai-msc-2027",
+    "sourceUrl": "https://en.sjtu.edu.cn/storage/global/web/en/page/2026/11/f2830988fdb38ed66ce9516bdded3814.pdf",
+    "title": "Shanghai Government and SJTU Scholarships – master's track at SJTU",
+    "type": "MASTERS_SCHOLARSHIP",
+    "provider": "Shanghai Jiao Tong University",
+    "countryCode": "CN",
+    "deadline": "2027-03-31",
+    "description": "Shanghai municipal and university funding deadline. Awards cannot be combined with other scholarships. International applicants in medicine, biomedical engineering, pharmacy and biotechnology should check supervision requirements with their school.",
+    "opens": "2026-11-05"
+  },
+  {
+    "sourceRecordId": "sjtu-cgs-phd-2027",
+    "sourceUrl": "https://en.sjtu.edu.cn/storage/global/web/en/page/2026/11/f2830988fdb38ed66ce9516bdded3814.pdf",
+    "title": "Chinese Government Scholarship – doctoral track at SJTU",
+    "type": "PHD_SCHOLARSHIP",
+    "provider": "Shanghai Jiao Tong University",
+    "countryCode": "CN",
+    "deadline": "2027-02-15",
+    "description": "Final deadline for the Chinese Government Scholarship through the university. Choose one application channel. International applicants in medicine, biomedical engineering, pharmacy and biotechnology should check supervision requirements with their school.",
+    "opens": "2026-11-05"
+  },
+  {
+    "sourceRecordId": "sjtu-shanghai-phd-2027",
+    "sourceUrl": "https://en.sjtu.edu.cn/storage/global/web/en/page/2026/11/f2830988fdb38ed66ce9516bdded3814.pdf",
+    "title": "Shanghai Government and SJTU Scholarships – doctoral track at SJTU",
+    "type": "PHD_SCHOLARSHIP",
+    "provider": "Shanghai Jiao Tong University",
+    "countryCode": "CN",
+    "deadline": "2027-03-31",
+    "description": "Shanghai municipal and university funding deadline. Awards cannot be combined with other scholarships. International applicants in medicine, biomedical engineering, pharmacy and biotechnology should check supervision requirements with their school.",
+    "opens": "2026-11-05"
   }
 ];
 
@@ -451,7 +600,7 @@ export const internationalRoundSources = (["positions", "grants", "scholarships"
     intervalMinutes: 720,
     isEnabled: () => true,
     async collect({ now }) {
-      return group.flatMap(({ provider, website, opens, awardMin, awardMax, awardCurrency, ...record }): OpportunityIngestionRecord[] => {
+      return group.flatMap(({ provider, providerType, website, opens, awardMin, awardMax, awardCurrency, ...record }): OpportunityIngestionRecord[] => {
         const end = record.deadline.length === 10 ? record.deadline + "T23:59:59.999Z" : record.deadline;
         if (!(Date.parse(end) >= now.getTime())) return [];
         const text = record.title + " " + record.description;
@@ -460,7 +609,7 @@ export const internationalRoundSources = (["positions", "grants", "scholarships"
           applicationUrl: record.sourceUrl,
           organization: {
             name: provider,
-            type: kind !== "grants" ? "UNIVERSITY" : /Consortium|Institutes of Health/.test(provider) ? "RESEARCH_INSTITUTE" : "FOUNDATION",
+            type: providerType ?? (kind !== "grants" ? "UNIVERSITY" : /Consortium|Institutes of Health|Health and Care Research/.test(provider) ? "RESEARCH_INSTITUTE" : "FOUNDATION"),
             countryCode: record.countryCode,
             website: website ?? new URL(record.sourceUrl).origin,
           },

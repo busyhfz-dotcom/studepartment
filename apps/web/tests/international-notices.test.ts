@@ -12,7 +12,11 @@ async function rows(date: string) {
 test("international notices maintain stable identities, tracks, deadlines and limits", async () => {
   const all = await rows("2026-12-30T00:00:00Z");
   assert.equal(new Set(all.map(x => x.sourceRecordId)).size, all.length);
-  assert.equal(new Set(all.map(x => x.type + x.sourceUrl)).size, all.length);
+  // Official catalogues can list separate degree programmes on the same page.
+  assert.equal(new Set(all.map(x => [x.type, x.sourceUrl, x.title].join("|"))).size, all.length);
+  assert.equal(all.filter(x => x.title.includes("Malkin")).length, 1);
+  assert.equal(all.filter(x => x.title.includes("TaiwanICDF")).length, 5);
+  assert.equal(all.filter(x => x.title.includes("SJTU")).length, 4);
   assert.equal(new Set(all.map(x => x.countryCode)).size, 19);
   assert.ok(all.every(x => x.sourceUrl.startsWith("https://") && x.metadata?.sourceVerification === "editorial"));
   assert.deepEqual(all.filter(x => x.organization.name === "Fujian Medical University").map(x => x.type).sort(), ["MASTERS_SCHOLARSHIP", "PHD_SCHOLARSHIP"]);

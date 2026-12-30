@@ -573,5 +573,15 @@
     "name": "ZonMw",
     "src": "/images/institutions/reviewed/b55f7e604f408a222a87d330.webp",
     "source": "https://www.zonmw.nl/themes/custom/zonmw/assets/images/apple-touch-icon.png"
+  },
+  "frsfnrs": {
+    "name": "F.R.S.-FNRS",
+    "src": "/images/institutions/reviewed/a22d70f9ddd7d42bc1987082.webp",
+    "source": "https://www.frs-fnrs.be/themes/custom/fnrs/build/assets/images/apple-touch-icon.png"
+  },
+  "nationalyangmingchiaotunguniversity": {
+    "name": "National Yang Ming Chiao Tung University",
+    "src": "/images/institutions/reviewed/2b9789a14a39c27e79b36632.webp",
+    "source": "https://www.nycu.edu.tw/static/images/nycu/icon.ico"
   }
 }
