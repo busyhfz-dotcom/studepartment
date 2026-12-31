@@ -1393,5 +1393,55 @@ export const specialtyRounds: readonly Notice[] = [
     "website": "https://aami.org/",
     "deadline": "2027-02-15",
     "description": "Review the Kilmer Fund research priorities, project criteria and application materials on the foundation’s grants page before applying."
+  },
+  {
+    "sourceRecordId": "extended-27-ccri-hutter",
+    "sourceUrl": "https://www.fwf.ac.at/aktuelles/jobboerse/jobdetail/postdoc-m-f-d-cancer-biology-immunology",
+    "title": "Postdoctoral researcher in paediatric cancer biology and immunology – Hutter Group",
+    "type": "POSTDOC",
+    "provider": "St. Anna Children’s Cancer Research Institute",
+    "countryCode": "AT",
+    "providerType": "RESEARCH_INSTITUTE",
+    "website": "https://ccri.at/",
+    "deadline": "2027-01-15",
+    "description": "Vienna research position with rolling review until filled. Include your CV and contact details for two or three scientific references."
+  },
+  {
+    "sourceRecordId": "extended-27-tmu-ageing",
+    "sourceUrl": "https://igltc.tmu.edu.tw/2027-fall-admission-international-phd-program-in-gerontology-and-long-term-care-taipei-medical-university/",
+    "title": "Taipei Medical University PhD funding in gerontology and long-term care",
+    "type": "PHD_SCHOLARSHIP",
+    "provider": "Taipei Medical University",
+    "countryCode": "TW",
+    "providerType": "UNIVERSITY",
+    "website": "https://www.tmu.edu.tw/",
+    "deadline": "2027-01-27",
+    "description": "International applicants for autumn admission may be selected for tuition support and a monthly stipend. Funding is competitive. Check degree, professional experience and publication requirements."
+  },
+  {
+    "sourceRecordId": "extended-27-gist-masters",
+    "sourceUrl": "https://www.gist.ac.kr/iadm/html/sub02/020101.html",
+    "title": "GIST international master’s scholarship – autumn admission",
+    "type": "MASTERS_SCHOLARSHIP",
+    "provider": "Gwangju Institute of Science and Technology",
+    "countryCode": "KR",
+    "providerType": "UNIVERSITY",
+    "website": "https://www.gist.ac.kr/",
+    "deadline": "2027-04-08T08:00:00Z",
+    "opens": "2027-03-09",
+    "description": "Apply through international graduate admissions for the MS track, including biomedical science and engineering. Tuition assistance is automatic for international graduate students. The matriculation fee is separate. Monthly allowances have credit and grade conditions."
+  },
+  {
+    "sourceRecordId": "extended-27-gist-phd",
+    "sourceUrl": "https://www.gist.ac.kr/iadm/html/sub02/020101.html",
+    "title": "GIST international doctoral scholarship – autumn admission",
+    "type": "PHD_SCHOLARSHIP",
+    "provider": "Gwangju Institute of Science and Technology",
+    "countryCode": "KR",
+    "providerType": "UNIVERSITY",
+    "website": "https://www.gist.ac.kr/",
+    "deadline": "2027-04-08T08:00:00Z",
+    "opens": "2027-03-09",
+    "description": "Apply through international graduate admissions for the PhD track, including biomedical science and engineering. Tuition assistance is automatic for international graduate students. The matriculation fee is separate. Monthly allowances have credit and grade conditions."
   }
 ];

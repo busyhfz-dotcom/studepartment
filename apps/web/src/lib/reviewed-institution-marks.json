@@ -1053,5 +1053,15 @@
     "name": "CAP Foundation",
     "src": "/images/institutions/reviewed/278e776c790061bb6558fb95.webp",
     "source": "https://foundation.cap.org/wp-content/uploads/cropped-globe-color-192x192.png"
+  },
+  "stannachildrenscancerresearchinstitute": {
+    "name": "St. Anna Children’s Cancer Research Institute",
+    "src": "/images/institutions/reviewed/1a477e0ccacc4cefd1882b71.webp",
+    "source": "https://ccri.at/wp-content/uploads/2021/11/cropped-favicon.png"
+  },
+  "gwangjuinstituteofscienceandtechnology": {
+    "name": "Gwangju Institute of Science and Technology",
+    "src": "/images/institutions/reviewed/a47e9ba3ae427820e673c2f7.webp",
+    "source": "https://www.gist.ac.kr/common/img/favicon.ico"
   }
 }
