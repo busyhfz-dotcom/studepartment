@@ -968,5 +968,90 @@
     "name": "Hiroshima University",
     "src": "/images/institutions/reviewed/a608d40d5d6134dd827d2e7e.webp",
     "source": "https://www.hiroshima-u.ac.jp/themes/custom/hu_theme/images/common/apple-touch-icon.png"
+  },
+  "sirfoundation": {
+    "name": "SIR Foundation",
+    "src": "/images/institutions/reviewed/7d032470d41aea3e1b1503e5.webp",
+    "source": "https://www.sirfoundation.org/assets/SirWeb/images/favicon.ico"
+  },
+  "americanassociationofpublichealthdentistry": {
+    "name": "American Association of Public Health Dentistry",
+    "src": "/images/institutions/reviewed/73da0465aabec8c77e31a7fd.webp",
+    "source": "https://www.aaphd.org/assets/apple-touch-icon.png?v=202612071530"
+  },
+  "montrealdermatologyresearchinstitute": {
+    "name": "Montreal Dermatology Research Institute",
+    "src": "/images/institutions/reviewed/8a049089c548e47ea37ee9ae.webp",
+    "source": "https://irdm.ca/assets/images/_48x48_crop_center-center_100_none/favicon.png"
+  },
+  "universityhospitaltübingen": {
+    "name": "University Hospital Tübingen",
+    "src": "/images/institutions/reviewed/682cd9db6e66e854e6cc46bf.webp",
+    "source": "https://www.medizin.uni-tuebingen.de/apple-touch-icon.png"
+  },
+  "europeansocietyofpathology": {
+    "name": "European Society of Pathology",
+    "src": "/images/institutions/reviewed/42d95020656fc14cd648feca.webp",
+    "source": "https://www.esp-pathology.org/wp-content/uploads/2024/07/cropped-icon-1-192x192.png"
+  },
+  "debraresearch": {
+    "name": "DEBRA Research",
+    "src": "/images/institutions/reviewed/9751392cb90d1acd3a232a9c.webp",
+    "source": "https://www.debra-research.org/_assets/39f97946f29f4b53d50daa1cb4c9b217/Icons/Favicon/apple-touch-icon.png"
+  },
+  "massgeneralbrigham": {
+    "name": "Mass General Brigham",
+    "src": "/images/institutions/reviewed/2577959bb93b69686e2f59ed.webp",
+    "source": "https://www.massgeneralbrigham.org/favicon.ico"
+  },
+  "americanpsychologicalfoundation": {
+    "name": "American Psychological Foundation",
+    "src": "/images/institutions/reviewed/0d4b0bab9af95a5d222be6bf.webp",
+    "source": "https://ampsychfdn.org/wp-content/uploads/2023/02/cropped-apf-site-icon-192x192.png"
+  },
+  "soasuniversityoflondon": {
+    "name": "SOAS University of London",
+    "src": "/images/institutions/reviewed/9ad87744db35aa5e14d00053.webp",
+    "source": "https://www.soas.ac.uk/themes/custom/numiko/favicons/apple-touch-icon-57x57.png"
+  },
+  "universityofhuddersfield": {
+    "name": "University of Huddersfield",
+    "src": "/images/institutions/reviewed/3a175c8f0fff78927aa028dd.webp",
+    "source": "https://www.hud.ac.uk/media/brand/favicons/apple-touch-icon.png"
+  },
+  "theglaucomafoundation": {
+    "name": "The Glaucoma Foundation",
+    "src": "/images/institutions/reviewed/cdc2de1121c5d4db2d85712f.webp",
+    "source": "https://glaucomafoundation.org/wp-content/uploads/2019/09/TGF-Logo-letters-only-150x150.jpg"
+  },
+  "asrmresearchinstitute": {
+    "name": "ASRM Research Institute",
+    "src": "/images/institutions/reviewed/f23b99594f680f6b3e7c3e10.webp",
+    "source": "https://higherlogicdownload.s3.amazonaws.com/ASRM/3c0f3876-ef24-48af-814c-8bc049ee2a57/UploadedImages/ASRM_favicon.png"
+  },
+  "longfonds": {
+    "name": "Longfonds",
+    "src": "/images/institutions/reviewed/e36ca5aa1939e554923c12f4.webp",
+    "source": "https://research.longfonds.nl/themes/custom/corp/favicon.ico"
+  },
+  "aixmarseilleuniversity": {
+    "name": "Aix-Marseille University",
+    "src": "/images/institutions/reviewed/8c356ead012d58f5951f55d3.webp",
+    "source": "https://www.univ-amu.fr/themes/amu/amu_www/misc/apple-touch-icon.png"
+  },
+  "aamifoundation": {
+    "name": "AAMI Foundation",
+    "src": "/images/institutions/reviewed/f3589af9d46e4986f4e59606.webp",
+    "source": "https://aami.org/wp-content/uploads/2025/09/cropped-AAMI-favicon-192x192.jpeg"
+  },
+  "fundforinnovationincancerinformatics": {
+    "name": "Fund for Innovation in Cancer Informatics",
+    "src": "/images/institutions/reviewed/c7b2683db2786805c03114e9.webp",
+    "source": "https://www.the-ici-fund.org/templates/iciforjoomla4/assets/ici-icon.png"
+  },
+  "capfoundation": {
+    "name": "CAP Foundation",
+    "src": "/images/institutions/reviewed/278e776c790061bb6558fb95.webp",
+    "source": "https://foundation.cap.org/wp-content/uploads/cropped-globe-color-192x192.png"
   }
 }
