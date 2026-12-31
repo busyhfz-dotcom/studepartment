@@ -893,5 +893,80 @@
     "name": "The Ohio State University",
     "src": "/images/institutions/reviewed/6fe39b08f17b6809610af0b0.webp",
     "source": "https://www.osu.edu/favicon.ico"
+  },
+  "fanconicancerfoundation": {
+    "name": "Fanconi Cancer Foundation",
+    "src": "/images/institutions/reviewed/3b3977f77027a9bea59f823e.webp",
+    "source": "https://fanconi.org/wp-content/uploads/2024/04/cropped-fanconi-favicon-192x192.png"
+  },
+  "internationalteamforimplantology": {
+    "name": "International Team for Implantology",
+    "src": "/images/institutions/reviewed/b3307deff944ad17a51e3134.webp",
+    "source": "https://www.iti.org/wp-content/uploads/2025/04/cropped-iti_logo_black_rgb-192x192.png"
+  },
+  "internationalmaxplanckresearchschooloncellularbiophysics": {
+    "name": "International Max Planck Research School on Cellular Biophysics",
+    "src": "/images/institutions/reviewed/42ac4d5a8978778387d414c3.webp",
+    "source": "https://imprs-cbp.mpg.de/assets/touch-icon-180x180-a3e396f9294afe6618861344bef35fc0075f9631fe80702eb259befcd682a42c.png"
+  },
+  "universitéclaudebernardlyon1": {
+    "name": "Université Claude Bernard Lyon 1",
+    "src": "/images/institutions/reviewed/cfd232078776a63e01b8ea2f.webp",
+    "source": "https://www.univ-lyon1.fr/uas/WWW-2014/FAVICON/favicon.ico"
+  },
+  "sarnoffcardiovascularresearchfoundation": {
+    "name": "Sarnoff Cardiovascular Research Foundation",
+    "src": "/images/institutions/reviewed/98674c0ef7882c5213a29c5a.webp",
+    "source": "https://www.sarnofffellowship.com/images/sarnoff/favicon.ico?v=1.1"
+  },
+  "yorkuniversity": {
+    "name": "York University",
+    "src": "/images/institutions/reviewed/362d2cf88d1bad64a74f8d73.webp",
+    "source": "https://www.yorku.ca/wp-content/themes/york2020/favicon-16x16.png"
+  },
+  "associationofamericanmedicalcolleges": {
+    "name": "Association of American Medical Colleges",
+    "src": "/images/institutions/reviewed/6e7e55c49c372069cc109ffe.webp",
+    "source": "https://www.aamc.org/themes/custom/hippocrates/images/apple-touch-icon.png"
+  },
+  "oregonmedicaleducationfoundation": {
+    "name": "Oregon Medical Education Foundation",
+    "src": "/images/institutions/reviewed/940a0774d74d7db4534f65cf.webp",
+    "source": "https://img1.wsimg.com/isteam/ip/c6ae839b-7ed4-4990-a59b-23714f4fde83/favicon/5f52a2d3-e2f6-4127-9000-7908a2bd8478.jpg/:/rs=w:16,h:16,m"
+  },
+  "afmtéléthon": {
+    "name": "AFM-Téléthon",
+    "src": "/images/institutions/reviewed/2a1df4cb66a0c8fd6dc1af65.webp",
+    "source": "https://www.afm-telethon.fr/themes/custom/afm_telethon_theme/favicon.ico"
+  },
+  "anrsmaladiesinfectieusesémergentes": {
+    "name": "ANRS Maladies infectieuses émergentes",
+    "src": "/images/institutions/reviewed/a331b762cffb486c90c2c862.webp",
+    "source": "https://anrs.fr/wp-content/themes/anrs/assets/images/favicon.ico?x60637"
+  },
+  "oralanddentalresearchtrust": {
+    "name": "Oral and Dental Research Trust",
+    "src": "/images/institutions/reviewed/8344c1ee0aa95ee20cdedff6.webp",
+    "source": "https://www.odrt.org.uk/wp-content/themes/oralanddental/images/favicon1.ico"
+  },
+  "aimyouthmentalhealth": {
+    "name": "AIM Youth Mental Health",
+    "src": "/images/institutions/reviewed/b4151ffe7700e4051ee08404.webp",
+    "source": "https://aimymh.org/wp-content/uploads/2024/11/cropped-FAVICON-192x192.png"
+  },
+  "arthroscopyassociationofnorthamerica": {
+    "name": "Arthroscopy Association of North America",
+    "src": "/images/institutions/reviewed/520da4ed9618518c6b1f8bfc.webp",
+    "source": "https://www.aana.org/media/ndjbbyoz/favicon-aana.png?width=192&amp;height=192&amp;rnd=133323204176770000"
+  },
+  "wenzhoumedicaluniversity": {
+    "name": "Wenzhou Medical University",
+    "src": "/images/institutions/reviewed/ef737124c48800f2e151b71a.webp",
+    "source": "https://www.wmu.edu.cn/favicon.ico"
+  },
+  "hiroshimauniversity": {
+    "name": "Hiroshima University",
+    "src": "/images/institutions/reviewed/a608d40d5d6134dd827d2e7e.webp",
+    "source": "https://www.hiroshima-u.ac.jp/themes/custom/hu_theme/images/common/apple-touch-icon.png"
   }
 }

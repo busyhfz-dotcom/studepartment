@@ -1,6 +1,7 @@
 import type { OpportunityIngestionRecord } from "../ingestion";
 import { methodSlugsFor, topicSlugsFor } from "./classify";
 import type { OpportunitySourceConnector } from "./types";
+import { specialtyRounds } from "./specialty-rounds";
 import { academicRounds } from "./academic-rounds";
 
 export type Notice = Pick<OpportunityIngestionRecord, "sourceRecordId" | "sourceUrl" | "type" | "title"> & {
@@ -20,6 +21,7 @@ export type Notice = Pick<OpportunityIngestionRecord, "sourceRecordId" | "source
 // Fiscal limits are per award. Annual, conditional and varying rates stay in the summary.
 const notices: readonly Notice[] = [
   ...academicRounds,
+  ...specialtyRounds,
   {
     "sourceRecordId": "kcl-haps-165645",
     "sourceUrl": "https://www.kcl.ac.uk/jobs/165645-clinical-research-fellow",
@@ -597,7 +599,7 @@ export const internationalRoundSources = (["positions", "grants", "scholarships"
     kind,
     source: { type: "IMPORT", name: "International " + kind + " · reviewed notices", verified: true },
     homepage: group[0].sourceUrl,
-    description: "Dated calls reviewed on 30 December 2026. Each listing links to the original notice. The deadline check runs twice daily.",
+    description: "Dated calls reviewed in December 2026. Each listing links to the original notice. The deadline check runs twice daily.",
     completeSnapshot: false,
     intervalMinutes: 720,
     isEnabled: () => true,
@@ -619,7 +621,7 @@ export const internationalRoundSources = (["positions", "grants", "scholarships"
           methodSlugs: methodSlugsFor(text),
           metadata: {
             sourceVerification: "editorial",
-            sourceReviewedOn: "2026-12-30",
+            sourceReviewedOn: record.sourceRecordId.startsWith("subject-27-") ? "2026-12-31" : "2026-12-30",
             eligibilitySummary: record.description,
             ...(kind === "scholarships" ? { degreeFunding: true } : {}),
             ...(opens ? { openingDate: opens, status: now.getTime() < Date.parse(opens) ? "forthcoming" : "open" } : {}),
