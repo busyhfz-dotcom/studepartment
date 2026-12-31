@@ -621,7 +621,7 @@ export const internationalRoundSources = (["positions", "grants", "scholarships"
           methodSlugs: methodSlugsFor(text),
           metadata: {
             sourceVerification: "editorial",
-            sourceReviewedOn: record.sourceRecordId.startsWith("subject-27-") ? "2026-12-31" : "2026-12-30",
+            sourceReviewedOn: /^(subject|extended)-27-/.test(record.sourceRecordId) ? "2026-12-31" : "2026-12-30",
             eligibilitySummary: record.description,
             ...(kind === "scholarships" ? { degreeFunding: true } : {}),
             ...(opens ? { openingDate: opens, status: now.getTime() < Date.parse(opens) ? "forthcoming" : "open" } : {}),
