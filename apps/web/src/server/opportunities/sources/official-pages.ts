@@ -2,6 +2,8 @@ import { requestText, requestWithRetry, SourceRequestError } from "./http";
 import { robotsAllows } from "./programme-registry";
 import type { FetchLike } from "./types";
 
+export class PublisherExclusion extends Error {}
+
 /** Gives each collector one robots check per publisher per run. */
 export async function openPublisher(fetchImpl: FetchLike, homepage: string) {
   const origin = new URL(homepage).origin;
@@ -12,7 +14,7 @@ export async function openPublisher(fetchImpl: FetchLike, homepage: string) {
   return async (url: string, init: RequestInit = {}) => {
     const target = new URL(url, origin);
     if (target.origin !== origin || !robotsAllows(robots, target.pathname + target.search)) {
-      throw new Error("This resource is outside the publisher's permitted public pages");
+      throw new PublisherExclusion("This resource is outside the publisher's permitted public pages");
     }
     const headers = new Headers(init.headers);
     if (!headers.has("accept")) headers.set("accept", "text/html");

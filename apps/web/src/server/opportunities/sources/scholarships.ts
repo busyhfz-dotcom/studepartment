@@ -1,5 +1,6 @@
 import type { OpportunityIngestionRecord } from '../ingestion';
 import { requestText } from './http';
+import type { SourceContext } from './types';
 import { parseFeed } from './rss';
 import { htmlToText, cleanDescription } from './text';
 import { deadlineFromText } from './positions';
@@ -7,6 +8,16 @@ import { topicSlugsFor, methodSlugsFor } from './classify';
 import type { OpportunitySourceConnector } from './types';
 
 const daadDatabase = 'https://www2.daad.de/deutschland/stipendium/datenbank/en/21148-scholarship-database/';
+
+// The publisher temporarily redirects both the database and PhDGermany RSS
+// to an HTML service notice. This is never evidence of an empty job board.
+function daadOutage(text: string, context: SourceContext) {
+  if (!/<(?:!doctype html|html)\b/i.test(text) ||
+      !/daad-interim\.de|cyberattack on the DAAD|Cyberangriff auf den DAAD/i.test(text)) return false;
+  context.markPartial?.();
+  context.log("DAAD service notice. Retaining previous listings and retrying the original URL next run.");
+  return true;
+}
 type DaadAward = {id:number;sapProgid:number;nameEn:string;introduction?:{en?:string}};
 type DaadDeadline = {id:number;general?:{en?:string};countries?:Array<unknown>};
 
@@ -51,9 +62,10 @@ export function daadScholarshipRecords(awards:DaadAward[],deadlines:DaadDeadline
 
 export const daadScholarshipsSource:OpportunitySourceConnector={
   id:'daad-scholarships',source:{type:'FUNDER',name:'DAAD scholarship database',verified:true},kind:'scholarships',homepage:daadDatabase,
-  description:'Master’s and doctoral funding programmes from DAAD’s published scholarship database. Application windows may depend on nationality.',completeSnapshot:true,intervalMinutes:180,isEnabled:()=>true,
+  description:'Master’s and doctoral funding from DAAD. During service interruptions confirm application dates with the host university and consult www.daad-interim.de.',completeSnapshot:true,intervalMinutes:180,isEnabled:()=>true,
   async collect(context) {
     const page=await requestText(context.fetch,daadDatabase);
+    if (daadOutage(page,context)) return [];
     const resources=Array.from(page.matchAll(/src="([^\"]+\/([a-z]+)\.js[^\"]*)"/g));
     const resource=(name:string)=>{const entry=resources.find(match=>match[2]===name);if(!entry)throw Error('DAAD published dataset not found');const url=new URL(entry[1].replaceAll('&amp;','&'),daadDatabase);if(url.origin!=='https://www2.daad.de')throw Error('Invalid DAAD dataset host');return url.href;};
     const [awards,deadlines]=await Promise.all([requestText(context.fetch,resource('scholarships')),requestText(context.fetch,resource('deadlines'))]);
@@ -80,4 +92,9 @@ export function daadDoctoralRecords(xml:string,now:Date):OpportunityIngestionRec
 }
 
 export const daadDoctoralSource:OpportunitySourceConnector={id:'daad-phdgermany',source:{type:'RESEARCH_NETWORK',name:'DAAD PhDGermany',verified:true},kind:'scholarships',homepage:'https://www.daad.de/en/studying-in-germany/phd-studies-research/phd-germany/',description:'The official PhDGermany feed. Explicit scholarships are separated from salaried PhD positions.',completeSnapshot:false,intervalMinutes:60,isEnabled:()=>true,
-  async collect(context){return daadDoctoralRecords(await requestText(context.fetch,'https://api.daad.de/api/feeds/rss/en/phd.xml'),context.now);}};
+  async collect(context){
+    const xml = await requestText(context.fetch,'https://api.daad.de/api/feeds/rss/en/phd.xml');
+    if (daadOutage(xml,context)) return [];
+    if (!/<rss\b/i.test(xml) || !/<\/rss>/i.test(xml)) throw Error('PhDGermany did not return a complete RSS feed');
+    return daadDoctoralRecords(xml,context.now);
+  }};

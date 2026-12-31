@@ -1,5 +1,6 @@
 import type { OpportunityIngestionRecord } from "../ingestion";
-import { englishDate, openPublisher } from "./official-pages";
+import { englishDate, openPublisher, PublisherExclusion } from "./official-pages";
+import { reviewedJobs } from "./euraxess-reviewed";
 import { toPositionRecord } from "./positions";
 import { htmlToText } from "./text";
 import type { OpportunitySourceConnector } from "./types";
@@ -56,13 +57,21 @@ export const euraxessSource: OpportunitySourceConnector = {
   source: { type: "RESEARCH_NETWORK", name: "EURAXESS – employer listings", verified: true },
   kind: "positions",
   homepage,
-  description: "Recent research opportunities posted by employers on the European Commission’s EURAXESS portal, linked to the original advert.",
+  description: "Employer notices on EURAXESS. When automated search is restricted, only individually reviewed adverts are updated and coverage is partial.",
   completeSnapshot: false,
   intervalMinutes: 60,
   isEnabled: () => true,
   async collect({ fetch, now, markPartial, log }) {
     const page = await openPublisher(fetch, homepage);
-    const first = await page(homepage);
+    let first: string;
+    try {
+      first = await page(homepage);
+    } catch (error) {
+      if (!(error instanceof PublisherExclusion)) throw error;
+      markPartial?.();
+      log("EURAXESS excludes automated job search. Checking deadlines on reviewed adverts only.");
+      return reviewedJobs(now);
+    }
     const rows = new Map(euraxessRecords(first, now).map(row => [row.sourceRecordId, row]));
     const links = Array.from(first.matchAll(/href=["']\?page=(\d+)["']/gi), match => Number(match[1]));
     const last = Math.max(0, ...links);

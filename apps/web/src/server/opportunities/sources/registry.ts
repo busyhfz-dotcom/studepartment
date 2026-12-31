@@ -11,6 +11,7 @@ import { eitHealthValidationSource } from "./eit-health-validation";
 import { euFundingTendersSource } from "./eu-funding-tenders";
 import { extendedResearchSources } from "./extended-research-careers";
 import { euraxessSource } from "./euraxess";
+import { europeanProgrammeSource, koselleckSource } from "./research-programmes";
 import { fapespFellowshipsSource } from "./fapesp-fellowships";
 import { grantsGovSource } from "./grants-gov";
 import { greenhouseSources } from "./greenhouse";
@@ -91,6 +92,7 @@ export const opportunitySources: OpportunitySourceConnector[] = [
   canadianFundingCalendarSource,
   brainCanadaTrainingSource,
   euraxessSource,
+  europeanProgrammeSource, koselleckSource,
   swissTphSource,
   ...continentalCareerSources,
   ...northernUniversityCareerSources,

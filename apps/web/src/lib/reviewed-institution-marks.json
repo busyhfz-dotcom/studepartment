@@ -583,5 +583,315 @@
     "name": "National Yang Ming Chiao Tung University",
     "src": "/images/institutions/reviewed/2b9789a14a39c27e79b36632.webp",
     "source": "https://www.nycu.edu.tw/static/images/nycu/icon.ico"
+  },
+  "californiainstituteoftechnology": {
+    "name": "California Institute of Technology",
+    "src": "/images/institutions/reviewed/b2cbff4c87f55f954fa91b93.webp",
+    "source": "https://www.caltech.edu/static/core/img/apple-touch-icon.png?v=7.17.5"
+  },
+  "loughboroughuniversity": {
+    "name": "Loughborough University",
+    "src": "/images/institutions/reviewed/697849ac119d8545b5257d7d.webp",
+    "source": "https://www.lboro.ac.uk/web-assets/shared/favicon/apple-touch-icon-57x57.png"
+  },
+  "universityofpadua": {
+    "name": "University of Padua",
+    "src": "/images/institutions/reviewed/60b62cd7620e2cd4f1a8a6a4.webp",
+    "source": "https://www.unipd.it/favicon.ico?favicon.fe08e1ad.ico"
+  },
+  "politecnicoditorino": {
+    "name": "Politecnico di Torino",
+    "src": "/images/institutions/reviewed/f783c83dde87a9ac242c38fd.webp",
+    "source": "https://www.polito.it/themes/custom/polito_customizations/favicon.ico"
+  },
+  "universitäthamburg": {
+    "name": "Universität Hamburg",
+    "src": "/images/institutions/reviewed/79936c355eb9009ca1fe05bc.webp",
+    "source": "https://www.uni-hamburg.de/favicon.ico"
+  },
+  "hongkongbaptistuniversity": {
+    "name": "Hong Kong Baptist University",
+    "src": "/images/institutions/reviewed/f3fb991f2b84b2360f8e94fb.webp",
+    "source": "https://www.hkbu.edu.hk/etc.clientlibs/hongkongbaptistuniversity/clientlibs/clientlib-site/resources/images/favicon/hkbu-favicon.png"
+  },
+  "friedrichalexanderuniversitäterlangennürnberg": {
+    "name": "Friedrich-Alexander-Universität Erlangen-Nürnberg",
+    "src": "/images/institutions/reviewed/9ae00fd74905b1d1c5ef7145.webp",
+    "source": "https://www.fau.de/wp-content/uploads/sites/4/2025/11/cropped-Favicon_BGblue-60x60.png"
+  },
+  "universityofgothenburg": {
+    "name": "University of Gothenburg",
+    "src": "/images/institutions/reviewed/bec609d81ee4093adf44570c.webp",
+    "source": "https://www.gu.se/profiles/contrib/gu_profile/themes/custom/gu_base_theme/images/favicons/apple-touch-icon.png"
+  },
+  "universityofflorida": {
+    "name": "University of Florida",
+    "src": "/images/institutions/reviewed/f55738874b596c9304cbaf30.webp",
+    "source": "https://www.ufl.edu/wp-content/uploads/sites/5/2022/02/favicon-blue_1.png"
+  },
+  "universityoftübingen": {
+    "name": "University of Tübingen",
+    "src": "/images/institutions/reviewed/95822cf09eb348c97ba4ed15.webp",
+    "source": "https://uni-tuebingen.de/_assets/7d66ab3e4599366251c5af46f0e770b9/Images/favicon.ico"
+  },
+  "tianjinuniversity": {
+    "name": "Tianjin University",
+    "src": "/images/institutions/reviewed/037423faf38249898c1000ee.webp",
+    "source": "https://www.tju.edu.cn/favicon.ico"
+  },
+  "beijingnormaluniversity": {
+    "name": "Beijing Normal University",
+    "src": "/images/institutions/reviewed/f64fc119bbd4d5272b48fd91.webp",
+    "source": "https://www.bnu.edu.cn/images/favicon.ico"
+  },
+  "beijinginstituteoftechnology": {
+    "name": "Beijing Institute of Technology",
+    "src": "/images/institutions/reviewed/86a2e92988133d3195234caa.webp",
+    "source": "https://bit.edu.cn/images/gb20190805/favicon.ico"
+  },
+  "technischeuniversitätdarmstadt": {
+    "name": "Technische Universität Darmstadt",
+    "src": "/images/institutions/reviewed/835cab741a955187a25616fd.webp",
+    "source": "https://www.tu-darmstadt.de/media/resources/images_1/favicon_48x48.png"
+  },
+  "universityofmarylandcollegepark": {
+    "name": "University of Maryland, College Park",
+    "src": "/images/institutions/reviewed/acb7207e8ea74547d9b1958a.webp",
+    "source": "https://umd.edu/default/static/icons/apple-touch-icon.png"
+  },
+  "universityofsussex": {
+    "name": "University of Sussex",
+    "src": "/images/institutions/reviewed/67d32c8f449a3b2f1763dd91.webp",
+    "source": "https://www.sussex.ac.uk/favicon.png"
+  },
+  "universityofantwerp": {
+    "name": "University of Antwerp",
+    "src": "/images/institutions/reviewed/453abb1c4972679a03d70275.webp",
+    "source": "https://www.uantwerpen.be/favicon.ico"
+  },
+  "institutpolytechniquedeparis": {
+    "name": "Institut Polytechnique de Paris",
+    "src": "/images/institutions/reviewed/a21f67902c0228907baa080e.webp",
+    "source": "https://www.ip-paris.fr/sites/default/files/favicon/apple-icon-57x57.png"
+  },
+  "universityofaberdeen": {
+    "name": "University of Aberdeen",
+    "src": "/images/institutions/reviewed/4903d4802201124ef7e6f8d7.webp",
+    "source": "https://www.abdn.ac.uk/abdn-design-system/releases/3.2.10/dist/images/icons/apple-touch-icon.png"
+  },
+  "georgetownuniversity": {
+    "name": "Georgetown University",
+    "src": "/images/institutions/reviewed/6d33d88806553834c2bc34f7.webp",
+    "source": "https://www.georgetown.edu/wp-content/uploads/fbrfg/apple-touch-icon.png"
+  },
+  "vrijeuniversiteitbrussel": {
+    "name": "Vrije Universiteit Brussel",
+    "src": "/images/institutions/reviewed/547fe6718852dea166d73ea6.webp",
+    "source": "https://www.vub.be/themes/custom/ocelot_vub/icons/apple-touch-icon.png"
+  },
+  "xianjiaotonguniversity": {
+    "name": "Xi'an Jiaotong University",
+    "src": "/images/institutions/reviewed/8d869ec8d82a14c0ee333905.webp",
+    "source": "https://www.xjtu.edu.cn/favicon.ico"
+  },
+  "dalhousieuniversity": {
+    "name": "Dalhousie University",
+    "src": "/images/institutions/reviewed/a3849a2413de225f65463729.webp",
+    "source": "https://www.dal.ca/etc.clientlibs/dal-main/clientlibs/clientlib-resources/resources/icon-192x192.png.lt_52d8b16a1d0bc6e6e2f65bda92d6c7fa.res/icon-192x192.png"
+  },
+  "universityofnotredame": {
+    "name": "University of Notre Dame",
+    "src": "/images/institutions/reviewed/7e5b8029dc458e54a4c20162.webp",
+    "source": "https://www.nd.edu/favicon.ico"
+  },
+  "carnegiemellonuniversity": {
+    "name": "Carnegie Mellon University",
+    "src": "/images/institutions/reviewed/1b32c6f8a0bed5517bb00258.webp",
+    "source": "https://www.cmu.edu/themes/custom/cmu_base/favicon.ico"
+  },
+  "ludwigmaximiliansuniversitätmünchen": {
+    "name": "Ludwig-Maximilians-Universität München",
+    "src": "/images/institutions/reviewed/996ac26e3a35667d9d27e961.webp",
+    "source": "https://cms-cdn.lmu.de/assets/img/favicon.ico"
+  },
+  "theuniversityoftexasataustin": {
+    "name": "The University of Texas at Austin",
+    "src": "/images/institutions/reviewed/496afb5b23cbb23d515964d5.webp",
+    "source": "https://www.utexas.edu/apple-touch-icon.png"
+  },
+  "universityofsheffield": {
+    "name": "University of Sheffield",
+    "src": "/images/institutions/reviewed/043b2992b07395c6e820005f.webp",
+    "source": "https://sheffield.ac.uk/themes/custom/uos_public/favicon.ico"
+  },
+  "politecnicodimilano": {
+    "name": "Politecnico di Milano",
+    "src": "/images/institutions/reviewed/4b145fcc3c8f87fba325c99d.webp",
+    "source": "https://www.polimi.it/_assets/4b51f00386267395f41e0940abbcd656/Icons/favicon.ico"
+  },
+  "nanjinguniversity": {
+    "name": "Nanjing University",
+    "src": "/images/institutions/reviewed/865deb35edbd6ca70eda5f47.webp",
+    "source": "https://www.nju.edu.cn/images/favicon.png"
+  },
+  "freieuniversitätberlin": {
+    "name": "Freie Universität Berlin",
+    "src": "/images/institutions/reviewed/12b56a8d9ea20a6e41a955fb.webp",
+    "source": "https://www.fu-berlin.de/assets/default2/favicon-12a6f1b0e53f527326498a6bfd4c3abd.ico"
+  },
+  "purdueuniversitywestlafayette": {
+    "name": "Purdue University West Lafayette",
+    "src": "/images/institutions/reviewed/41e4fb9f7084db979fff554b.webp",
+    "source": "https://www.purdue.edu/home/wp-content/mu-plugins/boilerup-wp/favicon/apple-icon-57x57.png"
+  },
+  "queenmaryuniversityoflondon": {
+    "name": "Queen Mary University of London",
+    "src": "/images/institutions/reviewed/0b6db1cc6f90ccb9fe9f9ebd.webp",
+    "source": "https://www.qmul.ac.uk/favicon.ico"
+  },
+  "rwthaachenuniversity": {
+    "name": "RWTH Aachen University",
+    "src": "/images/institutions/reviewed/ec711bdc969846450e186c35.webp",
+    "source": "https://www.rwth-aachen.de/apple-touch-icon-57x57.png"
+  },
+  "karlsruheinstituteoftechnology": {
+    "name": "Karlsruhe Institute of Technology",
+    "src": "/images/institutions/reviewed/9ea72b024f76a7e005273c9e.webp",
+    "source": "https://www.kit.edu/img/intern/favicon.ico"
+  },
+  "universityofwaterloo": {
+    "name": "University of Waterloo",
+    "src": "/images/institutions/reviewed/6a6943b38533f07d78aafc75.webp",
+    "source": "https://uwaterloo.ca/profiles/uw_base_profile/themes/uw_fdsu_theme_resp/apple-touch-icon.png"
+  },
+  "aaltouniversity": {
+    "name": "Aalto University",
+    "src": "/images/institutions/reviewed/9e4f71f1c6d16efd8b8de6f5.webp",
+    "source": "https://www.aalto.fi/sites/default/files/favicons/apple-touch-icon.png"
+  },
+  "universityofscienceandtechnologyofchina": {
+    "name": "University of Science and Technology of China",
+    "src": "/images/institutions/reviewed/4e3cd0bab84cb69514ede884.webp",
+    "source": "https://ustc.edu.cn/news/images/ustc.ico"
+  },
+  "universityofexeter": {
+    "name": "University of Exeter",
+    "src": "/images/institutions/reviewed/f0a3169da0a84974ac1c4493.webp",
+    "source": "https://www.exeter.ac.uk/v8media/global/images/favicon.ico"
+  },
+  "humboldtuniversitätzuberlin": {
+    "name": "Humboldt-Universität zu Berlin",
+    "src": "/images/institutions/reviewed/2cd79414dc81c83deb3a03b0.webp",
+    "source": "https://www.hu-berlin.de/favicon-96x96.png"
+  },
+  "georgiainstituteoftechnology": {
+    "name": "Georgia Institute of Technology",
+    "src": "/images/institutions/reviewed/ccec6e1502386b12a3b0cd6e.webp",
+    "source": "https://www.gatech.edu/themes/custom/gatech/favicon.ico"
+  },
+  "nationaltsinghuauniversity": {
+    "name": "National Tsing Hua University",
+    "src": "/images/institutions/reviewed/46841bd4595fe0af38f86a8f.webp",
+    "source": "https://www.nthu.edu.tw/appletouch.png"
+  },
+  "tongjiuniversity": {
+    "name": "Tongji University",
+    "src": "/images/institutions/reviewed/d5d7ae350d4fa559e45a396a.webp",
+    "source": "https://www.tongji.edu.cn/images/favicon.png"
+  },
+  "erasmusuniversityrotterdam": {
+    "name": "Erasmus University Rotterdam",
+    "src": "/images/institutions/reviewed/ddbfa7b0b865a949a63bc5a3.webp",
+    "source": "https://www.eur.nl/apple-touch-icon.png"
+  },
+  "eindhovenuniversityoftechnology": {
+    "name": "Eindhoven University of Technology",
+    "src": "/images/institutions/reviewed/17ee3e69e604507603f443b9.webp",
+    "source": "https://www.tue.nl/favicon-64.ico"
+  },
+  "universityofsoutherncalifornia": {
+    "name": "University of Southern California",
+    "src": "/images/institutions/reviewed/c5fbda997b2583734f787a0c.webp",
+    "source": "https://usc.edu/wp-content/themes/usc-communications-2023/favicon/apple-touch-icon.png"
+  },
+  "wageningenuniversityresearch": {
+    "name": "Wageningen University & Research",
+    "src": "/images/institutions/reviewed/b7c793fdcd058fc174856bdb.webp",
+    "source": "https://www.wur.nl/wurds/favicon/WUR_favicon_16x16px_2025.ico"
+  },
+  "technischeuniversitätberlin": {
+    "name": "Technische Universität Berlin",
+    "src": "/images/institutions/reviewed/613e223cf902f26540dbd8e8.webp",
+    "source": "https://www.static.tu.berlin/Manifest/apple-touch-icon.png"
+  },
+  "universityofyork": {
+    "name": "University of York",
+    "src": "/images/institutions/reviewed/e2b12b9030d84ce48489d0b9.webp",
+    "source": "https://www.york.ac.uk/static/2/images/favicons/favicon.ico"
+  },
+  "universitédemontréal": {
+    "name": "Université de Montréal",
+    "src": "/images/institutions/reviewed/58f5328521754363498bd563.webp",
+    "source": "https://www.umontreal.ca/apple-touch-icon.png"
+  },
+  "lancasteruniversity": {
+    "name": "Lancaster University",
+    "src": "/images/institutions/reviewed/4da37b3d4bafcf2e8dca5685.webp",
+    "source": "https://www.lancaster.ac.uk/media/lancaster-university/style-assets/images/apple-touch-icon.png"
+  },
+  "wuhanuniversity": {
+    "name": "Wuhan University",
+    "src": "/images/institutions/reviewed/fd75cd19ecdbfb52df541446.webp",
+    "source": "https://www.whu.edu.cn/new2024/images/favicon.png"
+  },
+  "kyushuuniversity": {
+    "name": "Kyushu University",
+    "src": "/images/institutions/reviewed/caf60d72fc5923986df43272.webp",
+    "source": "https://www.kyushu-u.ac.jp/apple-touch-icon.png"
+  },
+  "arizonastateuniversity": {
+    "name": "Arizona State University",
+    "src": "/images/institutions/reviewed/ef4d9e4e5823c67fa2ad4dfc.webp",
+    "source": "https://www.asu.edu/themes/custom/asu_edu/favicon.ico"
+  },
+  "mcmasteruniversity": {
+    "name": "McMaster University",
+    "src": "/images/institutions/reviewed/de690ee7444ced5275306e4b.webp",
+    "source": "https://www.mcmaster.ca/favicon.ico"
+  },
+  "queensuniversity": {
+    "name": "Queen's University",
+    "src": "/images/institutions/reviewed/0806db451cda0d9b2b78713b.webp",
+    "source": "https://www.queensu.ca/resources/assets/icons/apple-touch-icon.png?v=15"
+  },
+  "harbininstituteoftechnology": {
+    "name": "Harbin Institute of Technology",
+    "src": "/images/institutions/reviewed/a0bc25e5610f04667fdc5230.webp",
+    "source": "https://www.hit.edu.cn/_upload/tpl/02/df/735/template735/images/favicon.ico"
+  },
+  "nationalchengkunguniversity": {
+    "name": "National Cheng Kung University",
+    "src": "/images/institutions/reviewed/84f14555ce176a183898918a.webp",
+    "source": "https://web.ncku.edu.tw/var/file/0/1000/msys_1000_556236_23708.ico"
+  },
+  "universityofbern": {
+    "name": "University of Bern",
+    "src": "/images/institutions/reviewed/beec52d5358ef05a89d64a64.webp",
+    "source": "https://www.unibe.ch/favicon.ico"
+  },
+  "universityofreading": {
+    "name": "University of Reading",
+    "src": "/images/institutions/reviewed/e415e4e5a30178b99e8369a3.webp",
+    "source": "https://www.reading.ac.uk/homepage/web/multimediafiles/legacy-favicon.ico"
+  },
+  "uclouvain": {
+    "name": "UCLouvain",
+    "src": "/images/institutions/reviewed/fd66787aa705996716df5f6d.webp",
+    "source": "https://uclouvain.be/themes/custom/uclouvain_theme/favicon.ico"
+  },
+  "theohiostateuniversity": {
+    "name": "The Ohio State University",
+    "src": "/images/institutions/reviewed/6fe39b08f17b6809610af0b0.webp",
+    "source": "https://www.osu.edu/favicon.ico"
   }
 }

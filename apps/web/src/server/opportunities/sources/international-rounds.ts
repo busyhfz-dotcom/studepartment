@@ -1,8 +1,9 @@
 import type { OpportunityIngestionRecord } from "../ingestion";
 import { methodSlugsFor, topicSlugsFor } from "./classify";
 import type { OpportunitySourceConnector } from "./types";
+import { academicRounds } from "./academic-rounds";
 
-type Notice = Pick<OpportunityIngestionRecord, "sourceRecordId" | "sourceUrl" | "type" | "title"> & {
+export type Notice = Pick<OpportunityIngestionRecord, "sourceRecordId" | "sourceUrl" | "type" | "title"> & {
   provider: string;
   providerType?: OpportunityIngestionRecord["organization"]["type"];
   countryCode: string;
@@ -18,6 +19,7 @@ type Notice = Pick<OpportunityIngestionRecord, "sourceRecordId" | "sourceUrl" | 
 // Fixed cycles only. Use separate identifiers for separately funded degree tracks.
 // Fiscal limits are per award. Annual, conditional and varying rates stay in the summary.
 const notices: readonly Notice[] = [
+  ...academicRounds,
   {
     "sourceRecordId": "kcl-haps-165645",
     "sourceUrl": "https://www.kcl.ac.uk/jobs/165645-clinical-research-fellow",
