@@ -1063,5 +1063,190 @@
     "name": "Gwangju Institute of Science and Technology",
     "src": "/images/institutions/reviewed/a47e9ba3ae427820e673c2f7.webp",
     "source": "https://www.gist.ac.kr/common/img/favicon.ico"
+  },
+  "kickcancer": {
+    "name": "KickCancer",
+    "src": "/images/institutions/reviewed/3823d42fc2fdf6865ca05387.webp",
+    "source": "https://kickcancer.org/apple-touch-icon.png"
+  },
+  "komoptegenkanker": {
+    "name": "Kom op tegen Kanker",
+    "src": "/images/institutions/reviewed/78c2fa115897649153f2b0fd.webp",
+    "source": "https://www.komoptegenkanker.be/themes/custom/kotk_base/favicon-96x96.png"
+  },
+  "hortenhealthfoundation": {
+    "name": "Horten Health Foundation",
+    "src": "/images/institutions/reviewed/0dbb4fdf601f09488f29e843.webp",
+    "source": "https://www.helmut-horten-stiftung.org/typo3conf/ext/spotwebsite/Resources/Public/Assets/Images/Icons/favicon.ico"
+  },
+  "danishadvancedresearchacademy": {
+    "name": "Danish Advanced Research Academy",
+    "src": "/images/institutions/reviewed/665e95ed600590e721013495.webp",
+    "source": "https://cdn.prod.website-files.com/6840133d9b24dc4f9efed1bf/685318045ad4554009ce99f9_Webclip.png"
+  },
+  "landsteinerfoundationforbloodtransfusionresearch": {
+    "name": "Landsteiner Foundation for Blood Transfusion Research",
+    "src": "/images/institutions/reviewed/96ca639e40e4b87e8e7349fb.webp",
+    "source": "https://lsbr.nl/wp-content/uploads/2026/08/logo-header.png"
+  },
+  "beijingnormalhongkongbaptistuniversity": {
+    "name": "Beijing Normal-Hong Kong Baptist University",
+    "src": "/images/institutions/reviewed/19a82dcf16abdb01d02bfd7a.webp",
+    "source": "https://gs.bnbu.edu.cn/static/image/favicon.ico"
+  },
+  "researchfoundationflanders": {
+    "name": "Research Foundation – Flanders",
+    "src": "/images/institutions/reviewed/1c74cf0512650832d6dcaca7.webp",
+    "source": "https://www.fwo.be/favicon.ico"
+  },
+  "universityofstrasbourg": {
+    "name": "University of Strasbourg",
+    "src": "/images/institutions/reviewed/617e45497b101a88ad7d3b9b.webp",
+    "source": "https://www.unistra.fr/themes/custom/studiometa/favicon.ico"
+  },
+  "sociétéfrançaiseducancer": {
+    "name": "Société Française du Cancer",
+    "src": "/images/institutions/reviewed/43fc24344d41a6e7601e5699.webp",
+    "source": "https://sfc.asso.fr/wp-content/uploads/2026/05/cropped-android-chrome-512x512-2-192x192.png"
+  },
+  "universitàcampusbiomedicodiroma": {
+    "name": "Università Campus Bio-Medico di Roma",
+    "src": "/images/institutions/reviewed/62e5268493fcc3ac25914077.webp",
+    "source": "https://www.unicampus.it/apple-icon-57x57.png"
+  },
+  "parkinsonnederland": {
+    "name": "ParkinsonNederland",
+    "src": "/images/institutions/reviewed/a2bfdf1f199265772fb40855.webp",
+    "source": "https://www.parkinsonnederland.nl/app/uploads/2021/05/Fav-141x150.png"
+  },
+  "ruralhealthprofessionsactionplan": {
+    "name": "Rural Health Professions Action Plan",
+    "src": "/images/institutions/reviewed/18581b6606512092ed6b0bc8.webp",
+    "source": "https://cdn.prod.website-files.com/69b2877b964e8e01664c28c6/69c04aa0486e80f732ba41a1_favicon.jpg"
+  },
+  "albertamedicalassociation": {
+    "name": "Alberta Medical Association",
+    "src": "/images/institutions/reviewed/bc2688c2316e7a6a20942a91.webp",
+    "source": "https://www.albertadoctors.org/static/images/apple-touch-icon.png"
+  },
+  "universityatbuffalo": {
+    "name": "University at Buffalo",
+    "src": "/images/institutions/reviewed/7d41c427bd6ef2bfda848eb8.webp",
+    "source": "https://www.buffalo.edu/favicon.ico"
+  },
+  "bmafoundationformedicalresearch": {
+    "name": "BMA Foundation for Medical Research",
+    "src": "/images/institutions/reviewed/b6db2ee0d32087923a47738f.webp",
+    "source": "https://www.bmafoundationmr.org.uk/media/a34kkdm0/favicon.ico?width=32&amp;height=32&amp;hmac=42094c5af12ade2803559732338803f0c8f97076bb12c0a8b967cd444f30e397"
+  },
+  "childneurologyfoundation": {
+    "name": "Child Neurology Foundation",
+    "src": "/images/institutions/reviewed/74ef78dd4fd2305f2b9d1d6e.webp",
+    "source": "https://www.childneurologyfoundation.org/apple-touch-icon.png"
+  },
+  "finnishsocietyofsciencesandletters": {
+    "name": "Finnish Society of Sciences and Letters",
+    "src": "/images/institutions/reviewed/7d3bac7a99209f7ba73fd9ed.webp",
+    "source": "https://scientiarum.fi/wp-content/uploads/2023/05/cropped-favicon-192x192.png"
+  },
+  "universityofeasternfinland": {
+    "name": "University of Eastern Finland",
+    "src": "/images/institutions/reviewed/98121b5f480b7db92a42fbd4.webp",
+    "source": "https://www.uef.fi/themes/custom/uef/images/favicons/UEF_Favicon_96x96.png"
+  },
+  "nationalhealthresearchinstitutes": {
+    "name": "National Health Research Institutes",
+    "src": "/images/institutions/reviewed/4ed3038904c47492f8e6ab54.webp",
+    "source": "https://www.nhri.edu.tw/Content/zh-tw/images/favicon1.ico"
+  },
+  "tzuchiuniversity": {
+    "name": "Tzu Chi University",
+    "src": "/images/institutions/reviewed/eca27e28dcac6649ee122877.webp",
+    "source": "https://www.tcu.edu.tw/var/file/33/1033/msys_1033_7363162_60185.png"
+  },
+  "independentresearchfunddenmark": {
+    "name": "Independent Research Fund Denmark",
+    "src": "/images/institutions/reviewed/203c7d6c3ba1f6d873261495.webp",
+    "source": "https://dff.dk/media/achowndo/dff.png?rmode=pad&amp;width=16&amp;height=16&amp;format=png&amp;bgcolor=transparent&amp;v=1dc2ebcdd3c05e0"
+  },
+  "americanmedicalassociationfoundation": {
+    "name": "American Medical Association Foundation",
+    "src": "/images/institutions/reviewed/d08fd15c7265ec09aea97360.webp",
+    "source": "https://images.squarespace-cdn.com/content/v1/680c8b5862893f26952dc532/86ccd42a-5f9a-4fb9-b5c4-577a70bcb2d2/favicon.ico?format=100w"
+  },
+  "universitégrenoblealpes": {
+    "name": "Université Grenoble Alpes",
+    "src": "/images/institutions/reviewed/2732e695ed013c83c35ecc64.webp",
+    "source": "https://favicon-ksup.univ-grenoble-alpes.fr/TOUSSITES/apple-icon-57x57.png"
+  },
+  "crohnsandcolitiscanada": {
+    "name": "Crohn’s and Colitis Canada",
+    "src": "/images/institutions/reviewed/523afdf331696c88a9c5b873.webp",
+    "source": "https://crohnsandcolitis.ca/Crohns_and_Colitis/images/common/favicon.ico"
+  },
+  "islamicmedicalassociationofnorthamerica": {
+    "name": "Islamic Medical Association of North America",
+    "src": "/images/institutions/reviewed/86a07d345765a9bece2af4fd.webp",
+    "source": "https://imana.org/wp-content/uploads/2020/01/cropped-cropped-logo-only-192x192-1-1-32x32.png"
+  },
+  "nurseseducationalfunds": {
+    "name": "Nurses Educational Funds",
+    "src": "/images/institutions/reviewed/c8cec1f514ba5d6eaa300a79.webp",
+    "source": "https://n-e-f.org/templates/nef/images/favicon.ico"
+  },
+  "johanneskepleruniversitylinz": {
+    "name": "Johannes Kepler University Linz",
+    "src": "/images/institutions/reviewed/2885e7553586ba8991e6ad57.webp",
+    "source": "https://www.jku.at/apple-touch-icon.png"
+  },
+  "hasseltuniversity": {
+    "name": "Hasselt University",
+    "src": "/images/institutions/reviewed/011bfe7fe48e674597faddf4.webp",
+    "source": "https://www.uhasselt.be/media/ipqjpjbk/favicon_uhasselt.jpg?width=32&amp;height=32"
+  },
+  "ulmuniversity": {
+    "name": "Ulm University",
+    "src": "/images/institutions/reviewed/9dfab7a008671fa1bfb250ad.webp",
+    "source": "https://www.uni-ulm.de/_assets/a92153751098915699a1afa17e77f864/Images/favicon.ico"
+  },
+  "asthmalunguk": {
+    "name": "Asthma + Lung UK",
+    "src": "/images/institutions/reviewed/415984dada332542dd973476.webp",
+    "source": "https://www.asthmaandlung.org.uk/themes/custom/asthma-lung-uk/favicon.ico"
+  },
+  "royalcollegeofsurgeonsofengland": {
+    "name": "Royal College of Surgeons of England",
+    "src": "/images/institutions/reviewed/6e4dffe5ab7b777d85e46b34.webp",
+    "source": "https://rcseng.ac.uk/Content/RcsEng/images/icons/apple-touch-icon-57x57.png"
+  },
+  "universityofoulu": {
+    "name": "University of Oulu",
+    "src": "/images/institutions/reviewed/9b89e6aa43f01e5e8bcdbe3a.webp",
+    "source": "https://www.oulu.fi/sites/default/files/favicons/apple-touch-icon.png"
+  },
+  "robertkochinstitute": {
+    "name": "Robert Koch Institute",
+    "src": "/images/institutions/reviewed/fac36afaa08cb2093d8dc6b6.webp",
+    "source": "https://www.rki.de/SiteGlobals/Frontend/Images/favicon-96x96.png?__blob=normal&amp;v=1"
+  },
+  "royalcollegeofphysicians": {
+    "name": "Royal College of Physicians",
+    "src": "/images/institutions/reviewed/681513a3111500ac5a43fedb.webp",
+    "source": "https://www.rcp.ac.uk/apple-touch-icon.png"
+  },
+  "universityofmanitoba": {
+    "name": "University of Manitoba",
+    "src": "/images/institutions/reviewed/86135c793f3eb0630673fa2d.webp",
+    "source": "https://www.umanitoba.ca/themes/custom/umanitoba/apple-touch-icon.png"
+  },
+  "oregonhealthscienceuniversity": {
+    "name": "Oregon Health & Science University",
+    "src": "/images/institutions/reviewed/19bfb5efa85dccd6b5b18e03.webp",
+    "source": "https://www.ohsu.edu/themes/custom/ohsu_digs/favicon.ico"
+  },
+  "universityofmissouri": {
+    "name": "University of Missouri",
+    "src": "/images/institutions/reviewed/e60a262b4f82fbe7c564faf9.webp",
+    "source": "https://www.medicine.missouri.edu/sites/default/files/favicon-trademark.ico"
   }
 }

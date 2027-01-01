@@ -42,6 +42,34 @@ const entry = (
 ): Programme => ({ id, title, provider, providerType, country, url, match, levels, summary });
 
 export const PROGRAMMES: Programme[] = [
+  // Physician-scientist funding confirmed on provider pages, January 2027.
+  entry("mdphd-iu", "Indiana Medical Scientist Training Program", "Indiana University School of Medicine", "UNIVERSITY", "US", "https://medicine.iu.edu/dual-degrees/md-phd/faq", "MSTP", P,
+    "Medical and doctoral training with tuition and stipend support conditional on continued good academic standing."),
+  entry("mdphd-cwru", "Case Western Reserve Medical Scientist Training Program", "Case Western Reserve University", "UNIVERSITY", "US", "https://case.edu/programs/medical-scientist-training-program-md-phd", "Medical Scientist Training", P,
+    "Combined medical and research training includes tuition, an annual stipend and health insurance."),
+  entry("mdphd-tulane", "Tulane MD/PhD programme", "Tulane University", "UNIVERSITY", "US", "https://catalog.tulane.edu//medicine/combined-degrees/md-phd/", "MD/PhD", P,
+    "Support covers medical and graduate tuition with a stipend during both phases of study."),
+  entry("mdphd-turin", "Turin School of Medicine MD-PhD programme", "University of Turin", "UNIVERSITY", "IT", "https://www.medicina.unito.it/it/md-phd", "MD PhD", P,
+    "Selected students receive a tuition exemption, university housing and a scholarship. Check the local selection rules."),
+  entry("mdphd-schulich", "Schulich Medicine MD/PhD programme", "Western University", "UNIVERSITY", "CA", "https://www.schulich.uwo.ca/find-your-program/medicine/md-phd.html", "MD/PhD", P,
+    "Combined clinical and research training. The school lists funding opportunities but does not guarantee the same package to all applicants."),
+  entry("mdphd-pasteur", "Institut Pasteur MD-PhD research track", "Institut Pasteur", "RESEARCH_INSTITUTE", "FR", "https://www.pasteur.fr/en/about-us/our-missions/education/training-programs/doctoral-programs/md-phd-program-0", "MD-PhD", P,
+    "Candidates must arrange research funding with their host laboratory. The package may combine personal awards and laboratory support during the PhD."),
+  entry("mdphd-ubc", "UBC combined MD/PhD programme", "University of British Columbia", "UNIVERSITY", "CA", "https://www.grad.ubc.ca/prospective-students/graduate-degree-programs/doctor-of-medicine-phd", "MDPhD", P,
+    "Support can include reduced tuition, research stipends, scholarships and travel funding. Check the separate medical school admission process."),
+  entry("mdphd-manitoba", "Manitoba MD/PhD clinician scientist training", "University of Manitoba", "UNIVERSITY", "CA", "https://www.umanitoba.ca/explore/programs-of-study/medicine-mdphd", "MD/PhD", P,
+    "The doctoral stipend is conditional on academic standing. Confirm which years of the combined degree are covered."),
+  entry("mdphd-hiroshima", "Hiroshima MD-PhD research support", "Hiroshima University", "UNIVERSITY", "JP", "https://mdphd.hiroshima-u.ac.jp/en/introduction/", "MD-PhD", P,
+    "Financial assistance is available for research and academic activities in the medical school research track. Check requirements for current students."),
+  entry("mdphd-keio", "Keio Physician-Scientist Training Scholarship", "Keio University", "UNIVERSITY", "JP", "https://www.keio.ac.jp/en/med/department/medicine/md-phd/", "MD-PhD", P,
+    "For medical students in the MD-PhD course. Payments depend on progression through medical school and commitment to the research pathway."),
+  entry("mdphd-ohsu", "OHSU MD/PhD Training Program", "Oregon Health & Science University", "UNIVERSITY", "US", "https://www.ohsu.edu/school-of-medicine/md-phd-program", "stipends", P,
+    "Enrolled students receive tuition, fees, health insurance and stipend support for the combined programme."),
+  entry("mdphd-missouri", "Missouri MD-PhD scholarships", "University of Missouri", "UNIVERSITY", "US", "https://www.medicine.missouri.edu/offices-programs/education/md-phd-program", "MD-PhD", P,
+    "Two incoming students can receive four years of medical school tuition and a stipend. Check graduate funding separately."),
+  entry("mdphd-ucdavis", "UC Davis MD/PhD funding", "University of California, Davis", "UNIVERSITY", "US", "https://health.ucdavis.edu/medical-school/academic-programs/MD-program/md-phd/", "annual stipend", P,
+    "Support includes an annual stipend during the four years of medical training. Consult the graduate programme for doctoral funding terms."),
+
   // ── Government and foundation scholarships ────────────────────────────────
   entry("chevening", "Chevening Scholarships", "UK Foreign, Commonwealth & Development Office", "FOUNDATION", "GB", "https://www.chevening.org/scholarships/", "Chevening", M,
     "Fully funded one-year master's degrees at UK universities in any subject, including public health and biomedical courses, for applicants from eligible countries. Applications usually open in August."),

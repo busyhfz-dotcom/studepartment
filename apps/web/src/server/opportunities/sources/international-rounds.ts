@@ -599,7 +599,7 @@ export const internationalRoundSources = (["positions", "grants", "scholarships"
     kind,
     source: { type: "IMPORT", name: "International " + kind + " · reviewed notices", verified: true },
     homepage: group[0].sourceUrl,
-    description: "Dated calls reviewed in December 2026. Each listing links to the original notice. The deadline check runs twice daily.",
+    description: "Reviewed funding and recruitment calls. Each listing links to the original notice. The deadline check runs twice daily.",
     completeSnapshot: false,
     intervalMinutes: 720,
     isEnabled: () => true,
@@ -621,7 +621,7 @@ export const internationalRoundSources = (["positions", "grants", "scholarships"
           methodSlugs: methodSlugsFor(text),
           metadata: {
             sourceVerification: "editorial",
-            sourceReviewedOn: /^(subject|extended)-27-/.test(record.sourceRecordId) ? "2026-12-31" : "2026-12-30",
+            sourceReviewedOn: record.sourceRecordId.startsWith("web27-") ? "2027-01-01" : /^(subject|extended)-27-/.test(record.sourceRecordId) ? "2026-12-31" : "2026-12-30",
             eligibilitySummary: record.description,
             ...(kind === "scholarships" ? { degreeFunding: true } : {}),
             ...(opens ? { openingDate: opens, status: now.getTime() < Date.parse(opens) ? "forthcoming" : "open" } : {}),
