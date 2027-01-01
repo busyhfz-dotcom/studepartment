@@ -5225,20 +5225,6 @@ export const specialtyRounds: readonly Notice[] = [
     "description": "Support for consultants pursuing cardiovascular research. Check the required clinical appointment and host commitment."
   },
   {
-    "sourceRecordId": "web27-broad-bd413ddd805046",
-    "sourceUrl": "https://www.heartandstroke.ca/-/media/research/docs/2027/wpa-phd-competition-guidelines_en.pdf",
-    "title": "Doctoral Personnel Awards in women’s heart and brain health",
-    "type": "PHD_SCHOLARSHIP",
-    "provider": "Heart and Stroke Foundation of Canada and Brain Canada",
-    "countryCode": "CA",
-    "providerType": "FOUNDATION",
-    "website": "https://www.heartandstroke.ca/",
-    "deadline": "2027-01-26T15:00:00-05:00",
-    "description": "Doctoral support for up to three years. Applicants and referees share the submission deadline.",
-    "awardMax": 120000,
-    "awardCurrency": "CAD"
-  },
-  {
     "sourceRecordId": "web27-broad-dd76586130a043",
     "sourceUrl": "https://www.rare-diseases-catalyst-network.ca/news_reports.html",
     "title": "RDMM catalyst funding with Fondation du Grand Défi Pierre Lavoie and v-ATPase Alliance",
@@ -6641,18 +6627,6 @@ export const specialtyRounds: readonly Notice[] = [
     "awardMin": 5000
   },
   {
-    "sourceRecordId": "web27-broad-a40b7799140cef",
-    "sourceUrl": "https://www.imperial.ac.uk/department-surgery-cancer/study/postgraduate-taught/department-of-surgery-and-cancer-scholarships/",
-    "title": "Department of Surgery and Cancer postgraduate scholarships",
-    "type": "MASTERS_SCHOLARSHIP",
-    "provider": "Imperial College London",
-    "countryCode": "GB",
-    "providerType": "UNIVERSITY",
-    "website": "https://www.imperial.ac.uk/",
-    "deadline": "2027-01-06",
-    "description": "Apply for an eligible course by the second admissions round for consideration. Courses include medical robotics and digital health leadership."
-  },
-  {
     "sourceRecordId": "web27-broad-0e392969c32ec7",
     "sourceUrl": "https://www.lshtm.ac.uk/study/fees-and-funding/funding-scholarships/2027-28-lshtm-next-generation-scholars",
     "title": "LSHTM Next Generation Scholars",
@@ -7085,18 +7059,6 @@ export const specialtyRounds: readonly Notice[] = [
     "description": "Surgical research in reproductive health. Review investigator eligibility and the training requirements."
   },
   {
-    "sourceRecordId": "web27-broad-80719734b84f98",
-    "sourceUrl": "https://www.oorhs.pitt.edu/sites/default/files/assets/CMRF2028Instructions.pdf",
-    "title": "UPMC Competitive Medical Research Fund new investigator grant",
-    "type": "GRANT",
-    "provider": "University of Pittsburgh",
-    "countryCode": "US",
-    "providerType": "UNIVERSITY",
-    "website": "https://www.oorhs.pitt.edu/",
-    "deadline": "2027-01-11T17:00:00-05:00",
-    "description": "Institutional competition for new investigators. Submit the application through InfoReady."
-  },
-  {
     "sourceRecordId": "web27-broad-b9bcf739fe9381",
     "sourceUrl": "https://www.pcori.org/funding-opportunities/announcement/broad-pragmatic-studies-pcori-funding-announcement-cycle-1-2027",
     "title": "Broad Pragmatic Studies, first cycle",
@@ -7317,5 +7279,17 @@ export const specialtyRounds: readonly Notice[] = [
     "website": "https://www.medicine.wisc.edu/",
     "deadline": "2027-01-15",
     "description": "Department of Medicine competition for educational innovation. Check internal faculty eligibility."
+  },
+  {
+    "sourceRecordId": "web27-broad-3220f194c95a0f",
+    "sourceUrl": "https://www.drive-health.org.uk/apply/projects/",
+    "title": "DRIVE-Health doctoral studentships in data-driven healthcare",
+    "type": "PHD_SCHOLARSHIP",
+    "provider": "King’s College London",
+    "countryCode": "GB",
+    "providerType": "UNIVERSITY",
+    "website": "https://www.drive-health.org.uk/",
+    "deadline": "2027-01-19T13:00:00Z",
+    "description": "One competitive application covers the main and partner pools. Indicate up to three project preferences. The four-year awards include tuition and a stipend for successful applicants."
   }
 ];
